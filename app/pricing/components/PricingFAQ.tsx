@@ -14,20 +14,20 @@ const FAQS: FAQItem[] = [
     answer: "Our admission packages are engineered for prospective Master's and Bachelor's applicants targeting public German universities. Whether you are a final-year undergraduate, a working professional transitioning to European tech/engineering, or a 12th-standard high school student targeting Studienkolleg, our packages provide strategic university shortlisting, ECTS alignment, professional documentation, and student visa concierge guidance."
   },
   {
-    question: "What are the exact details of the Basic Package (₹29,999)?",
-    answer: "The Basic Package supports up to 3 university applications and includes complete professional document crafting: 1 course-specific Statement of Purpose (SOP), 2 Letters of Recommendation (LORs), and 1 German Europass Tabellarischer CV. You also receive comprehensive visa guidelines, blocked account setup, and live dashboard tracking for 1 academic intake."
+    question: "What are the exact details of the Basic Package?",
+    answer: "The Basic Package supports up to 3 university applications and includes complete professional document crafting: 1 course-specific Statement of Purpose (SOP), 2 Letters of Recommendation (LORs), and 1 German Europass Tabellarischer CV. You also receive comprehensive visa guidelines, blocked account setup, and live dashboard tracking for 1 academic intake. Contact us for current cycle pricing."
   },
   {
-    question: "Why is the Standard Package (₹49,999) our most popular choice?",
-    answer: "The Standard Package covers up to 10 university applications across TU9 and leading public research institutions. You are assigned a dedicated 1-on-1 personal counsellor who conducts in-depth ECTS prerequisite mapping, guides your APS verification paperwork, assists with dMAT exam prep, and conducts a 1-on-1 mock visa interview before your VFS biometrics. Validity: 1 intake."
+    question: "Why is the Standard Package our most popular choice?",
+    answer: "The Standard Package covers up to 10 university applications across TU9 and leading public research institutions. You are assigned a dedicated 1-on-1 personal counsellor who conducts in-depth ECTS prerequisite mapping, guides your APS verification paperwork, assists with dMAT exam prep, and conducts a 1-on-1 mock visa interview before your VFS biometrics. Validity: 1 intake. Contact us for current cycle pricing."
   },
   {
     question: "How does the Admission Guarantee* in the Premium Package work?",
-    answer: "The Premium Package (₹1,19,999) comes with a contractual Admission Guarantee covering 2 consecutive academic intakes (e.g. Winter 2026 and Summer 2027) with unlimited university applications. You receive VIP Concierge handling, complete Consular Services Portal (CSP) visa filing, and dedicated VFS visa slot booking. *If you receive no admission offer from any recommended university after applying across two consecutive intakes, a ₹40,000 refund is provided per the guarantee agreement terms."
+    answer: "The Premium Package comes with a contractual Admission Guarantee covering 2 consecutive academic intakes (e.g. Winter 2026 and Summer 2027) with unlimited university applications. You receive VIP Concierge handling, complete Consular Services Portal (CSP) visa filing, and dedicated VFS visa slot booking. *If you receive no admission offer from any recommended university after applying across two consecutive intakes, a refund is provided per the guarantee agreement terms. Contact us for the full agreement and current fee quotation."
   },
   {
-    question: "What is included in the Bachelor's Package (₹29,999)?",
-    answer: "The Bachelor's package is custom-designed for 12th-standard students from CBSE, ICSE, State Boards, or IB. It includes HZB recognition analysis, VPD verification, up to 5 university or Studienkolleg applications, Aufnahmeprüfung entrance exam guidance, full SOP/LOR/CV documentation, and student visa filing."
+    question: "What is included in the Bachelor's Package?",
+    answer: "The Bachelor's package is custom-designed for 12th-standard students from CBSE, ICSE, State Boards, or IB. It includes HZB recognition analysis, VPD verification, up to 5 university or Studienkolleg applications, Aufnahmeprüfung entrance exam guidance, full SOP/LOR/CV documentation, and student visa filing. Contact us for current cycle pricing."
   },
   {
     question: "Do your packages include custom SOP, LOR, and CV writing from scratch?",

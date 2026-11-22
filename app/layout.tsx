@@ -181,7 +181,7 @@ export const metadata: Metadata = {
       { url: "/logo.png", type: "image/png" },
     ],
     apple: [
-      { url: "/Europe Bridge Phoenix Emblem.png" },
+      { url: "/logo.png" },
     ],
   },
 };

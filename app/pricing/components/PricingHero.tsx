@@ -69,7 +69,7 @@ export const PricingHero = () => {
             href="#packages"
             className="px-5 py-2.5 rounded-full bg-[#16161a] text-white text-xs sm:text-sm font-bold hover:bg-[#2b2b31] transition-all shadow-sm"
           >
-            View Admission Packages
+            Get Pricing &amp; Catalogue
           </a>
           <a
             href="#cost-comparison"
@@ -78,10 +78,10 @@ export const PricingHero = () => {
             Germany vs. Other Countries ROI
           </a>
           <a
-            href="#comparison-matrix"
+            href="#faq"
             className="px-5 py-2.5 rounded-full bg-white border border-[#dcd7cb] text-[#16161a] text-xs sm:text-sm font-bold hover:bg-[#f3efe6] transition-all"
           >
-            Feature-by-Feature Matrix
+            Frequently Asked Questions
           </a>
         </div>
       </div>

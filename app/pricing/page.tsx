@@ -6,9 +6,8 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { PricingHero } from './components/PricingHero';
-import { PricingCards } from './components/PricingCards';
+import { PricingCatalogueRequest } from './components/PricingCatalogueRequest';
 import { CostComparisonCalculator } from './components/CostComparisonCalculator';
-import { PricingComparisonTable } from './components/PricingComparisonTable';
 import { PricingAdmitsShowcase } from './components/PricingAdmitsShowcase';
 import { PricingFAQ } from './components/PricingFAQ';
 import { PricingCTA } from './components/PricingCTA';
@@ -40,16 +39,13 @@ export default function PricingPage() {
         {/* 1. Hero Section */}
         <PricingHero />
 
-        {/* 2. Packages Grid (Basic, Standard, Premium, Bachelor's) */}
-        <PricingCards onSelectPlan={handleSelectPlan} />
+        {/* 2. Request Pricing & Official Catalogue Form */}
+        <PricingCatalogueRequest onOpenConsultation={handleOpenConsultation} />
 
         {/* 3. Interactive ROI & Country Cost Comparison Calculator (Germany vs USA, UK, Canada, Australia) */}
         <CostComparisonCalculator />
 
-        {/* 4. Complete Feature-by-Feature Comparison Matrix */}
-        <PricingComparisonTable onSelectPlan={handleSelectPlan} />
-
-        {/* 5. Student Proof & Verified Admits Showcase */}
+        {/* 4. Student Proof & Verified Admits Showcase */}
         <PricingAdmitsShowcase />
 
         {/* 6. Comprehensive FAQs Accordion */}

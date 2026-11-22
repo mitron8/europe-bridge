@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { logout } from '@/lib/auth';
 import {
@@ -96,19 +97,30 @@ export function SuperAdminSidebar({ isOpen = false, onClose }: SuperAdminSidebar
 
       {/* Brand Header */}
       <div className={`p-4 pb-3 border-b border-gray-200/80 flex items-center ${isCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'}`}>
-        <Link href="/" className="flex items-center gap-3 group" title="EuropeBridge Super Admin">
-          <div className="w-9 h-9 rounded-xl bg-germany-red text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-all shrink-0 font-extrabold text-xs tracking-wider">
-            EB
-          </div>
-          {!isCollapsed && (
+        <Link
+          href="/dashboard/super-admin"
+          onClick={() => onClose?.()}
+          className="inline-flex items-center group py-0.5"
+          title="EuropeBridge Super Admin"
+        >
+          {!isCollapsed ? (
             <div className="flex flex-col min-w-0">
-              <div className="font-display text-lg leading-none text-germany-black tracking-tight">
-                Europe<span className="text-germany-red">Bridge</span>
-              </div>
-              <div className="flex items-center gap-1.5 mt-1">
+              <Image
+                src="/logo.png"
+                alt="EuropeBridge"
+                width={155}
+                height={30}
+                priority
+                className="h-6 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              />
+              <div className="flex items-center gap-1.5 mt-1.5 pl-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-germany-red"></span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-germany-red">Super Admin</span>
               </div>
+            </div>
+          ) : (
+            <div className="w-9 h-9 rounded-xl bg-germany-red text-white flex items-center justify-center shadow-xs font-extrabold text-xs tracking-wider">
+              EB
             </div>
           )}
         </Link>

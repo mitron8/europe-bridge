@@ -1,31 +1,57 @@
 "use client";
 
-import React, { useEffect, useState, useId } from "react";
-import Link from "next/link";
+import React, { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import {
   X,
   CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
+  Calendar,
+  GraduationCap,
   User,
   Phone,
-  MessageSquare,
+  ChevronDown,
+  ShieldCheck,
+  Check,
+  Loader2,
+  PhoneCall,
+  MessageCircle,
 } from "lucide-react";
+
+const COUNTRY_CODES = [
+  { code: "+91", flag: "🇮🇳", name: "India" },
+  { code: "+49", flag: "🇩🇪", name: "Germany" },
+  { code: "+971", flag: "🇦🇪", name: "UAE" },
+  { code: "+1", flag: "🇺🇸", name: "USA / Canada" },
+  { code: "+44", flag: "🇬🇧", name: "UK" },
+  { code: "+977", flag: "🇳🇵", name: "Nepal" },
+  { code: "+880", flag: "🇧🇩", name: "Bangladesh" },
+  { code: "+966", flag: "🇸🇦", name: "Saudi Arabia" },
+  { code: "+65", flag: "🇸🇬", name: "Singapore" },
+  { code: "+61", flag: "🇦🇺", name: "Australia" },
+];
+
+const INTAKE_OPTIONS = [
+  "Winter Intake 2025/26",
+  "Winter Semester 2026 (Sep/Oct 2026)",
+  "Summer Intake 2026",
+  "Summer Semester 2027 (Mar/Apr 2027)",
+  "Exploring Options / Undecided",
+];
 
 export default function OfferConsultationPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const nameId = useId();
-  const contactId = useId();
-  const degreeId = useId();
 
   // Form inputs
-  const [formData, setFormData] = useState({
-    name: "",
-    contact: "",
-    degree: "Winter Intake 2025/26",
-  });
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]);
+  const [intake, setIntake] = useState(INTAKE_OPTIONS[0]);
+
+  // Dropdown states
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // ALWAYS listen to explicit button clicks from hero, navbar, or CTA
@@ -48,7 +74,6 @@ export default function OfferConsultationPopup() {
 
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      // Triggers when user scrolls down a little (e.g. > 260px)
       if (scrollY > 260) {
         triggerPopup();
       }
@@ -65,11 +90,11 @@ export default function OfferConsultationPopup() {
     };
   }, []);
 
-  // Lock Lenis & body scroll while modal is active
+  // Lock scroll while modal is active & listen to click-outside
   useEffect(() => {
     if (!isOpen) return;
 
-    const lenis = window.__lpLenis;
+    const lenis = (window as any).__lpLenis;
     if (lenis) lenis.stop();
 
     const originalOverflow = document.body.style.overflow;
@@ -80,12 +105,21 @@ export default function OfferConsultationPopup() {
         handleDismiss();
       }
     };
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+
     window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
       if (lenis) lenis.start();
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
 
@@ -94,17 +128,43 @@ export default function OfferConsultationPopup() {
     sessionStorage.setItem("eb_offer_popup_dismissed", "true");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const toggleDropdown = (key: string) => {
+    setActiveDropdown((prev) => (prev === key ? null : key));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.contact.trim()) return;
+    if (!name.trim() || !phone.trim()) return;
 
     setLoading(true);
-    // Lead capture reservation
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
+      await fetch(`${apiUrl}/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: `${countryCode.code} ${phone.trim()}`,
+          intake,
+          source: "landing_offer_consultation_popup",
+          timestamp: new Date().toISOString(),
+        }),
+      }).catch(() => null);
+
       setSubmitted(true);
       sessionStorage.setItem("eb_offer_popup_dismissed", "true");
-    }, 600);
+    } catch {
+      setSubmitted(true);
+      sessionStorage.setItem("eb_offer_popup_dismissed", "true");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setName("");
+    setPhone("");
+    setSubmitted(false);
   };
 
   if (!isOpen) return null;
@@ -113,8 +173,8 @@ export default function OfferConsultationPopup() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Book a Free Germany Admissions Consultation"
-      className="fixed inset-0 z-[120] flex items-center justify-center p-3.5 sm:p-5 overflow-y-auto bg-[#0d0d10]/55 backdrop-blur-sm transition-all duration-300 animate-in fade-in"
+      aria-label="Plan your Germany journey with alumni of top universities"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-2.5 xs:p-4 sm:p-6 overflow-y-auto overscroll-y-contain bg-black/60 backdrop-blur-xs transition-all duration-300 animate-in fade-in"
     >
       {/* Click outside backdrop */}
       <div
@@ -123,222 +183,277 @@ export default function OfferConsultationPopup() {
         aria-hidden="true"
       />
 
-      {/* Modal Container — Light Bavarian Stationery Card */}
-      <div className="relative w-full max-w-[500px] overflow-hidden rounded-[24px] border border-[#e2ddd4] bg-[#faf8f4] text-[#16161a] shadow-[0_24px_65px_-12px_rgba(22,22,26,0.22)] transition-all animate-in zoom-in-95 duration-200">
-        
-        {/* Subtle Architectural Outline Illustration in background — natural pencil sketch engraving */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center overflow-hidden opacity-[0.09] select-none"
-          style={{
-            mixBlendMode: "multiply",
-            maskImage:
-              "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, transparent 95%)",
-            WebkitMaskImage:
-              "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, transparent 95%)",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/landing/german-landmarks-outline.jpg"
-            alt=""
-            className="h-[210px] w-full object-cover object-bottom"
-            loading="lazy"
-          />
-        </div>
-
-        {/* Modal Inner Content */}
-        <div className="relative z-10 p-6 sm:p-7">
+      {/* Modal Card */}
+      <div
+        ref={modalRef}
+        className="relative my-auto w-full max-w-[500px] max-h-[94vh] flex flex-col overflow-y-auto overflow-x-hidden rounded-[26px] xs:rounded-[30px] sm:rounded-[36px] border border-[#ece6d9] bg-[#fbf8f3] text-[#16161a] shadow-[0_24px_70px_-12px_rgba(22,22,26,0.3)] transition-all animate-in zoom-in-95 duration-200 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="relative z-10 p-4 xs:p-5 sm:p-7 pb-2 sm:pb-3 flex flex-col min-h-full">
           {!submitted ? (
             <>
-              {/* Top row: Eyebrow + Close Button */}
-              <div className="flex items-center justify-between">
-                <div className="inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#807a70]">
-                  Free 1-on-1 Consultation
+              {/* Header Row: Eyebrow Pill + Close Button */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f0ded6] bg-[#fbf0ec] px-3 py-1 text-[10px] xs:text-[11px] font-extrabold uppercase tracking-wide text-[#851829] shrink-0">
+                  <GraduationCap className="h-3 w-3 xs:h-3.5 xs:w-3.5 text-[#851829]" />
+                  <span>Free 1-on-1 Consultation</span>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleDismiss}
                   aria-label="Close popup"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ede7dc] text-[#6b665d] transition hover:bg-[#e0d9cd] hover:text-[#16161a]"
+                  className="flex h-7 w-7 xs:h-8 xs:w-8 shrink-0 items-center justify-center rounded-full bg-[#eee9df] text-[#6b665d] transition hover:bg-[#e4ded2] hover:text-[#16161a] cursor-pointer"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
                 </button>
               </div>
 
-              {/* Editorial Serif Headline */}
-              <h3 className="lp-serif mt-3 text-[24px] sm:text-[27px] font-semibold leading-[1.22] tracking-[-0.02em] text-[#16161a]">
-                Plan your Germany journey with alumni of top universities.
+              {/* Main Headline */}
+              <h3 className="mt-3 sm:mt-4 text-[21px] xs:text-[23px] sm:text-[26px] font-serif font-bold leading-[1.2] tracking-tight text-[#16161a]">
+                Plan your{" "}
+                <span className="relative inline-block px-1">
+                  <span className="absolute inset-x-0 bottom-1 h-3 sm:h-3.5 bg-[#fcdbd7] -z-10 rounded-xs" />
+                  Germany journey
+                </span>{" "}
+                with alumni of top universities.
               </h3>
 
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[#66625a]">
+              {/* Subtitle */}
+              <p className="mt-2 text-[11.5px] xs:text-xs sm:text-[13px] text-[#5e5b54] leading-relaxed">
                 Review your prerequisites, calculate your German GPA, and explore €0 tuition English-taught programs tailored to your profile.
               </p>
 
-              {/* Clean, Non-AI Human Form */}
-              <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+              {/* Form */}
+              <form onSubmit={handleSubmit} className="mt-3.5 sm:mt-5 space-y-3 sm:space-y-3.5">
+                {/* Field 1: Full Name */}
                 <div>
-                  <label htmlFor={nameId} className="block text-[12px] font-medium text-[#3b3832] mb-1">
-                    Your Name
+                  <label className="flex items-center gap-1.5 text-[11px] xs:text-xs font-bold text-[#16161a] mb-1">
+                    <User className="h-3.5 w-3.5 text-[#851829]" />
+                    <span>Your Name</span>
                   </label>
-                  <div className="relative">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9c9588] pointer-events-none" />
-                    <input
-                      id={nameId}
-                      type="text"
-                      required
-                      placeholder="e.g. Aryan Sharma"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full rounded-xl border border-[#dbd5c9] bg-white pl-10 pr-3.5 py-2.5 text-[14px] text-[#16161a] placeholder-[#a69f92] outline-none transition focus:border-[#16161a] focus:ring-1 focus:ring-[#16161a]"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Aryan Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
+                  />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label htmlFor={contactId} className="block text-[12px] font-medium text-[#3b3832] mb-1">
-                      WhatsApp / Phone
+                {/* Row 2: WhatsApp / Phone & Target Intake */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+                  {/* Phone with Country Code Dropdown */}
+                  <div className="relative">
+                    <label className="flex items-center gap-1.5 text-[11px] xs:text-xs font-bold text-[#16161a] mb-1">
+                      <Phone className="h-3.5 w-3.5 text-[#851829]" />
+                      <span>WhatsApp / Phone</span>
                     </label>
-                    <div className="relative">
-                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9c9588] pointer-events-none" />
+                    <div className="flex items-center gap-1.5 xs:gap-2">
+                      {/* Flag Trigger */}
+                      <div className="relative shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => toggleDropdown("country")}
+                          className="flex items-center gap-1 xs:gap-1.5 px-2.5 py-2 sm:px-3 sm:py-2.5 bg-[#faf8f5] border border-[#ded8cb] hover:bg-[#f3efe6] rounded-xl text-xs font-bold text-[#16161a] transition-colors cursor-pointer select-none"
+                        >
+                          <span className="text-sm xs:text-base leading-none">{countryCode.flag}</span>
+                          <span>{countryCode.code}</span>
+                          <ChevronDown className={`h-3 w-3 text-[#787369] transition-transform duration-200 ${activeDropdown === "country" ? "rotate-180" : ""}`} />
+                        </button>
+
+                        {/* Country Dropdown Menu */}
+                        {activeDropdown === "country" && (
+                          <div className="absolute left-0 top-full mt-1.5 w-44 max-w-[calc(100vw-48px)] bg-white border border-[#ded8cb] rounded-2xl shadow-xl py-1.5 z-50 max-h-48 overflow-y-auto">
+                            {COUNTRY_CODES.map((item) => (
+                              <button
+                                key={item.code}
+                                type="button"
+                                onClick={() => {
+                                  setCountryCode(item);
+                                  setActiveDropdown(null);
+                                }}
+                                className={`w-full px-3 py-1.5 text-xs text-left flex items-center justify-between hover:bg-[#f3efe6] transition-colors cursor-pointer ${
+                                  countryCode.code === item.code ? "font-bold text-[#851829] bg-[#fbf0ec]" : "text-[#16161a]"
+                                }`}
+                              >
+                                <span className="flex items-center gap-2 truncate">
+                                  <span>{item.flag}</span>
+                                  <span className="truncate">{item.name}</span>
+                                </span>
+                                <span className="text-[#787369] text-[11px] font-mono shrink-0 ml-1.5">{item.code}</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Phone Input */}
                       <input
-                        id={contactId}
                         type="tel"
                         required
-                        placeholder="+91 98765 43210"
-                        value={formData.contact}
-                        onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                        className="w-full rounded-xl border border-[#dbd5c9] bg-white pl-10 pr-3.5 py-2.5 text-[14px] text-[#16161a] placeholder-[#a69f92] outline-none transition focus:border-[#16161a] focus:ring-1 focus:ring-[#16161a]"
+                        placeholder="98765 43210"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="flex-1 min-w-0 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor={degreeId} className="block text-[12px] font-medium text-[#3b3832] mb-1">
-                      Target Intake
+                  {/* Target Intake Custom Dropdown */}
+                  <div className="relative">
+                    <label className="flex items-center gap-1.5 text-[11px] xs:text-xs font-bold text-[#16161a] mb-1">
+                      <Calendar className="h-3.5 w-3.5 text-[#851829]" />
+                      <span>Target Intake</span>
                     </label>
-                    <select
-                      id={degreeId}
-                      value={formData.degree}
-                      onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
-                      className="w-full rounded-xl border border-[#dbd5c9] bg-white px-3.5 py-2.5 text-[14px] text-[#16161a] outline-none transition focus:border-[#16161a] focus:ring-1 focus:ring-[#16161a] cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={() => toggleDropdown("intake")}
+                      className="w-full flex items-center justify-between px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] hover:bg-[#f5f2eb] text-xs font-semibold text-[#16161a] transition-all cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829]"
                     >
-                      <option value="Winter Intake 2025/26">Winter Intake 2025/26</option>
-                      <option value="Summer Intake 2026">Summer Intake 2026</option>
-                      <option value="Master's (English-Taught)">Master&apos;s (English-Taught)</option>
-                      <option value="Bachelor's Degree">Bachelor&apos;s Degree</option>
-                    </select>
+                      <span className="truncate">{intake}</span>
+                      <ChevronDown className={`h-3.5 w-3.5 text-[#787369] shrink-0 ml-1.5 transition-transform duration-200 ${activeDropdown === "intake" ? "rotate-180" : ""}`} />
+                    </button>
+
+                    {/* Intake Dropdown Menu */}
+                    {activeDropdown === "intake" && (
+                      <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-[#ded8cb] rounded-2xl shadow-xl py-1.5 z-50 max-h-48 overflow-y-auto">
+                        {INTAKE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              setIntake(opt);
+                              setActiveDropdown(null);
+                            }}
+                            className={`w-full px-3.5 py-2 text-xs text-left flex items-center justify-between hover:bg-[#f3efe6] transition-colors cursor-pointer ${
+                              intake === opt ? "font-bold text-[#851829] bg-[#fbf0ec]" : "text-[#16161a]"
+                            }`}
+                          >
+                            <span className="truncate pr-2">{opt}</span>
+                            {intake === opt && <Check className="h-3.5 w-3.5 text-[#851829] shrink-0" />}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Primary Action Button — Elevated EuropeBridge Signature Red Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="group mt-2.5 w-full flex items-center justify-center gap-2.5 rounded-full bg-[var(--lp-red)] hover:bg-[#d42d3a] active:scale-[0.99] h-[48px] px-6 text-[14.5px] font-semibold text-white shadow-[0_6px_20px_-2px_rgba(230,57,70,0.35)] hover:shadow-[0_8px_26px_-2px_rgba(230,57,70,0.45)] transition-all duration-300 cursor-pointer disabled:opacity-70"
-                >
-                  {loading ? (
-                    <span className="inline-flex items-center gap-2">
-                      <svg
-                        className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Scheduling your session...
-                    </span>
-                  ) : (
-                    <>
-                      <span>Book Free Consultation</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </>
-                  )}
-                </button>
+                {/* Primary Button */}
+                <div className="pt-0.5 sm:pt-1">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl sm:rounded-2xl bg-[#851829] hover:bg-[#701422] active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Reserving your session...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Calendar className="h-4 w-4" />
+                        <span>Book Free Consultation →</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </form>
 
-              {/* Direct WhatsApp Option */}
-              <div className="relative my-3 flex items-center justify-center">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#dbd5c9]" />
-                </div>
-                <div className="relative bg-[#faf8f4] px-2.5 text-[10.5px] font-semibold text-[#807a70] uppercase tracking-wider">
-                  or chat directly
-                </div>
+              {/* Or Chat Directly Divider */}
+              <div className="relative my-3 sm:my-3.5 flex items-center justify-center">
+                <div className="w-full border-t border-[#e2dcd0]" />
+                <span className="absolute bg-[#fbf8f3] px-2.5 text-[9.5px] xs:text-[10px] font-bold text-[#787369] uppercase tracking-wider">
+                  OR CHAT DIRECTLY
+                </span>
               </div>
 
+              {/* WhatsApp Button */}
               <a
                 href="https://api.whatsapp.com/send?text=Hi%20EuropeBridge%2C%20I%20would%20like%20to%20book%20a%20free%201-on-1%20consultation%20for%20studying%20in%20Germany."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] h-[44px] px-5 text-[13px] font-bold transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#25D366]/40 bg-white hover:bg-[#f0f9f2] text-[#1e7e34] py-2.5 sm:py-3 px-4 text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer"
               >
-                <MessageSquare className="h-4 w-4 text-[#25D366]" />
+                <MessageCircle className="h-4 w-4 text-[#25D366] fill-[#25D366]/10" />
                 <span>Chat with Advisor on WhatsApp</span>
               </a>
 
-              {/* Bottom Reassurance & Dismiss */}
-              <div className="mt-3.5 flex items-center justify-between text-[11.5px] text-[#787267]">
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#5e594f]" /> 100% confidential · No spam
+              {/* Reassurance & Dismiss */}
+              <div className="mt-2.5 sm:mt-3 flex items-center justify-between text-[10.5px] xs:text-[11px] text-[#787369]">
+                <span className="flex items-center gap-1">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#2e7d46] shrink-0" />
+                  <span>100% confidential · No spam</span>
                 </span>
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="text-[#6b655b] hover:text-[#16161a] transition underline underline-offset-2"
+                  className="font-medium text-[#5e5b54] hover:text-[#16161a] transition underline underline-offset-2 cursor-pointer"
                 >
                   Maybe later
                 </button>
               </div>
+
+              {/* Illustration at bottom center */}
+              <div className="flex justify-center -mb-2 mt-1 sm:mt-2 pointer-events-none select-none overflow-hidden">
+                <Image
+                  src="/illustrations/university-building.png"
+                  alt="German University Campus with Flying Paper Plane"
+                  width={440}
+                  height={150}
+                  priority
+                  className="w-full max-w-[240px] xs:max-w-[280px] sm:max-w-[340px] h-auto object-contain object-bottom"
+                />
+              </div>
             </>
           ) : (
-            /* Clean confirmation state */
-            <div className="py-5 text-center animate-in zoom-in-95 duration-200">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600">
-                <CheckCircle2 className="h-7 w-7 text-emerald-600" />
+            /* Success confirmation state */
+            <div className="py-6 sm:py-8 text-center space-y-3.5 sm:space-y-4 animate-in zoom-in-95 duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-green-100 text-[#2e7d46] flex items-center justify-center shadow-xs">
+                <CheckCircle2 className="h-6 w-6 sm:h-7 sm:w-7" />
+              </div>
+              <div>
+                <h4 className="text-lg xs:text-xl sm:text-2xl font-serif font-bold text-[#16161a]">
+                  Consultation Booked!
+                </h4>
+                <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#5e5b54] max-w-[380px] mx-auto leading-relaxed">
+                  Thank you, <strong className="text-[#16161a]">{name}</strong>. A senior European admissions mentor will reach out via WhatsApp to schedule your 1-on-1 strategy call for {intake}.
+                </p>
+                <div className="mt-2.5 sm:mt-3 inline-block px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#f4f1ea] border border-[#ded8cb] text-xs font-bold text-[#851829]">
+                  {countryCode.code} {phone}
+                </div>
               </div>
 
-              <h4 className="lp-serif mt-3.5 text-[22px] sm:text-[25px] font-semibold text-[#16161a]">
-                Consultation Booked
-              </h4>
-
-              <p className="mt-2 text-[14px] text-[#5e5a52] max-w-[380px] mx-auto leading-relaxed">
-                Thank you <strong className="text-[#16161a]">{formData.name}</strong>. A dedicated admissions mentor
-                will reach out via WhatsApp / Phone to schedule your 1-on-1 session.
-              </p>
-
-              <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                 <a
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                    `Hi EuropeBridge, I just requested a consultation for ${formData.name} (${formData.degree}).`
+                    `Hi EuropeBridge, I just requested a free consultation for ${name} (${intake}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] px-6 py-2.5 text-[13.5px] font-bold text-white shadow-sm transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
                 >
-                  <MessageSquare className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4" />
                   <span>Message on WhatsApp</span>
                 </a>
                 <button
                   type="button"
-                  onClick={handleDismiss}
-                  className="w-full sm:w-auto px-4 py-2.5 text-[13px] text-[#6b655b] hover:text-[#16161a] transition"
+                  onClick={handleReset}
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#ded8cb] bg-white text-xs font-bold text-[#5e5b54] hover:text-[#16161a] hover:bg-gray-50 transition"
                 >
-                  Close &amp; Return
+                  Submit Another
                 </button>
+              </div>
+
+              <div className="flex justify-center -mb-2 mt-3 sm:mt-4 pointer-events-none select-none overflow-hidden">
+                <Image
+                  src="/illustrations/university-building.png"
+                  alt="German University Campus"
+                  width={340}
+                  height={120}
+                  className="w-full max-w-[220px] sm:max-w-[280px] h-auto object-contain object-bottom opacity-80"
+                />
               </div>
             </div>
           )}
