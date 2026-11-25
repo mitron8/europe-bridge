@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { usePaginatedList } from '../../../../hooks/usePaginatedList';
 import { StudentDetailModal } from '@/components/StudentDetailModal';
+import { TEMP_HIDE_RAZORPAY_PLANS } from '@/components/temp-plan-workaround/config';
+import { TempAssignPlanControl } from '@/components/temp-plan-workaround/TempAssignPlanControl';
 
 const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
 
@@ -388,7 +390,13 @@ export default function SuperAdminStudentsPage() {
                             {formatStatus(student.status)}
                           </span>
 
-                          {student.planName ? (
+                          {TEMP_HIDE_RAZORPAY_PLANS ? (
+                            <TempAssignPlanControl
+                              studentId={student.userId}
+                              currentPlanId={student.planId}
+                              onAssigned={refetch}
+                            />
+                          ) : student.planName ? (
                             <span className="text-[10px] font-extrabold text-germany-red bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 px-2 py-0.5 rounded-md">
                               {student.planName}
                             </span>

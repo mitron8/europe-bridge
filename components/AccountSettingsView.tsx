@@ -26,11 +26,13 @@ import { loadRazorpayScript } from '@/lib/servicesPayment';
 import { AccountProfileTab } from './account/AccountProfileTab';
 import { AccountSecurityTab } from './account/AccountSecurityTab';
 import { AccountPlansTab } from './account/AccountPlansTab';
+import { TEMP_HIDE_RAZORPAY_PLANS } from '@/components/temp-plan-workaround/config';
+import { TempStudentPlanRequestCard } from '@/components/temp-plan-workaround/TempStudentPlanRequestCard';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
 
 interface AccountSettingsViewProps {
-  forcedRole?: 'student' | 'counsellor' | 'admin' | 'superadmin' | 'marketing';
+  forcedRole?: 'student' | 'counsellor' | 'admin' | 'superadmin' | 'marketing' | 'finance';
 }
 
 interface SubscriptionPlan {
@@ -446,17 +448,38 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
 
       {/* TAB 3: Membership & Plans (Student Only) */}
       {isStudent && activeTab === 'plans' && (
-        <AccountPlansTab
-          isSubscriptionActive={isSubscriptionActive}
-          subscriptionStatus={subscriptionStatus}
-          activePlanId={activePlanId}
-          checkoutSuccess={checkoutSuccess}
-          checkoutError={checkoutError}
-          loadingSubscription={loadingSubscription}
-          plans={plans}
-          checkoutLoading={checkoutLoading}
-          onPurchasePlan={handlePurchasePlan}
-        />
+        TEMP_HIDE_RAZORPAY_PLANS ? (
+          isSubscriptionActive ? (
+            <div className="bg-white dark:bg-[#111622] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 p-6 sm:p-8 space-y-3 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Active Admission Plan</span>
+              </div>
+              <h2 className="text-xl font-black text-germany-black dark:text-white">
+                {subscriptionStatus?.plan?.name || activePlanId}
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+                Your plan is active with up to{' '}
+                <strong>{subscriptionStatus?.maxDisplayCount ?? 5}</strong> programmes shown and{' '}
+                <strong>{subscriptionStatus?.maxShortlistCount ?? 3}</strong> shortlist slots.
+              </p>
+            </div>
+          ) : (
+            <TempStudentPlanRequestCard source="student_dashboard_account" />
+          )
+        ) : (
+          <AccountPlansTab
+            isSubscriptionActive={isSubscriptionActive}
+            subscriptionStatus={subscriptionStatus}
+            activePlanId={activePlanId}
+            checkoutSuccess={checkoutSuccess}
+            checkoutError={checkoutError}
+            loadingSubscription={loadingSubscription}
+            plans={plans}
+            checkoutLoading={checkoutLoading}
+            onPurchasePlan={handlePurchasePlan}
+          />
+        )
       )}
     </div>
   );

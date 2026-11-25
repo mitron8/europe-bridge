@@ -17,6 +17,8 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { EligibilityBadge } from './EligibilityBadge';
+import { TEMP_HIDE_RAZORPAY_PLANS } from '@/components/temp-plan-workaround/config';
+import { TempStudentPlanRequestCard } from '@/components/temp-plan-workaround/TempStudentPlanRequestCard';
 
 export function MatchingSection() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
@@ -374,6 +376,24 @@ export function MatchingSection() {
           SUBSCRIPTION GATED BLOCKER (Before Payment)
       ======================================================== */}
       {!loadingResults && !isRunning && status === 'SUBSCRIPTION_REQUIRED' && (
+        TEMP_HIDE_RAZORPAY_PLANS ? (
+          <div className="space-y-4">
+            <div className="neu-card p-5 bg-white dark:bg-[#111622] border border-amber-200 dark:border-amber-800/60 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-germany-red bg-red-100/80 dark:bg-red-950/40 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5">
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  Admission Matching Access
+                </span>
+                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-200 font-semibold mt-1.5">
+                  {totalMatchedCount > 0
+                    ? `Your profile has been evaluated and ${totalMatchedCount} matching programmes were found. Request your admission package below so our team can activate your matching tier.`
+                    : 'Request your admission package below so our team can activate your matching tier.'}
+                </p>
+              </div>
+            </div>
+            <TempStudentPlanRequestCard source="student_dashboard_matching" />
+          </div>
+        ) : (
         <div className="space-y-6">
           <div className="neu-card p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF9] to-red-50/30 dark:from-[#111622] dark:via-[#0E121A] dark:to-red-950/20 border-2 border-germany-red/40 dark:border-germany-red/40 rounded-3xl space-y-6 relative overflow-hidden shadow-sm">
             <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -487,6 +507,7 @@ export function MatchingSection() {
             </div>
           </div>
         </div>
+        )
       )}
 
       {/* No run yet */}

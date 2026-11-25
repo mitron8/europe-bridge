@@ -19,6 +19,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   AlertTriangle,
+  Package,
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useChatNotificationStore } from '@/store/useChatNotificationStore';
@@ -26,6 +27,7 @@ import { useChatNotificationStore } from '@/store/useChatNotificationStore';
 const navItems = [
   { name: 'Dashboard', path: '/dashboard/admin', icon: LayoutDashboard },
   { name: 'Students', path: '/dashboard/admin/students', icon: Users },
+  { name: 'Package Requests', path: '/dashboard/admin/package-requests', icon: Package },
   { name: 'Counsellors', path: '/dashboard/admin/counsellors', icon: GraduationCap },
   { name: 'Consultations', path: '/dashboard/admin#consultations', icon: Calendar },
   { name: 'Help & Escalations', path: '/dashboard/admin/help', icon: Headset },

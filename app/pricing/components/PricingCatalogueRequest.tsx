@@ -104,9 +104,11 @@ export const PricingCatalogueRequest: React.FC<PricingCatalogueRequestProps> = (
 
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
-      await fetch(`${apiUrl}/leads`, {
+      // Temp plan workaround endpoint (replaces unimplemented /leads during package freeze)
+      const res = await fetch(`${apiUrl}/temp-plans/requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim().toLowerCase(),
@@ -117,12 +119,18 @@ export const PricingCatalogueRequest: React.FC<PricingCatalogueRequestProps> = (
           source: 'pricing_catalogue_request',
           timestamp: new Date().toISOString(),
         }),
-      }).catch(() => null);
+      });
+
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = Array.isArray(body.message) ? body.message.join(', ') : body.message;
+        throw new Error(msg || 'Failed to submit request. Please try again.');
+      }
 
       setIsSubmitted(true);
     } catch (err: any) {
-      console.error('Lead submission error:', err);
-      setIsSubmitted(true);
+      console.error('Catalogue request submission error:', err);
+      setError(err.message || 'Unable to submit your request right now.');
     } finally {
       setIsSubmitting(false);
     }
