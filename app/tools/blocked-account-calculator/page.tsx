@@ -7,6 +7,7 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { StudyFAQ } from '@/app/study/components/StudyFAQ';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   Wallet, 
   Calculator, 
@@ -336,6 +337,29 @@ export default function BlockedAccountCalculatorPage() {
                     Compare City-by-City Cost of Living &rarr;
                   </Link>
                 </div>
+
+                <SaveToolScoreCard
+                  className="mt-5"
+                  score={{
+                    toolKey: 'blocked-account',
+                    toolName: 'Blocked Account Calculator',
+                    headlineValue: `€${calculation.totalBlockedDeposit.toLocaleString()}`,
+                    headlineLabel: `${months} Months · €${calculation.totalMonthlyDeposit.toLocaleString()}/mo`,
+                    summary:
+                      currency !== 'EUR'
+                        ? `≈ ${calculation.currencySymbol}${calculation.totalLivingConverted.toLocaleString()} (${currency}) · Monthly payout: €${calculation.totalMonthlyDeposit.toLocaleString()}`
+                        : `Monthly payout: €${calculation.totalMonthlyDeposit.toLocaleString()} · Includes €${BUFFER_EUR} buffer`,
+                    payload: {
+                      months,
+                      spouseAccompanying,
+                      childrenCount,
+                      monthlyScholarship,
+                      currency,
+                      totalBlockedDeposit: calculation.totalBlockedDeposit,
+                      totalMonthlyDeposit: calculation.totalMonthlyDeposit,
+                    },
+                  }}
+                />
               </div>
 
               {/* Practical Visa Tip */}

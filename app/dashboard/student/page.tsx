@@ -23,6 +23,13 @@ import {
   type MatchedProgramItem,
   type JourneyStep,
 } from './components/StudentOverviewCards';
+import { StudentSavedToolsCard } from './components/StudentSavedToolsCard';
+import {
+  deleteSavedToolScore,
+  fetchSavedToolScores,
+  flushPendingToolScore,
+  type SavedToolScore,
+} from '@/lib/toolScores';
 import {
   Check,
   Package,
@@ -58,6 +65,7 @@ export default function StudentDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [savedToolScores, setSavedToolScores] = useState<SavedToolScore[]>([]);
 
   // Shortlisting state
   const [shortlistedIds, setShortlistedIds] = useState<Set<string>>(new Set());
@@ -120,12 +128,18 @@ export default function StudentDashboard() {
         const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
         const authHeaders = getAuthHeaders();
 
-        const [profRes, matchRes, meetRes, notifRes] = await Promise.all([
+        await flushPendingToolScore();
+
+        const [profRes, matchRes, meetRes, notifRes, toolScoresList] = await Promise.all([
           fetch(`${API_URL}/student/profile`, { credentials: 'include', headers: authHeaders }).catch(() => null),
           fetch(`${API_URL}/matching/results`, { credentials: 'include', headers: authHeaders }).catch(() => null),
           fetch(`${API_URL}/meetings/student/my-meetings`, { credentials: 'include', headers: authHeaders }).catch(() => null),
           fetch(`${API_URL}/student/notifications`, { credentials: 'include', headers: authHeaders }).catch(() => null),
+          fetchSavedToolScores().catch(() => []),
         ]);
+        if (mounted && Array.isArray(toolScoresList)) {
+          setSavedToolScores(toolScoresList);
+        }
 
         if (profRes && profRes.ok) {
           const profData = await profRes.json();
@@ -648,6 +662,16 @@ export default function StudentDashboard() {
             matchingStatus={matchingData?.status}
             totalMatchedCount={matchingData?.totalMatchedCount}
             onToggleShortlist={handleToggleShortlist}
+          />
+
+          <StudentSavedToolsCard
+            scores={savedToolScores}
+            onDelete={async (toolKey) => {
+              const ok = await deleteSavedToolScore(toolKey);
+              if (ok) {
+                setSavedToolScores((prev) => prev.filter((s) => s.toolKey !== toolKey));
+              }
+            }}
           />
         </div>
 

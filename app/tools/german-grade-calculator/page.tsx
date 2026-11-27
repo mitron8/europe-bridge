@@ -7,6 +7,7 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { StudyFAQ } from '@/app/study/components/StudyFAQ';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   Calculator, 
   HelpCircle, 
@@ -474,6 +475,26 @@ export default function GermanGradeCalculatorPage() {
                         Calculate Overall 100-Point Profile Fit →
                       </Link>
                     </div>
+
+                    <SaveToolScoreCard
+                      className="mt-5"
+                      score={{
+                        toolKey: 'german-grade',
+                        toolName: 'German Grade Calculator',
+                        headlineValue: calculation.roundedOne.toFixed(1),
+                        headlineLabel: calculation.classification.label,
+                        summary: `Exact: ${calculation.roundedTwo.toFixed(2)} · Home Score: ${yourGrade} / ${maxGrade}`,
+                        payload: {
+                          presetId: selectedPresetId,
+                          maxGrade,
+                          minPassGrade,
+                          yourGrade,
+                          roundedOne: calculation.roundedOne,
+                          roundedTwo: calculation.roundedTwo,
+                          classification: calculation.classification.label,
+                        },
+                      }}
+                    />
                   </>
                 ) : (
                   <div className="p-5 rounded-xl border border-[#e5e0d3] bg-white text-[#b4232f] text-[13px] font-medium">

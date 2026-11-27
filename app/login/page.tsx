@@ -14,6 +14,7 @@ import {
   AlertCircle 
 } from 'lucide-react';
 import { login, googleAuth } from '@/lib/auth';
+import { flushPendingToolScore } from '@/lib/toolScores';
 import { getSafeRedirectUrl } from '@/lib/safeRedirect';
 import { GoogleLogin } from '@react-oauth/google';
 import "@/app/components/landing/landing.css";
@@ -29,6 +30,14 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const rawRedirect =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('redirect')
+      : null;
+  const signupHref = rawRedirect
+    ? `/signup?redirect=${encodeURIComponent(rawRedirect)}`
+    : '/signup';
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -36,6 +45,9 @@ export default function Login() {
 
     try {
       const data = await login(email, password);
+      if (data.user?.role === 'student') {
+        await flushPendingToolScore();
+      }
       const defaultDashboard = data.user.role === 'student'
         ? '/dashboard/student'
         : `/dashboard/${data.user.role === 'superadmin' ? 'super-admin' : data.user.role}`;
@@ -56,6 +68,9 @@ export default function Login() {
     
     try {
       const data = await googleAuth(credentialResponse.credential);
+      if (data.user?.role === 'student') {
+        await flushPendingToolScore();
+      }
       const defaultDashboard = data.user.role === 'student'
         ? '/dashboard/student'
         : `/dashboard/${data.user.role === 'superadmin' ? 'super-admin' : data.user.role}`;
@@ -241,7 +256,7 @@ export default function Login() {
           {/* Register Prompt */}
           <p className="text-center text-xs font-semibold text-[#5e5b54] mt-6 pt-2 border-t border-[#f4f1ea]">
             Don&apos;t have an account yet?{' '}
-            <Link href="/signup" className="text-[#9e2a2b] font-bold hover:underline">
+            <Link href={signupHref} className="text-[#9e2a2b] font-bold hover:underline">
               Create an account
             </Link>
           </p>

@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { UserProfileData } from './AdmissionEvaluatorForm';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   Trophy, 
   RotateCcw, 
@@ -212,6 +213,28 @@ export const EvaluationResults: React.FC<EvaluationResultsProps> = ({ data, onRe
               </div>
             </div>
           </div>
+
+          {/* Save Score to Profile */}
+          <SaveToolScoreCard
+            score={{
+              toolKey: 'admission-chance',
+              toolName: 'Admission Chance Calculator',
+              headlineValue: `${fitScore} / 100`,
+              headlineLabel: bandInfo.band,
+              summary: `German Grade: ${germanGrade} · Field: ${data.field} · Tier: ${data.tier}`,
+              payload: {
+                fitScore,
+                band: bandInfo.band,
+                germanGrade,
+                field: data.field,
+                tier: data.tier,
+                english: data.english,
+                german: data.german,
+                workExp: data.workExp,
+                extras: data.extras,
+              },
+            }}
+          />
 
           {/* CTA Banner */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#16161a] text-white flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10 shadow-xl">

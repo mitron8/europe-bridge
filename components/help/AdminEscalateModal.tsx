@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
+import { ClaySelect } from '@/components/ClaySelect';
 import { ESCALATION_REASONS } from './types';
 
 interface AdminEscalateModalProps {
@@ -28,21 +29,21 @@ export function AdminEscalateModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-2xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xl max-w-lg w-full p-6 space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-2xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="my-auto bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-800">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-red-50 text-germany-red rounded-xl">
+            <div className="p-2 bg-red-50 dark:bg-red-950/40 text-germany-red rounded-xl">
               <ArrowUpRight className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-germany-black">Escalate Query to Admin</h3>
-              <p className="text-[11px] text-gray-500">Enable admin intervention and open direct admin chat</p>
+              <h3 className="text-sm font-bold text-germany-black dark:text-white">Escalate Query to Admin</h3>
+              <p className="text-[11px] text-gray-500 dark:text-gray-400">Enable admin intervention and open direct admin chat</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-gray-400 hover:text-gray-600 rounded-lg cursor-pointer"
+            className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -50,24 +51,18 @@ export function AdminEscalateModal({
 
         <form onSubmit={onSubmit} className="space-y-3">
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
               Escalation Reason *
             </label>
-            <select
+            <ClaySelect
               value={escalateReason}
-              onChange={(e) => setEscalateReason(e.target.value)}
-              className="w-full p-2.5 bg-white dark:bg-[#111622] border border-gray-200 dark:border-gray-700 text-germany-black dark:text-white rounded-xl text-xs font-medium focus:outline-none focus:border-germany-red whitespace-normal break-words cursor-pointer"
-            >
-              {ESCALATION_REASONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setEscalateReason(String(val))}
+              options={ESCALATION_REASONS.map((r) => ({ value: r, label: r }))}
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
               Administrative Note (Optional)
             </label>
             <textarea
@@ -75,7 +70,7 @@ export function AdminEscalateModal({
               onChange={(e) => setEscalateAdminNotes(e.target.value)}
               placeholder="Provide context or instructions for administrative handling..."
               rows={3}
-              className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-medium focus:outline-none focus:border-germany-red"
+              className="w-full p-2.5 bg-white dark:bg-[#0A0D14] border border-gray-200 dark:border-gray-700 text-germany-black dark:text-white rounded-xl text-xs font-medium focus:outline-none focus:border-germany-red"
             />
           </div>
 

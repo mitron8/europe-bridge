@@ -7,6 +7,7 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { StudyFAQ } from '@/app/study/components/StudyFAQ';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   GraduationCap, 
   Calculator, 
@@ -397,6 +398,35 @@ export default function EctsCreditCalculatorPage() {
                     Evaluate Admission Chances &rarr;
                   </Link>
                 </div>
+
+                <SaveToolScoreCard
+                  className="mt-5"
+                  score={{
+                    toolKey: 'ects-credits',
+                    toolName: 'ECTS Credit Calculator',
+                    headlineValue:
+                      calculatorMode === 'ratio'
+                        ? `${targetTotalEcts} ECTS`
+                        : `${hoursBasedEcts.toFixed(1)} ECTS`,
+                    headlineLabel:
+                      calculatorMode === 'ratio'
+                        ? `${degreeYears}-Year Degree`
+                        : `${totalCourseHours} Workload Hours`,
+                    summary:
+                      calculatorMode === 'ratio'
+                        ? `Selected subjects: ${totalCalculatedEcts.toFixed(1)} ECTS (${totalHomeCredits} home credits)`
+                        : `${lectureHours}h lectures + ${selfStudyHours}h self-study @ ${hoursPerEcts}h/ECTS`,
+                    payload: {
+                      calculatorMode,
+                      degreeYears,
+                      totalHomeCredits,
+                      targetTotalEcts,
+                      totalCalculatedEcts: Number(totalCalculatedEcts.toFixed(1)),
+                      hoursBasedEcts,
+                      hoursPerEcts,
+                    },
+                  }}
+                />
               </div>
 
               {/* What German Universities Look For */}

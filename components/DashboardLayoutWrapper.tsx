@@ -53,7 +53,7 @@ export default function DashboardLayoutWrapper({ children, Sidebar }: DashboardL
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden relative z-10">
         {/* Real-time Floating Notification Toast */}
         {activeNotification && (
-          <div className="fixed top-4 right-4 z-50 max-w-sm w-full animate-in slide-in-from-top-3 fade-in duration-300">
+          <div className="fixed top-3 inset-x-3 sm:inset-x-auto sm:top-4 sm:right-4 z-50 sm:max-w-sm sm:w-full animate-in slide-in-from-top-3 fade-in duration-300">
             <div className={`p-4 rounded-2xl shadow-xl border backdrop-blur-md ${
               activeNotification.isEscalation || activeNotification.type === 'escalation_alert'
                 ? 'bg-red-50/95 dark:bg-[#1A0C0E]/95 border-red-300 dark:border-red-900 text-red-900 dark:text-red-200'

@@ -7,6 +7,7 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { StudyFAQ } from '@/app/study/components/StudyFAQ';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   Building2, 
   MapPin, 
@@ -370,6 +371,29 @@ export default function CostOfLivingEstimatorPage() {
                     Explore German Scholarships (DAAD &amp; Deutschlandstipendium) &rarr;
                   </Link>
                 </div>
+
+                <SaveToolScoreCard
+                  className="mt-5"
+                  score={{
+                    toolKey: 'cost-of-living',
+                    toolName: 'Cost of Living Estimator',
+                    headlineValue: `€${breakdown.total}/mo`,
+                    headlineLabel: city.name,
+                    summary: `${housingType.toUpperCase()} housing (€${breakdown.rent}/mo) · ${
+                      breakdown.difference >= 0
+                        ? `+€${breakdown.difference} surplus`
+                        : `-€${Math.abs(breakdown.difference)} deficit`
+                    } vs €992 Sperrkonto`,
+                    payload: {
+                      city: city.name,
+                      housingType,
+                      diningStyle,
+                      totalMonthly: breakdown.total,
+                      rent: breakdown.rent,
+                      difference: breakdown.difference,
+                    },
+                  }}
+                />
               </div>
             </div>
 

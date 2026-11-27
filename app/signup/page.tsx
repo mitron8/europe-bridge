@@ -4,12 +4,17 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
   Mail,
   RefreshCw,
   ShieldCheck,
+  User,
 } from 'lucide-react';
 import { GoogleLogin } from '@react-oauth/google';
 import {
@@ -19,7 +24,10 @@ import {
   verifyPublicOtp,
 } from '@/lib/auth';
 import { useOtpCountdown } from '@/lib/useOtpCountdown';
+import { flushPendingToolScore } from '@/lib/toolScores';
 import { getSafeRedirectUrl, isSafeRedirectUrl } from '@/lib/safeRedirect';
+import "@/app/components/landing/landing.css";
+import { playfair, madisonSauvage, celinda } from "@/app/components/landing/fonts";
 
 export default function Signup() {
   const [firstName, setFirstName] = useState('');
@@ -33,6 +41,8 @@ export default function Signup() {
   const [verificationToken, setVerificationToken] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -158,6 +168,9 @@ export default function Signup() {
     
     try {
       const data = await googleAuth(credentialResponse.credential);
+      if (data.user?.role === 'student') {
+        await flushPendingToolScore();
+      }
       const defaultDashboard = data.user.role === 'student'
         ? '/dashboard/student'
         : `/dashboard/${data.user.role === 'superadmin' ? 'super-admin' : data.user.role}`;
@@ -170,225 +183,314 @@ export default function Signup() {
     }
   };
 
-  return (
-    <div className="min-h-screen flex flex-col items-center justify-center neu-bg px-4 py-12 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-germany-red/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-germany-gold/20 rounded-full blur-3xl pointer-events-none"></div>
+  const rawRedirectParam =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('redirect')
+      : null;
+  const loginHref = isSafeRedirectUrl(rawRedirectParam)
+    ? `/login?redirect=${encodeURIComponent(rawRedirectParam!.trim())}`
+    : '/login';
 
-      {/* Back to Home Link */}
-      <div className="max-w-md w-full mb-6 flex items-center justify-between z-10">
-        <Link 
-          href="/" 
-          className="inline-flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-germany-red transition-colors"
+  return (
+    <div className={`min-h-screen flex flex-col justify-between bg-[#f4f1ea] text-[#16161a] selection:bg-[#e63946] selection:text-white px-4 py-8 sm:py-12 relative overflow-hidden lp ${playfair.variable} ${madisonSauvage.variable} ${celinda.variable}`}>
+      {/* Ambient background glows */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -left-20 w-[500px] h-[500px] rounded-full bg-gradient-to-br from-[#e63946]/10 to-transparent blur-3xl select-none"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-32 -right-20 w-[500px] h-[500px] rounded-full bg-gradient-to-tl from-[#c9a35b]/15 to-transparent blur-3xl select-none"
+      />
+
+      {/* Top Bar */}
+      <header className="max-w-md w-full mx-auto flex items-center justify-between relative z-10 mb-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#5e5b54] hover:text-[#9e2a2b] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
         </Link>
-        <Link href="/" className="inline-flex items-center gap-2 font-display text-xl text-germany-black">
-          <span>Europe<span className="text-germany-red">Bridge</span></span>
+
+        <Link href="/" className="inline-flex items-center gap-2 group" aria-label="EuropeBridge Home">
+          <span aria-hidden className="flex h-4 w-1 flex-col overflow-hidden rounded-[1px]">
+            <span className="flex-1 bg-[#16161a]" />
+            <span className="flex-1 bg-[#9e2a2b]" />
+            <span className="flex-1 bg-[#d4af37]" />
+          </span>
+          <span className="text-lg font-serif font-bold text-[#16161a] tracking-tight">
+            Europe<span className="text-[#9e2a2b]">Bridge</span>
+          </span>
         </Link>
-      </div>
+      </header>
 
       {/* Main Signup Card */}
-      <div className="max-w-md w-full bg-white neu-card p-8 relative z-10 overflow-hidden shadow-[12px_12px_30px_rgba(210,205,195,0.6)]">
-        {/* Tricolor Header Strip */}
-        <div className="absolute top-0 left-0 w-full h-2 flex">
-          <div className="flex-1 bg-germany-black"></div>
-          <div className="flex-1 bg-germany-red"></div>
-          <div className="flex-1 bg-germany-gold"></div>
-        </div>
-
-        <div className="text-center mt-2 mb-6">
-          <h1 className="text-3xl font-display text-germany-black">Create Account</h1>
-          <p className="text-gray-500 font-bold text-xs mt-1">Start your German education journey today</p>
-        </div>
-
-        {error && (
-          <div className="mb-4 bg-red-50 border-2 border-germany-red text-red-700 px-4 py-2.5 rounded-xl font-bold text-xs">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSignup} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">First Name</label>
-              <input 
-                type="text" 
-                value={firstName} 
-                onChange={(e) => setFirstName(e.target.value)} 
-                required 
-                placeholder="First Name" 
-                className="w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400" 
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">Last Name</label>
-              <input 
-                type="text" 
-                value={lastName} 
-                onChange={(e) => setLastName(e.target.value)} 
-                required 
-                placeholder="Last Name" 
-                className="w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400" 
-              />
-            </div>
+      <main className="max-w-md w-full mx-auto my-auto relative z-10">
+        <div className="bg-white rounded-3xl border border-[#e5e0d3] p-6 sm:p-9 shadow-[0_20px_50px_rgba(22,22,26,0.06)] relative overflow-hidden">
+          {/* Subtle German Tricolor Accent Ribbon */}
+          <div className="absolute top-0 left-0 right-0 h-1.5 flex">
+            <div className="flex-1 bg-[#16161a]" />
+            <div className="flex-1 bg-[#9e2a2b]" />
+            <div className="flex-1 bg-[#d4af37]" />
           </div>
 
-          <div>
-            <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">Email Address</label>
-            <div className="flex gap-2 items-stretch">
-              <div className="relative flex-1">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => handleEmailChange(e.target.value)}
-                  readOnly={isEmailVerified}
-                  required
-                  placeholder="you@example.com"
-                  className={`w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400 ${
-                    isEmailVerified ? 'bg-emerald-50/60 border-emerald-300 pr-20' : ''
-                  }`}
-                />
-                {isEmailVerified && (
-                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Verified
-                  </span>
+          <div className="text-center mt-2 mb-6">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#16161a]">
+              Create Account
+            </h1>
+            <p className="text-xs sm:text-[13px] text-[#5e5b54] mt-1.5 font-medium">
+              Start your German education journey today
+            </p>
+          </div>
+
+          {error && (
+            <div className="mb-5 bg-red-50 border border-red-200 text-[#9e2a2b] px-4 py-3 rounded-2xl text-xs font-semibold flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#9e2a2b]" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSignup} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className="block text-xs font-bold text-[#4a4740] mb-1.5 ml-0.5">
+                  First Name
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-[#787369] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    required
+                    placeholder="First Name"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#dcd7cb] bg-[#faf8f3] focus:bg-white focus:border-[#16161a] focus:outline-none text-xs sm:text-sm text-[#16161a] font-medium placeholder-[#9a958c] transition-all"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#4a4740] mb-1.5 ml-0.5">
+                  Last Name
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-[#787369] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    required
+                    placeholder="Last Name"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#dcd7cb] bg-[#faf8f3] focus:bg-white focus:border-[#16161a] focus:outline-none text-xs sm:text-sm text-[#16161a] font-medium placeholder-[#9a958c] transition-all"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#4a4740] mb-1.5 ml-0.5">
+                Email Address
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2 items-stretch">
+                <div className="relative flex-1 min-w-0">
+                  <Mail className="w-4 h-4 text-[#787369] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => handleEmailChange(e.target.value)}
+                    readOnly={isEmailVerified}
+                    required
+                    placeholder="you@example.com"
+                    className={`w-full pl-10 py-2.5 rounded-xl border text-xs sm:text-sm font-medium placeholder-[#9a958c] focus:outline-none transition-all ${
+                      isEmailVerified
+                        ? 'bg-emerald-50/70 border-emerald-300 text-[#16161a] pr-20'
+                        : 'border-[#dcd7cb] bg-[#faf8f3] focus:bg-white focus:border-[#16161a] text-[#16161a] pr-3.5'
+                    }`}
+                  />
+                  {isEmailVerified && (
+                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      Verified
+                    </span>
+                  )}
+                </div>
+
+                {isEmailVerified ? (
+                  <button
+                    type="button"
+                    onClick={handleChangeVerifiedEmail}
+                    className="px-3.5 py-2.5 rounded-xl border border-[#dcd7cb] text-xs font-bold text-[#5e5b54] hover:text-[#16161a] hover:bg-[#faf8f3] transition-colors shrink-0 cursor-pointer"
+                  >
+                    Change
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleGetOtp}
+                    disabled={otpSending || isCoolingDown || !email.trim()}
+                    className="px-3.5 py-2.5 rounded-xl bg-[#16161a] hover:bg-[#9e2a2b] text-white text-xs font-bold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  >
+                    {otpSent ? <RefreshCw className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
+                    <span>
+                      {otpSending
+                        ? 'Sending...'
+                        : otpSent
+                          ? isCoolingDown
+                            ? `Resend (${secondsLeft}s)`
+                            : 'Resend OTP'
+                          : 'Get OTP'}
+                    </span>
+                  </button>
                 )}
               </div>
 
-              {isEmailVerified ? (
-                <button
-                  type="button"
-                  onClick={handleChangeVerifiedEmail}
-                  className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-extrabold text-gray-600 hover:text-germany-black hover:border-gray-400 transition-colors shrink-0 cursor-pointer"
-                >
-                  Change
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleGetOtp}
-                  disabled={otpSending || isCoolingDown || !email.trim()}
-                  className="px-3.5 py-2 rounded-xl bg-germany-black hover:bg-germany-red text-white text-xs font-extrabold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  {otpSent ? <RefreshCw className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
-                  <span>
-                    {otpSending
-                      ? 'Sending...'
-                      : otpSent
-                        ? isCoolingDown
-                          ? `Resend (${secondsLeft}s)`
-                          : 'Resend OTP'
-                        : 'Get OTP'}
-                  </span>
-                </button>
+              {otpSent && !isEmailVerified && (
+                <div className="mt-2.5 p-3 rounded-2xl bg-[#fbf8f3] border border-[#e5e0d3] space-y-2">
+                  {otpMessage && (
+                    <p className="text-[11px] font-semibold text-[#5e5b54]">{otpMessage}</p>
+                  )}
+                  <div className="flex flex-col xs:flex-row gap-2">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={6}
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="Enter 6-digit OTP"
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#dcd7cb] bg-white focus:border-[#16161a] focus:outline-none font-mono text-sm font-bold tracking-[0.25em] text-center text-[#16161a] placeholder-[#9a958c] placeholder:tracking-normal placeholder:font-sans"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleVerifyOtp}
+                      disabled={otpVerifying || otpCode.length !== 6}
+                      className="px-4 py-2 rounded-xl bg-[#9e2a2b] hover:bg-[#821f20] text-white text-xs font-bold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-1.5"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>{otpVerifying ? 'Verifying...' : 'Verify'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {isEmailVerified && (
+                <p className="mt-1.5 ml-0.5 text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Email verified. Complete your registration below.</span>
+                </p>
               )}
             </div>
 
-            {otpSent && !isEmailVerified && (
-              <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-                {otpMessage && (
-                  <p className="text-[11px] font-bold text-gray-700">{otpMessage}</p>
-                )}
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    maxLength={6}
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="Enter 6-digit OTP"
-                    className="flex-1 px-3 py-2 neu-input font-mono text-sm font-bold tracking-[0.25em] text-germany-black placeholder-gray-400 placeholder:tracking-normal placeholder:font-sans"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleVerifyOtp}
-                    disabled={otpVerifying || otpCode.length !== 6}
-                    className="px-4 py-2 rounded-xl bg-germany-red hover:bg-red-700 text-white text-xs font-extrabold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>{otpVerifying ? 'Verifying...' : 'Verify'}</span>
-                  </button>
-                </div>
+            <div>
+              <label className="block text-xs font-bold text-[#4a4740] mb-1.5 ml-0.5">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#787369] absolute left-3.5 top-3.5 pointer-events-none" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  placeholder="Minimum 6 characters"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#dcd7cb] bg-[#faf8f3] focus:bg-white focus:border-[#16161a] focus:outline-none text-xs sm:text-sm text-[#16161a] font-medium placeholder-[#9a958c] transition-all"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3.5 top-3 text-[#787369] hover:text-[#16161a] transition-colors cursor-pointer p-0.5"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
-            )}
+            </div>
 
-            {isEmailVerified && (
-              <p className="mt-1.5 ml-1 text-[11px] font-bold text-emerald-700 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Email verified. Complete your registration below.
+            <div>
+              <label className="block text-xs font-bold text-[#4a4740] mb-1.5 ml-0.5">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#787369] absolute left-3.5 top-3.5 pointer-events-none" />
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  placeholder="Re-enter your password"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#dcd7cb] bg-[#faf8f3] focus:bg-white focus:border-[#16161a] focus:outline-none text-xs sm:text-sm text-[#16161a] font-medium placeholder-[#9a958c] transition-all"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  className="absolute right-3.5 top-3 text-[#787369] hover:text-[#16161a] transition-colors cursor-pointer p-0.5"
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading || !isEmailVerified}
+              className="w-full py-3.5 px-4 rounded-xl bg-[#9e2a2b] hover:bg-[#821f20] text-white font-bold text-xs sm:text-sm transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span>{loading ? 'Creating Account...' : 'Create Student Account'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            {!isEmailVerified && (
+              <p className="text-center text-[11px] font-medium text-[#787369]">
+                Verify your email with OTP first, or continue with Google below.
               </p>
             )}
+          </form>
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-[#ece7dd]" />
+            </div>
+            <div className="relative flex justify-center text-xs font-semibold">
+              <span className="px-3 bg-white text-[#9a958c]">Or continue with</span>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">Password</label>
-            <input 
-              type="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
-              placeholder="••••••••" 
-              className="w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400" 
-            />
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-center w-full [&>div]:w-full [&>div]:flex [&>div]:justify-center">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => setError('Google Signup Failed')}
+                theme="outline"
+                size="large"
+                width="100%"
+                text="continue_with"
+                shape="pill"
+              />
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">Confirm Password</label>
-            <input 
-              type="password" 
-              value={confirmPassword} 
-              onChange={(e) => setConfirmPassword(e.target.value)} 
-              required 
-              placeholder="••••••••" 
-              className="w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400" 
-            />
-          </div>
-
-          <button 
-            type="submit" 
-            disabled={loading || !isEmailVerified}
-            className="w-full neu-btn-primary py-3 px-4 font-bold text-base cursor-pointer flex items-center justify-center gap-2 mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span>{loading ? 'Creating Account...' : 'Register'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-          {!isEmailVerified && (
-            <p className="text-center text-[11px] font-semibold text-gray-500">
-              Verify your email with OTP first, or continue with Google below.
-            </p>
-          )}
-        </form>
-
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-200"></div></div>
-          <div className="relative flex justify-center text-xs font-bold"><span className="px-3 bg-white text-gray-400">Or continue with</span></div>
+          <p className="text-center text-xs font-semibold text-[#5e5b54] mt-6 pt-2 border-t border-[#f4f1ea]">
+            Already have an account yet?{' '}
+            <Link href={loginHref} className="text-[#9e2a2b] font-bold hover:underline">
+              Sign in
+            </Link>
+          </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <div className="flex justify-center w-full [&>div]:w-full [&>div]:flex [&>div]:justify-center">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={() => setError('Google Signup Failed')}
-              theme="outline"
-              size="large"
-              width="100%"
-              text="continue_with"
-            />
-          </div>
+        {/* Security Assurance */}
+        <div className="mt-5 text-center flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#787369]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#2e7d46]" />
+          <span>256-bit bank-grade SSL encrypted connection</span>
         </div>
+      </main>
 
-        <p className="text-center text-xs font-bold text-gray-500 mt-6">
-          Already have an account?{' '}
-          <Link href="/login" className="text-germany-red font-extrabold hover:underline">
-            Login
-          </Link>
+      <footer className="max-w-md w-full mx-auto text-center mt-6 relative z-10">
+        <p className="text-[11px] font-medium text-[#9a958c]">
+          &copy; {new Date().getFullYear()} EuropeBridge Education. All rights reserved.
         </p>
-      </div>
+      </footer>
     </div>
   );
 }

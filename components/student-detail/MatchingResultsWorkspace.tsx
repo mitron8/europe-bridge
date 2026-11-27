@@ -15,6 +15,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { ProgrammeCard } from '../cards/ProgrammeCard';
+import { ClaySelect } from '@/components/ClaySelect';
 import { useLazySlice } from '@/hooks/useLazySlice';
 
 export interface MatchingResultsWorkspaceProps {
@@ -159,24 +160,27 @@ export function MatchingResultsWorkspace({
             </div>
 
             {/* University Filter Dropdown */}
-            <div className="flex items-center gap-2">
-              <select
-                value={matchUniFilter}
-                onChange={(e) => {
-                  setMatchUniFilter(e.target.value);
-                  setMatchPage?.(1);
-                }}
-                className="text-xs font-extrabold bg-[#F8F9FA] dark:bg-[#151B27] border border-gray-200/80 dark:border-gray-800/80 rounded-xl px-3 py-2 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-germany-red max-w-[340px] sm:max-w-md cursor-pointer whitespace-normal break-words leading-snug"
-              >
-                <option value="ALL">
-                  All Universities ({matchingResults.filter((r: any) => r.eligibilityStatus !== 'NOT_ELIGIBLE').length})
-                </option>
-                {matchedUniversities.map((u) => (
-                  <option key={u.name} value={u.name}>
-                    {u.name} ({u.count})
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+              <div className="w-full sm:w-72 min-w-0">
+                <ClaySelect
+                  searchable
+                  value={matchUniFilter}
+                  onChange={(val) => {
+                    setMatchUniFilter(String(val));
+                    setMatchPage?.(1);
+                  }}
+                  options={[
+                    {
+                      value: 'ALL',
+                      label: `All Universities (${matchingResults.filter((r: any) => r.eligibilityStatus !== 'NOT_ELIGIBLE').length})`,
+                    },
+                    ...matchedUniversities.map((u) => ({
+                      value: u.name,
+                      label: `${u.name} (${u.count})`,
+                    })),
+                  ]}
+                />
+              </div>
 
               {(matchSearchQuery || matchUniFilter !== 'ALL') && (
                 <button

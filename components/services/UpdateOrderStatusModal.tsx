@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { ClaySelect } from '@/components/ClaySelect';
 import { CounsellorServiceOrder } from './types';
 
 interface UpdateOrderStatusModalProps {
@@ -31,8 +32,8 @@ export function UpdateOrderStatusModal({
   if (!order) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="p-6 bg-white dark:bg-[#111622] rounded-3xl border border-[#e5e0d3] dark:border-gray-800 max-w-lg w-full space-y-5 shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="my-auto p-5 sm:p-6 bg-white dark:bg-[#111622] rounded-3xl border border-[#e5e0d3] dark:border-gray-800 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-5 shadow-2xl">
         <div className="space-y-1">
           <h3 className="text-xl font-bold text-[#16161a] dark:text-white font-display">
             Update Service Order Status
@@ -48,25 +49,19 @@ export function UpdateOrderStatusModal({
             <label className="text-xs font-bold text-[#16161a] dark:text-white block mb-1">
               Service Delivery Status
             </label>
-            <select
+            <ClaySelect
               value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full p-3 rounded-xl border border-[#dcd7cb] dark:border-gray-700 bg-white dark:bg-[#0A0D14] text-xs font-bold text-[#16161a] dark:text-white focus:outline-hidden focus:ring-1 focus:ring-germany-red cursor-pointer whitespace-normal break-words"
-            >
-              <optgroup label="Unattended / In Queue">
-                <option value="BOOKED">BOOKED (Order Received / In Queue)</option>
-                <option value="ASSIGNED">ASSIGNED (Assigned to Counselor)</option>
-                <option value="REVISION_REQUESTED">REVISION_REQUESTED (Revision in Queue)</option>
-              </optgroup>
-              <optgroup label="Attended">
-                <option value="IN_PROGRESS">IN_PROGRESS (Drafting in Progress)</option>
-                <option value="DRAFT_READY">DRAFT_READY (Draft Delivered to Student)</option>
-              </optgroup>
-              <optgroup label="Finalized">
-                <option value="COMPLETED">COMPLETED (Order Completed & Finalized)</option>
-                <option value="CANCELLED">CANCELLED (Order Cancelled)</option>
-              </optgroup>
-            </select>
+              onChange={(val) => setSelectedStatus(String(val))}
+              options={[
+                { value: 'BOOKED', label: 'BOOKED (Order Received / In Queue)' },
+                { value: 'ASSIGNED', label: 'ASSIGNED (Assigned to Counselor)' },
+                { value: 'REVISION_REQUESTED', label: 'REVISION_REQUESTED (Revision in Queue)' },
+                { value: 'IN_PROGRESS', label: 'IN_PROGRESS (Drafting in Progress)' },
+                { value: 'DRAFT_READY', label: 'DRAFT_READY (Draft Delivered to Student)' },
+                { value: 'COMPLETED', label: 'COMPLETED (Order Completed & Finalized)' },
+                { value: 'CANCELLED', label: 'CANCELLED (Order Cancelled)' },
+              ]}
+            />
             <p className="text-[11px] text-[#5e5b54] dark:text-gray-400 mt-1">
               Choosing IN_PROGRESS or DRAFT_READY will move this order to the <strong>Attended</strong> tab.
             </p>

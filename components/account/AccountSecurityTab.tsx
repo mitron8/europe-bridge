@@ -38,6 +38,7 @@ interface AccountSecurityTabProps {
   onNewPasswordChange: (val: string) => void;
   onConfirmPasswordChange: (val: string) => void;
   onSave: (e: React.FormEvent) => void;
+  onPasswordSetViaOtp?: () => void;
 }
 
 export function AccountSecurityTab({
@@ -57,6 +58,7 @@ export function AccountSecurityTab({
   onNewPasswordChange,
   onConfirmPasswordChange,
   onSave,
+  onPasswordSetViaOtp,
 }: AccountSecurityTabProps) {
   const [forgotMode, setForgotMode] = useState(false);
   const [forgotStep, setForgotStep] = useState<'send' | 'verify' | 'reset'>('send');
@@ -158,7 +160,8 @@ export function AccountSecurityTab({
         forgotNewPassword,
       );
       closeForgotMode();
-      setLocalSuccess(res.message || 'Password reset successfully via email OTP.');
+      onPasswordSetViaOtp?.();
+      setLocalSuccess(res.message || 'Password set successfully via email OTP.');
     } catch (err: any) {
       setForgotError(err?.message || 'Failed to reset password.');
     } finally {
@@ -190,7 +193,7 @@ export function AccountSecurityTab({
           <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-3">
             <div className="flex items-center gap-2 text-xs font-bold text-germany-black dark:text-white">
               <KeyRound className="w-4 h-4 text-germany-red" />
-              <span>Reset Password via Email OTP</span>
+              <span>{hasPassword ? 'Reset Password via Email OTP' : 'Set Password via Email OTP'}</span>
             </div>
             <button
               type="button"
@@ -198,7 +201,7 @@ export function AccountSecurityTab({
               className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-germany-red cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to password update</span>
+              <span>Back</span>
             </button>
           </div>
 
@@ -362,143 +365,145 @@ export function AccountSecurityTab({
             </form>
           )}
         </div>
-      ) : (
-        <>
-          {/* Google Sign-in Banner if no password set */}
-          {!hasPassword ? (
-            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs space-y-2">
+      ) : !hasPassword ? (
+            <div className="p-5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs space-y-3 max-w-xl">
               <div className="flex items-center gap-2 font-bold">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>No Current Password Required (Google Login)</span>
+                <span>Email OTP Verification Required (Google Account)</span>
               </div>
               <p className="leading-relaxed font-medium">
-                You signed in with Google and do not have an existing password. <strong>You do not need to enter a current password.</strong> Simply set a new password below to also enable direct email and password sign-in.
+                You signed in with Google and do not have a password yet. Verify your registered email with a 6-digit OTP to set a password and enable direct email &amp; password sign-in.
               </p>
-            </div>
-          ) : (
-            <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 text-xs flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Password protection is active on your account.</span>
-              </div>
               <button
                 type="button"
                 onClick={openForgotMode}
-                className="text-germany-red hover:underline font-bold text-[11px] cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-germany-red hover:bg-red-700 text-white font-bold text-xs transition-all shadow-xs cursor-pointer inline-flex items-center gap-2"
               >
-                Forgot current password? Reset via OTP &rarr;
+                <Mail className="w-4 h-4" />
+                <span>Verify Email &amp; Set Password</span>
               </button>
             </div>
-          )}
-
-          {activeSuccess && (
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{activeSuccess}</span>
-            </div>
-          )}
-
-          {securityError && (
-            <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-germany-red shrink-0" />
-              <span>{securityError}</span>
-            </div>
-          )}
-
-          <form onSubmit={onSave} className="space-y-4 max-w-xl">
-            {/* ONLY show Current Password if a password already exists */}
-            {hasPassword && (
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5 flex items-center justify-between">
-                  <span>Current Password</span>
-                  <button
-                    type="button"
-                    onClick={openForgotMode}
-                    className="text-[10px] text-germany-red hover:underline font-medium cursor-pointer"
-                  >
-                    Forgot password?
-                  </button>
-                </label>
-                <div className="relative">
-                  <input
-                    type={showCurrentPass ? 'text' : 'password'}
-                    required
-                    value={currentPassword}
-                    onChange={(e) => onCurrentPasswordChange(e.target.value)}
-                    placeholder="Enter your current password"
-                    className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors pr-10"
-                  />
-                  <button
-                    type="button"
-                    onClick={onToggleShowCurrentPass}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  >
-                    {showCurrentPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
+          ) : (
+            <>
+              <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 text-xs flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>Password protection is active on your account.</span>
                 </div>
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5 flex items-center justify-between">
-                <span>{hasPassword ? 'New Password' : 'Set New Password'}</span>
-                <span className="text-[10px] text-gray-400 font-medium">Minimum 6 characters</span>
-              </label>
-              <div className="relative">
-                <input
-                  type={showNewPass ? 'text' : 'password'}
-                  required
-                  value={newPassword}
-                  onChange={(e) => onNewPasswordChange(e.target.value)}
-                  placeholder="Enter strong new password"
-                  className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors pr-10"
-                />
                 <button
                   type="button"
-                  onClick={onToggleShowNewPass}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  onClick={openForgotMode}
+                  className="text-germany-red hover:underline font-bold text-[11px] cursor-pointer"
                 >
-                  {showNewPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  Forgot current password? Reset via OTP &rarr;
                 </button>
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
-                Confirm New Password
-              </label>
-              <input
-                type="password"
-                required
-                value={confirmPassword}
-                onChange={(e) => onConfirmPasswordChange(e.target.value)}
-                placeholder="Confirm your new password"
-                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors"
-              />
-            </div>
+              {activeSuccess && (
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{activeSuccess}</span>
+                </div>
+              )}
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={securitySaving}
-                className="px-6 py-2.5 rounded-xl bg-germany-red hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer flex items-center gap-2 disabled:opacity-60"
-              >
-                {securitySaving ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>{hasPassword ? 'Updating Password...' : 'Setting Password...'}</span>
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>{hasPassword ? 'Update Password' : 'Set Account Password'}</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-        </>
-      )}
+              {securityError && (
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-germany-red shrink-0" />
+                  <span>{securityError}</span>
+                </div>
+              )}
+
+              <form onSubmit={onSave} className="space-y-4 max-w-xl">
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5 flex items-center justify-between">
+                    <span>Current Password</span>
+                    <button
+                      type="button"
+                      onClick={openForgotMode}
+                      className="text-[10px] text-germany-red hover:underline font-medium cursor-pointer"
+                    >
+                      Forgot password?
+                    </button>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showCurrentPass ? 'text' : 'password'}
+                      required
+                      value={currentPassword}
+                      onChange={(e) => onCurrentPasswordChange(e.target.value)}
+                      placeholder="Enter your current password"
+                      className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={onToggleShowCurrentPass}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                    >
+                      {showCurrentPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5 flex items-center justify-between">
+                    <span>New Password</span>
+                    <span className="text-[10px] text-gray-400 font-medium">Minimum 6 characters</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showNewPass ? 'text' : 'password'}
+                      required
+                      value={newPassword}
+                      onChange={(e) => onNewPasswordChange(e.target.value)}
+                      placeholder="Enter strong new password"
+                      className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={onToggleShowNewPass}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                    >
+                      {showNewPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
+                    Confirm New Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => onConfirmPasswordChange(e.target.value)}
+                    placeholder="Confirm your new password"
+                    className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#151B27] border border-gray-200 dark:border-gray-800 rounded-xl text-xs sm:text-sm font-semibold text-germany-black dark:text-white focus:outline-none focus:border-germany-red focus:bg-white dark:focus:bg-[#111622] transition-colors"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={securitySaving}
+                    className="px-6 py-2.5 rounded-xl bg-germany-red hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer flex items-center gap-2 disabled:opacity-60"
+                  >
+                    {securitySaving ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Updating Password...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-4 h-4" />
+                        <span>Update Password</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
     </div>
   );
 }

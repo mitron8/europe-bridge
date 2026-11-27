@@ -271,12 +271,16 @@ export default function StudentStageGate({ type, userName }: StudentStageGatePro
 
           {/* Right Column Illustration */}
           <div className="w-full lg:w-[420px] shrink-0 flex items-center justify-center relative select-none">
+            <div
+              aria-hidden
+              className="hidden dark:block absolute inset-6 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"
+            />
             <Image
               src="/images/document-hub-locked.png"
               alt="Document Hub Locked"
               width={420}
               height={420}
-              className="w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] h-auto object-contain drop-shadow-sm pointer-events-none"
+              className="relative z-10 w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] h-auto object-contain drop-shadow-sm pointer-events-none dark:brightness-95 dark:contrast-[1.03] dark:[mask-image:radial-gradient(ellipse_84%_80%_at_50%_47%,black_56%,transparent_96%)]"
               priority
             />
           </div>

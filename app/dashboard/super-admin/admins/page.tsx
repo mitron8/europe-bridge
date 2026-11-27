@@ -108,19 +108,19 @@ export default function SuperAdminAdminsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#EBE7E0] text-gray-400 font-extrabold uppercase text-[10px]">
+                <tr className="border-b border-[#EBE7E0] dark:border-gray-800 text-gray-400 font-extrabold uppercase text-[10px]">
                   <th className="pb-3">Name</th>
                   <th className="pb-3">Email</th>
                   <th className="pb-3">Role</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EBE7E0] font-bold text-germany-black">
+              <tbody className="divide-y divide-[#EBE7E0] dark:divide-gray-800 font-bold text-germany-black dark:text-white">
                 {admins.map((admin) => (
-                  <tr key={admin.id} className="hover:bg-[#FDFBF7] relative">
+                  <tr key={admin.id} className="hover:bg-[#FDFBF7] dark:hover:bg-white/5 relative">
                     <td className="py-3.5">{admin.firstName} {admin.lastName}</td>
-                    <td className="py-3.5 text-gray-500">{admin.email}</td>
+                    <td className="py-3.5 text-gray-500 dark:text-gray-400">{admin.email}</td>
                     <td className="py-3.5">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-red-100 text-red-800 capitalize">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 capitalize">
                         {admin.role}
                       </span>
                     </td>
@@ -139,71 +139,71 @@ export default function SuperAdminAdminsPage() {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
-          <div className="bg-[#FDFBF7] dark:bg-[#111622] neu-card w-full max-w-md p-6 relative border border-transparent dark:border-gray-800 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-sm overflow-y-auto">
+          <div className="my-auto bg-[#FDFBF7] dark:bg-[#111622] rounded-3xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6 relative border border-gray-200/80 dark:border-gray-800 animate-in fade-in duration-200">
             <button 
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-gray-400 hover:text-germany-black hover:bg-[#EBE7E0] rounded-full transition-colors"
+              className="absolute top-4 right-4 p-2 text-gray-400 hover:text-germany-black dark:hover:text-white hover:bg-[#EBE7E0] dark:hover:bg-gray-800 rounded-full transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
             
-            <h2 className="text-xl font-display font-extrabold text-germany-black dark:text-white mb-6">Create Administrator</h2>
+            <h2 className="text-xl font-display font-extrabold text-germany-black dark:text-white mb-5">Create Administrator</h2>
             
             {submitError && (
-              <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-lg text-xs font-bold flex items-center gap-2">
+              <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 rounded-xl text-xs font-bold flex items-center gap-2 border border-red-200 dark:border-red-900">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{submitError}</span>
               </div>
             )}
             
             <form onSubmit={handleCreateAdmin} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-extrabold text-gray-500 uppercase tracking-wider ml-1">First Name</label>
+                  <label className="text-xs font-extrabold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">First Name</label>
                   <input
                     required
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                    className="w-full px-4 py-2.5 neu-input text-xs font-bold"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0A0D14] text-xs font-bold text-germany-black dark:text-white focus:outline-none focus:border-germany-red"
                     placeholder="Jane"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-extrabold text-gray-500 uppercase tracking-wider ml-1">Last Name</label>
+                  <label className="text-xs font-extrabold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Last Name</label>
                   <input
                     required
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                    className="w-full px-4 py-2.5 neu-input text-xs font-bold"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0A0D14] text-xs font-bold text-germany-black dark:text-white focus:outline-none focus:border-germany-red"
                     placeholder="Smith"
                   />
                 </div>
               </div>
               
               <div className="space-y-1.5">
-                <label className="text-xs font-extrabold text-gray-500 uppercase tracking-wider ml-1">Email</label>
+                <label className="text-xs font-extrabold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Email</label>
                 <input
                   required
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full px-4 py-2.5 neu-input text-xs font-bold"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0A0D14] text-xs font-bold text-germany-black dark:text-white focus:outline-none focus:border-germany-red"
                   placeholder="jane.smith@example.com"
                 />
               </div>
               
               <div className="space-y-1.5">
-                <label className="text-xs font-extrabold text-gray-500 uppercase tracking-wider ml-1">Password</label>
+                <label className="text-xs font-extrabold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Password</label>
                 <input
                   required
                   minLength={6}
                   type="password"
                   value={formData.password}
                   onChange={(e) => setFormData({...formData, password: e.target.value})}
-                  className="w-full px-4 py-2.5 neu-input text-xs font-bold"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0A0D14] text-xs font-bold text-germany-black dark:text-white focus:outline-none focus:border-germany-red"
                   placeholder="••••••••"
                 />
               </div>
@@ -212,7 +212,7 @@ export default function SuperAdminAdminsPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full neu-btn-primary py-3 text-sm font-extrabold disabled:opacity-50"
+                  className="w-full neu-btn-primary py-3 text-sm font-extrabold disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Creating...' : 'Create Administrator'}
                 </button>

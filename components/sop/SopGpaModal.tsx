@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Calculator, X, Loader2, Save } from 'lucide-react';
+import { ClaySelect } from '@/components/ClaySelect';
 
 export interface SopGpaModalProps {
   showGpaModal: boolean;
@@ -37,8 +38,8 @@ export function SopGpaModal({
   if (!showGpaModal) return null;
 
   return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-md p-6 bg-white dark:bg-[#111622] rounded-3xl border border-gray-300 dark:border-gray-700 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+          <div className="my-auto w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6 bg-white dark:bg-[#111622] rounded-3xl border border-gray-300 dark:border-gray-700 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
               <div className="flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-germany-red" />
@@ -64,17 +65,17 @@ export function SopGpaModal({
                 <label className="text-[11px] font-bold text-gray-600 dark:text-gray-400 block mb-1">
                   Grading System *
                 </label>
-                <select
+                <ClaySelect
                   value={gpaGradingSystem}
-                  onChange={(e) => setGpaGradingSystem(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white font-bold cursor-pointer whitespace-normal break-words"
-                >
-                  <option value="CGPA/10">CGPA / 10</option>
-                  <option value="CGPA/4">CGPA / 4</option>
-                  <option value="Percentage">Percentage</option>
-                  <option value="Grade">Grade</option>
-                  <option value="Other">Other</option>
-                </select>
+                  onChange={(val) => setGpaGradingSystem(String(val))}
+                  options={[
+                    { value: 'CGPA/10', label: 'CGPA / 10' },
+                    { value: 'CGPA/4', label: 'CGPA / 4' },
+                    { value: 'Percentage', label: 'Percentage' },
+                    { value: 'Grade', label: 'Grade' },
+                    { value: 'Other', label: 'Other' },
+                  ]}
+                />
               </div>
 
               <div>

@@ -101,8 +101,8 @@ function AssignCounsellorModal({
   const selectedCounsellor = counsellors.find((c) => c.id === selectedCounsellorId);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="bg-[#FDFBF7] dark:bg-[#111622] rounded-3xl w-full max-w-md p-6 relative border border-gray-200/80 dark:border-gray-800 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-150">
+      <div className="my-auto bg-[#FDFBF7] dark:bg-[#111622] rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6 relative border border-gray-200/80 dark:border-gray-800 shadow-2xl">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-gray-400 hover:text-germany-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors cursor-pointer"

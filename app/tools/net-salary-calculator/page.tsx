@@ -7,6 +7,7 @@ import { playfair, madisonSauvage, celinda } from "@/app/components/landing/font
 import LandingNavbar from "@/app/components/landing/LandingNavbar";
 import Footer from "@/app/components/Footer";
 import { StudyFAQ } from '@/app/study/components/StudyFAQ';
+import { SaveToolScoreCard } from '@/app/tools/components/SaveToolScoreCard';
 import { 
   Briefcase, 
   Calculator, 
@@ -385,6 +386,28 @@ export default function NetSalaryCalculatorPage() {
                     Check Student Cost of Living &rarr;
                   </Link>
                 </div>
+
+                <SaveToolScoreCard
+                  className="mt-5"
+                  score={{
+                    toolKey: 'net-salary',
+                    toolName: 'Net Salary & Blue Card Calculator',
+                    headlineValue: `€${calculation.netMonthly.toLocaleString()}/mo`,
+                    headlineLabel: calculation.qualifiesForBlueCard
+                      ? 'EU Blue Card Eligible'
+                      : 'Standard Skilled Worker',
+                    summary: `Net Annual: €${calculation.netAnnual.toLocaleString()} from €${grossAnnualSalary.toLocaleString()} gross (Tax Class ${taxClass})`,
+                    payload: {
+                      grossAnnualSalary,
+                      taxClass,
+                      isShortageOccupation,
+                      churchTax,
+                      netMonthly: calculation.netMonthly,
+                      netAnnual: calculation.netAnnual,
+                      qualifiesForBlueCard: calculation.qualifiesForBlueCard,
+                    },
+                  }}
+                />
               </div>
             </div>
 

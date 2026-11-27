@@ -449,6 +449,12 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
           onNewPasswordChange={setNewPassword}
           onConfirmPasswordChange={setConfirmPassword}
           onSave={handleSavePassword}
+          onPasswordSetViaOtp={() => {
+            setHasPassword(true);
+            if (user) {
+              setUser({ ...user, hasPassword: true });
+            }
+          }}
         />
       )}
 

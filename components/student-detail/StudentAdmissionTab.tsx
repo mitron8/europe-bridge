@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ClaySelect } from '@/components/ClaySelect';
 import {
   RefreshCw,
   Loader2,
@@ -150,19 +151,20 @@ export function StudentAdmissionTab({
                               {!['NOT_STARTED', 'IN_PROGRESS', 'SUBMITTED', 'ACCEPTED', 'REJECTED', 'WAITLISTED'].includes(form.applicationStatus) && (form.applicationStatus || 'Not Started')}
                             </span>
                           ) : (
-                            <select
-                              value={form.applicationStatus || 'NOT_STARTED'}
-                              disabled={readOnly}
-                              onChange={(e) => onUpdateForm(app.id, 'applicationStatus', e.target.value)}
-                              className="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#1A2234] text-gray-800 dark:text-gray-200 cursor-pointer"
-                            >
-                              <option value="NOT_STARTED">Not Started</option>
-                              <option value="IN_PROGRESS">In Progress</option>
-                              <option value="SUBMITTED">Submitted</option>
-                              <option value="ACCEPTED">Offer Received</option>
-                              <option value="REJECTED">Unsuccessful</option>
-                              <option value="WAITLISTED">Waitlisted</option>
-                            </select>
+                            <div className="min-w-[155px]">
+                              <ClaySelect
+                                value={form.applicationStatus || 'NOT_STARTED'}
+                                onChange={(val) => onUpdateForm(app.id, 'applicationStatus', String(val))}
+                                options={[
+                                  { value: 'NOT_STARTED', label: 'Not Started' },
+                                  { value: 'IN_PROGRESS', label: 'In Progress' },
+                                  { value: 'SUBMITTED', label: 'Submitted' },
+                                  { value: 'ACCEPTED', label: 'Offer Received' },
+                                  { value: 'REJECTED', label: 'Unsuccessful' },
+                                  { value: 'WAITLISTED', label: 'Waitlisted' },
+                                ]}
+                              />
+                            </div>
                           )}
                         </div>
                       </div>
