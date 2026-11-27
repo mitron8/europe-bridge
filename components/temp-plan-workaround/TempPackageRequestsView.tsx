@@ -381,7 +381,7 @@ export function TempPackageRequestsView({
                   <span>Email</span>
                 </span>
                 <a
-                  href={`mailto:${selectedRequest.email}`}
+                  href={`mailto:${encodeURIComponent(selectedRequest.email.replace(/[?&\r\n]/g, ''))}`}
                   className="font-bold text-germany-black dark:text-white hover:text-germany-red mt-1 block break-all"
                 >
                   {selectedRequest.email}

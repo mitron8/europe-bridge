@@ -105,7 +105,6 @@ export const useAppStore = create<AppState>()(
       partialize: (state) => ({
         isSidebarCollapsed: state.isSidebarCollapsed,
         isDarkMode: state.isDarkMode,
-        user: state.user,
       }),
       onRehydrateStorage: () => (state) => {
         if (typeof document !== 'undefined') {
