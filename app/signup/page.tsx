@@ -3,24 +3,131 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+} from 'lucide-react';
 import { GoogleLogin } from '@react-oauth/google';
-import { signup, googleAuth } from '@/lib/auth';
+import {
+  signup,
+  googleAuth,
+  sendPublicOtp,
+  verifyPublicOtp,
+} from '@/lib/auth';
+import { useOtpCountdown } from '@/lib/useOtpCountdown';
 import { getSafeRedirectUrl, isSafeRedirectUrl } from '@/lib/safeRedirect';
 
 export default function Signup() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpMessage, setOtpMessage] = useState('');
+  const [verificationToken, setVerificationToken] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { secondsLeft, isCoolingDown, startCountdown, resetCountdown } = useOtpCountdown();
+
+  const isEmailVerified = Boolean(verificationToken);
+
+  const handleEmailChange = (val: string) => {
+    setEmail(val);
+    if (otpSent || verificationToken || otpCode) {
+      setOtpSent(false);
+      setOtpCode('');
+      setVerificationToken('');
+      setOtpMessage('');
+      resetCountdown();
+    }
+  };
+
+  const handleChangeVerifiedEmail = () => {
+    setOtpSent(false);
+    setOtpCode('');
+    setVerificationToken('');
+    setOtpMessage('');
+    setError('');
+    resetCountdown();
+  };
+
+  const handleGetOtp = async () => {
+    setError('');
+    setOtpMessage('');
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address first.');
+      return;
+    }
+
+    setOtpSending(true);
+    try {
+      const res = await sendPublicOtp(trimmedEmail, 'REGISTER_VERIFICATION');
+      setOtpSent(true);
+      setOtpMessage(res.message || 'Verification code sent to your email.');
+      startCountdown(res.cooldownSeconds);
+    } catch (err: any) {
+      if (err?.retryAfter) {
+        setOtpSent(true);
+        startCountdown(err.retryAfter);
+      }
+      setError(err?.message || 'Failed to send verification code.');
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleVerifyOtp = async () => {
+    setError('');
+    setOtpMessage('');
+    const cleanedOtp = otpCode.trim();
+    if (!/^\d{6}$/.test(cleanedOtp)) {
+      setError('Please enter the 6-digit verification code sent to your email.');
+      return;
+    }
+
+    setOtpVerifying(true);
+    try {
+      const res = await verifyPublicOtp(
+        email.trim(),
+        'REGISTER_VERIFICATION',
+        cleanedOtp,
+      );
+      setVerificationToken(res.verificationToken);
+      setOtpMessage('Email verified successfully.');
+      resetCountdown();
+    } catch (err: any) {
+      if (err?.retryAfter) {
+        startCountdown(err.retryAfter);
+      }
+      setError(err?.message || 'Invalid or expired verification code.');
+    } finally {
+      setOtpVerifying(false);
+    }
+  };
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (!verificationToken) {
+      setError('Please verify your email address with the 6-digit OTP before registering.');
+      return;
+    }
+
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters long.');
+      return;
+    }
 
     if (password !== confirmPassword) {
       setError('Passwords do not match');
@@ -29,9 +136,9 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      // fire off the signup request
-      await signup(firstName, lastName, email, password);
-      
+      // fire off the verified signup request
+      await signup(firstName, lastName, email.trim(), password, verificationToken);
+
       const rawRedirect = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null;
       const safeRedirect = isSafeRedirectUrl(rawRedirect) ? rawRedirect.trim() : null;
       router.push(safeRedirect ? `/login?redirect=${encodeURIComponent(safeRedirect)}` : '/login');
@@ -131,14 +238,91 @@ export default function Signup() {
 
           <div>
             <label className="block text-xs font-extrabold text-germany-black mb-1 ml-1">Email Address</label>
-            <input 
-              type="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
-              placeholder="you@example.com" 
-              className="w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400" 
-            />
+            <div className="flex gap-2 items-stretch">
+              <div className="relative flex-1">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => handleEmailChange(e.target.value)}
+                  readOnly={isEmailVerified}
+                  required
+                  placeholder="you@example.com"
+                  className={`w-full px-4 py-2.5 neu-input font-bold text-germany-black text-sm placeholder-gray-400 ${
+                    isEmailVerified ? 'bg-emerald-50/60 border-emerald-300 pr-20' : ''
+                  }`}
+                />
+                {isEmailVerified && (
+                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Verified
+                  </span>
+                )}
+              </div>
+
+              {isEmailVerified ? (
+                <button
+                  type="button"
+                  onClick={handleChangeVerifiedEmail}
+                  className="px-3 py-2 rounded-xl border border-gray-300 text-xs font-extrabold text-gray-600 hover:text-germany-black hover:border-gray-400 transition-colors shrink-0 cursor-pointer"
+                >
+                  Change
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleGetOtp}
+                  disabled={otpSending || isCoolingDown || !email.trim()}
+                  className="px-3.5 py-2 rounded-xl bg-germany-black hover:bg-germany-red text-white text-xs font-extrabold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  {otpSent ? <RefreshCw className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
+                  <span>
+                    {otpSending
+                      ? 'Sending...'
+                      : otpSent
+                        ? isCoolingDown
+                          ? `Resend (${secondsLeft}s)`
+                          : 'Resend OTP'
+                        : 'Get OTP'}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            {otpSent && !isEmailVerified && (
+              <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+                {otpMessage && (
+                  <p className="text-[11px] font-bold text-gray-700">{otpMessage}</p>
+                )}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="Enter 6-digit OTP"
+                    className="flex-1 px-3 py-2 neu-input font-mono text-sm font-bold tracking-[0.25em] text-germany-black placeholder-gray-400 placeholder:tracking-normal placeholder:font-sans"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleVerifyOtp}
+                    disabled={otpVerifying || otpCode.length !== 6}
+                    className="px-4 py-2 rounded-xl bg-germany-red hover:bg-red-700 text-white text-xs font-extrabold transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>{otpVerifying ? 'Verifying...' : 'Verify'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {isEmailVerified && (
+              <p className="mt-1.5 ml-1 text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Email verified. Complete your registration below.
+              </p>
+            )}
           </div>
 
           <div>
@@ -167,12 +351,17 @@ export default function Signup() {
 
           <button 
             type="submit" 
-            disabled={loading}
-            className="w-full neu-btn-primary py-3 px-4 font-bold text-base cursor-pointer flex items-center justify-center gap-2 mt-4 disabled:opacity-50"
+            disabled={loading || !isEmailVerified}
+            className="w-full neu-btn-primary py-3 px-4 font-bold text-base cursor-pointer flex items-center justify-center gap-2 mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <span>{loading ? 'Creating Account...' : 'Register'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
+          {!isEmailVerified && (
+            <p className="text-center text-[11px] font-semibold text-gray-500">
+              Verify your email with OTP first, or continue with Google below.
+            </p>
+          )}
         </form>
 
         <div className="relative my-6">
