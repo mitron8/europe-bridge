@@ -160,6 +160,44 @@ export async function verifyDashboardPasswordOtp(otp: string) {
   }>;
 }
 
+export async function sendAccountEmailOtp(newEmail: string) {
+  const response = await fetch(`${NEXT_PUBLIC_API_URL}/auth/account/email-otp/send`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ newEmail: newEmail.trim().toLowerCase() }),
+    credentials: 'include',
+  });
+  if (!response.ok) {
+    throw await parseApiError(response, 'Failed to send verification code');
+  }
+  return response.json() as Promise<{
+    success: boolean;
+    message: string;
+    expiresInSeconds: number;
+    cooldownSeconds: number;
+  }>;
+}
+
+export async function verifyAccountEmailOtp(newEmail: string, otp: string) {
+  const response = await fetch(`${NEXT_PUBLIC_API_URL}/auth/account/email-otp/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      newEmail: newEmail.trim().toLowerCase(),
+      otp: otp.trim(),
+    }),
+    credentials: 'include',
+  });
+  if (!response.ok) {
+    throw await parseApiError(response, 'Verification failed');
+  }
+  return response.json() as Promise<{
+    success: boolean;
+    message: string;
+    verificationToken: string;
+  }>;
+}
+
 export async function resetDashboardPasswordWithOtp(
   verificationToken: string,
   newPassword: string,

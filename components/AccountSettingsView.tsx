@@ -59,6 +59,7 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
   const [firstName, setFirstName] = useState(user?.firstName || user?.first_name || '');
   const [lastName, setLastName] = useState(user?.lastName || user?.last_name || '');
   const [email, setEmail] = useState(user?.email || '');
+  const [emailVerificationToken, setEmailVerificationToken] = useState('');
   const [phone, setPhone] = useState(user?.phone || '');
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileSuccess, setProfileSuccess] = useState<string | null>(null);
@@ -177,6 +178,7 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
           firstName,
           lastName,
           email,
+          ...(emailVerificationToken ? { emailVerificationToken } : {}),
           phone,
         }),
       });
@@ -188,6 +190,7 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
       }
 
       setProfileSuccess('Account details saved successfully! Email and phone are synchronized with your profile.');
+      setEmailVerificationToken('');
       if (data.user) {
         setUser(data.user);
       }
@@ -412,6 +415,8 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
           firstName={firstName}
           lastName={lastName}
           email={email}
+          originalEmail={user?.email || ''}
+          emailVerificationToken={emailVerificationToken}
           phone={phone}
           profileSuccess={profileSuccess}
           profileError={profileError}
@@ -419,6 +424,7 @@ export default function AccountSettingsView({ forcedRole }: AccountSettingsViewP
           onFirstNameChange={setFirstName}
           onLastNameChange={setLastName}
           onEmailChange={setEmail}
+          onEmailVerified={setEmailVerificationToken}
           onPhoneChange={setPhone}
           onSave={handleSaveProfile}
         />
