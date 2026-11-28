@@ -42,6 +42,7 @@ export default function OfferConsultationPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Form inputs
   const [name, setName] = useState("");
@@ -137,9 +138,10 @@ export default function OfferConsultationPopup() {
     if (!name.trim() || !phone.trim()) return;
 
     setLoading(true);
+    setErrorMsg(null);
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
-      await fetch(`${apiUrl}/leads`, {
+      const res = await fetch(`${apiUrl}/consultations`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -147,15 +149,26 @@ export default function OfferConsultationPopup() {
           phone: `${countryCode.code} ${phone.trim()}`,
           intake,
           source: "landing_offer_consultation_popup",
-          timestamp: new Date().toISOString(),
+          metadata: {
+            countryCode: countryCode.code,
+            submittedAt: new Date().toISOString(),
+          },
         }),
-      }).catch(() => null);
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(
+          Array.isArray(errData?.message)
+            ? errData.message.join(", ")
+            : errData?.message || "Unable to submit right now. Please try again."
+        );
+      }
 
       setSubmitted(true);
       sessionStorage.setItem("eb_offer_popup_dismissed", "true");
-    } catch {
-      setSubmitted(true);
-      sessionStorage.setItem("eb_offer_popup_dismissed", "true");
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Unable to submit right now. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -225,6 +238,11 @@ export default function OfferConsultationPopup() {
 
               {/* Form */}
               <form onSubmit={handleSubmit} className="mt-3.5 sm:mt-5 space-y-3 sm:space-y-3.5">
+                {errorMsg && (
+                  <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11.5px] font-semibold text-[#851829]">
+                    {errorMsg}
+                  </div>
+                )}
                 {/* Field 1: Full Name */}
                 <div>
                   <label className="flex items-center gap-1.5 text-[11px] xs:text-xs font-bold text-[#16161a] mb-1">

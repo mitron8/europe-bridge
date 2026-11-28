@@ -20,12 +20,14 @@ import {
   Moon,
   Layers,
   Settings,
+  PhoneCall,
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useChatNotificationStore } from '@/store/useChatNotificationStore';
 
 const navItems = [
   { name: 'Dashboard', path: '/dashboard/counsellor', icon: LayoutDashboard },
+  { name: 'Consultation Leads', path: '/dashboard/counsellor/consultations', icon: PhoneCall },
   { name: 'Services Queue', path: '/dashboard/counsellor/services', icon: Layers },
   { name: 'Student Leads', path: '/dashboard/counsellor/leads', icon: UserPlus },
   { name: 'Assigned Students', path: '/dashboard/counsellor/students', icon: Users },

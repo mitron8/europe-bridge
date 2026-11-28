@@ -89,11 +89,31 @@ export const PricingModal: React.FC<PricingModalProps> = ({
 
     // Free Consultation booking
     if (isFree) {
-      setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
+      try {
+        setIsSubmitting(true);
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
+        const res = await fetch(`${apiUrl}/consultations`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+            intake,
+            source: 'pricing_free_consultation_modal',
+            metadata: { selectedPlan, field, gpa },
+          }),
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson?.message || 'Unable to book consultation. Please try again.');
+        }
         setIsSubmitted(true);
-      }, 700);
+      } catch (err: any) {
+        setErrorMessage(err?.message || 'Unable to book consultation. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
       return;
     }
 

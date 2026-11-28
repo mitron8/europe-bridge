@@ -22,6 +22,9 @@ export type CounsellorPerformance = {
   totalTicketsCount: number;
   resolvedTicketsCount: number;
   openTicketsCount: number;
+  totalConsultationsCount?: number;
+  activeConsultationsCount?: number;
+  completedConsultationsCount?: number;
 };
 
 export type Student = {

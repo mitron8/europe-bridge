@@ -315,6 +315,24 @@ export default function AdminCounsellorPage() {
                         </Link>
                       </div>
 
+                      {/* Public Consultation Leads Summary */}
+                      <div className="bg-gray-50 dark:bg-white/5 border border-gray-200/60 dark:border-gray-800/60 rounded-xl p-3 flex items-center justify-between text-xs">
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Consultation Leads
+                          </div>
+                          <div className="text-xs font-bold text-germany-black dark:text-white mt-0.5">
+                            {c.activeConsultationsCount ?? 0} Active · {c.completedConsultationsCount ?? 0} Done ({c.totalConsultationsCount ?? 0} total)
+                          </div>
+                        </div>
+                        <Link
+                          href="/dashboard/admin/consultations"
+                          className="text-[11px] font-bold text-germany-red hover:underline shrink-0"
+                        >
+                          Manage →
+                        </Link>
+                      </div>
+
                       {/* Consultation Meetings Metric Block */}
                       <div className="space-y-2 pt-1">
                         <div className="flex items-center justify-between text-xs">

@@ -4,13 +4,14 @@ import React, { use } from 'react';
 import { notFound } from 'next/navigation';
 import { Bell } from 'lucide-react';
 import { CounsellorLeads } from '@/components/CounsellorLeads';
+import { CounsellorConsultationsView } from '@/components/CounsellorConsultationsView';
 import { CounsellorStudents } from '@/components/CounsellorStudents';
 import { CounsellorServicesQueue } from '@/components/CounsellorServicesQueue';
 import { CounsellorMeetingsView } from '@/components/CounsellorMeetingsView';
 import AccountSettingsView from '@/components/AccountSettingsView';
 
 const VALID_SECTIONS = [
-  'leads', 'students', 'deadlines', 'notices', 'account', 'help', 'services'
+  'leads', 'consultations', 'students', 'deadlines', 'notices', 'account', 'help', 'services'
 ];
 
 export default function CounsellorSectionPage({ params }: { params: Promise<{ section: string }> }) {
@@ -29,6 +30,8 @@ export default function CounsellorSectionPage({ params }: { params: Promise<{ se
         <div className="neu-card p-6 bg-white dark:bg-[#111622] space-y-4">
           <CounsellorLeads />
         </div>
+      ) : section === 'consultations' ? (
+        <CounsellorConsultationsView />
       ) : section === 'students' ? (
         <div className="neu-card p-6 bg-white dark:bg-[#111622] space-y-4">
           <CounsellorStudents />

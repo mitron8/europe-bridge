@@ -16,14 +16,38 @@ export const InsuranceBookingForm = () => {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMsg(null);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
+      const res = await fetch(`${apiUrl}/consultations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email.trim().toLowerCase(),
+          phone: formData.phone.trim(),
+          source: 'study_health_insurance_booking',
+          metadata: {
+            status: formData.status,
+            targetUniversity: formData.targetUniversity,
+          },
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.message || 'Could not submit inquiry right now.');
+      }
       setSubmitted(true);
-    }, 800);
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Could not submit inquiry right now.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -61,6 +85,11 @@ export const InsuranceBookingForm = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {errorMsg && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {errorMsg}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-mono uppercase tracking-wider text-[var(--lp-muted)]">First Name *</label>

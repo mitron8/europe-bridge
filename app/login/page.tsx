@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   ArrowLeft, 
@@ -105,15 +106,15 @@ export default function Login() {
           <span>Back to Home</span>
         </Link>
 
-        <Link href="/" className="inline-flex items-center gap-2 group" aria-label="EuropeBridge Home">
-          <span aria-hidden className="flex h-4 w-1 flex-col overflow-hidden rounded-[1px]">
-            <span className="flex-1 bg-[#16161a]" />
-            <span className="flex-1 bg-[#9e2a2b]" />
-            <span className="flex-1 bg-[#d4af37]" />
-          </span>
-          <span className="text-lg font-serif font-bold text-[#16161a] tracking-tight">
-            Europe<span className="text-[#9e2a2b]">Bridge</span>
-          </span>
+        <Link href="/" className="inline-flex items-center group" aria-label="EuropeBridge Home">
+          <Image
+            src="/logo.png"
+            alt="EuropeBridge"
+            width={160}
+            height={32}
+            priority
+            className="h-7 w-auto object-contain"
+          />
         </Link>
       </header>
 

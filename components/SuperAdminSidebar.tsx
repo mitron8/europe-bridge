@@ -25,6 +25,7 @@ import {
   Sun,
   Moon,
   Package,
+  Calendar,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAppStore } from '@/store/useAppStore';
@@ -33,6 +34,7 @@ const navItems = [
   { name: 'Dashboard', path: '/dashboard/super-admin', icon: ShieldAlert },
   { name: 'Students', path: '/dashboard/super-admin/students', icon: Users },
   { name: 'Package Requests', path: '/dashboard/super-admin/package-requests', icon: Package },
+  { name: 'Consultations', path: '/dashboard/super-admin/consultations', icon: Calendar },
   { name: 'Counsellors', path: '/dashboard/super-admin/counsellors', icon: UserCheck },
   { name: 'Admins', path: '/dashboard/super-admin/admins', icon: Building },
   { name: 'Help & Issue Audit', path: '/dashboard/super-admin/help', icon: HelpCircle },

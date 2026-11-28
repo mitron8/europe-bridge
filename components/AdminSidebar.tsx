@@ -29,7 +29,7 @@ const navItems = [
   { name: 'Students', path: '/dashboard/admin/students', icon: Users },
   { name: 'Package Requests', path: '/dashboard/admin/package-requests', icon: Package },
   { name: 'Counsellors', path: '/dashboard/admin/counsellors', icon: GraduationCap },
-  { name: 'Consultations', path: '/dashboard/admin#consultations', icon: Calendar },
+  { name: 'Consultations', path: '/dashboard/admin/consultations', icon: Calendar },
   { name: 'Help & Escalations', path: '/dashboard/admin/help', icon: Headset },
 ];
 
