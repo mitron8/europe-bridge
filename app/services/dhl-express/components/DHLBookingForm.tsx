@@ -221,7 +221,7 @@ export const DHLBookingForm = () => {
                 1. Number of Application Packets *
               </label>
               
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3">
                 {[1, 2, 3].map((num) => (
                   <button
                     key={num}

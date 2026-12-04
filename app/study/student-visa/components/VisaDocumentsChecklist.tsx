@@ -65,7 +65,7 @@ export const VisaDocumentsChecklist = () => {
       </div>
 
       {/* Category Tabs */}
-      <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1">
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 py-1">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isActive = activeTab === cat.id;

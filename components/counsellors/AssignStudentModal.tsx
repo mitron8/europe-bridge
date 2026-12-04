@@ -91,7 +91,7 @@ export function AssignStudentModal({
         </h2>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Counsellor</p>
               <p className="text-sm font-extrabold text-germany-black dark:text-white">

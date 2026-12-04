@@ -318,7 +318,7 @@ export default function ServicesHubPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               
               {/* Category Pills (Matching Landing Page ToolsIndex) */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none rounded-full border border-[var(--lp-rule)] bg-white/70 p-1.5 backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-full border border-[var(--lp-rule)] bg-white/70 p-1.5 backdrop-blur-sm">
                 {categories.map((cat) => {
                   const isSelected = selectedCategory === cat.id;
                   return (

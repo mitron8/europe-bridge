@@ -48,7 +48,7 @@ export function AdminTicketThread({
   messagesEndRef,
 }: AdminTicketThreadProps) {
   return (
-    <div className="lg:col-span-7 bg-white rounded-2xl border border-gray-200/80 shadow-xs flex flex-col h-[760px] overflow-hidden">
+    <div className="lg:col-span-7 bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs flex flex-col h-[560px] lg:h-[760px] overflow-hidden">
       {isLoadingDetails ? (
         <div className="flex-1 flex items-center justify-center text-xs text-gray-400">
           Loading inquiry thread...

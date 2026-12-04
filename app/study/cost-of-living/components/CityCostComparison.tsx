@@ -96,7 +96,7 @@ export const CityCostComparison = () => {
                 {city.desc}
               </p>
 
-              <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#e2ddd3]/60 text-center">
+              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3 pt-3 border-t border-[#e2ddd3]/60 text-center">
                 <div className="p-3 bg-[#ece7dd]/40 rounded-xl border border-[#e2ddd3]/70">
                   <div className="text-[10px] font-semibold text-[var(--lp-muted)] uppercase tracking-wider">WG Room</div>
                   <div className="text-sm font-semibold text-[var(--lp-text)] mt-0.5">{city.wgCost}</div>

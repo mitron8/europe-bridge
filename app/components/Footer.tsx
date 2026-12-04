@@ -35,8 +35,8 @@ const Twitter = ({ className }: { className?: string }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-[#111111] bg-germany-black text-white pt-20 pb-10 px-4 relative z-20 border-t-4 border-germany-red">
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-[#111111] bg-germany-black text-white pt-16 sm:pt-20 pb-10 px-5 sm:px-8 lg:px-12 relative z-20 border-t-4 border-germany-red">
+      <div className="max-w-[1280px] mx-auto">
         
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
@@ -111,9 +111,9 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-bold text-gray-500">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-bold text-gray-400">
           <p>© {new Date().getFullYear()} EuropeBridge GmbH. All rights reserved.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link href="/imprint" className="hover:text-white transition-colors">Imprint (Impressum)</Link>

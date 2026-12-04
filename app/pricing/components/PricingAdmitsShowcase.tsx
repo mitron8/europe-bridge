@@ -75,8 +75,8 @@ export const PricingAdmitsShowcase: React.FC = () => {
               key={idx}
               className="p-6 sm:p-7 rounded-3xl bg-white border border-[#e5e0d3] shadow-2xs hover:shadow-sm transition-all space-y-4"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
+              <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+                <div className="min-w-0">
                   <h3 className="font-serif font-bold text-lg text-[#16161a]">
                     {admit.admittedUni}
                   </h3>
@@ -89,7 +89,7 @@ export const PricingAdmitsShowcase: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-[11px] text-[#787369] font-medium py-2 border-y border-[#ece7dd]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#787369] font-medium py-2 border-y border-[#ece7dd]">
                 <span>Student: <strong className="text-[#16161a]">{admit.name}</strong></span>
                 <span>·</span>
                 <span>{admit.undergrad}</span>

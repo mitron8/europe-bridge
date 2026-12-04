@@ -19,7 +19,7 @@ export const ProcessContent = () => {
     <section className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column - Steps */}
-        <div className="lg:col-span-8 space-y-8">
+        <div className="lg:col-span-8 min-w-0 space-y-8">
           {/* Step 1 */}
           <div id="section-research" className="scroll-mt-32 bg-[#faf8f3] rounded-2xl p-6 sm:p-8 border border-[#e5e0d3] space-y-5">
             <div className="flex items-start gap-4">
@@ -174,10 +174,10 @@ export const ProcessContent = () => {
                   <div className="w-10 h-10 rounded-xl bg-[#eae5db] flex items-center justify-center text-[var(--lp-red)] font-serif text-lg font-bold shrink-0">
                     4
                   </div>
-                  <div className="space-y-4 flex-1">
+                  <div className="space-y-4 flex-1 min-w-0">
                     <div>
                       <h2 className="font-serif text-xl sm:text-2xl font-normal text-[var(--lp-ink)] flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4 text-[var(--lp-red)]" />
+                        <TrendingUp className="w-4 h-4 text-[var(--lp-red)] shrink-0" />
                         <span>Track Applications &amp; Admission Offers</span>
                       </h2>
                       <p className="text-xs text-[var(--lp-muted)] mt-0.5">Understand admission outcomes and conditions</p>

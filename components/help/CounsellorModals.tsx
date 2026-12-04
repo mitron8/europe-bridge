@@ -26,7 +26,7 @@ export function CounsellorResolveModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-2xl border border-gray-200 dark:border-gray-800 max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-bold text-germany-black">Mark Query as Resolved</h3>
           <button
@@ -102,7 +102,7 @@ export function CounsellorEscalateModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-2xl border border-gray-200 dark:border-gray-800 max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-germany-red font-bold text-base">
             <AlertTriangle className="w-5 h-5" />

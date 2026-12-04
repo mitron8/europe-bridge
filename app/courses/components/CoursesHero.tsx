@@ -52,7 +52,7 @@ export function CoursesHero({
 
         {/* Hero Title & Badge */}
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#dcd7cb] bg-[#f3efe6] px-3.5 py-1 text-[11.5px] sm:text-[12px] font-medium text-[#4a4740] shadow-2xs mb-3.5">
+          <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#dcd7cb] bg-[#f3efe6] px-3.5 py-1 text-[11.5px] sm:text-[12px] font-medium text-[#4a4740] shadow-2xs mb-3.5 max-w-full">
             <span className="font-semibold text-[#16161a]">Winter 2026 & Summer 2027</span>
             <span className="text-[#9a958c]">|</span>
             <span>DAAD & Uni-Assist Verified Database</span>
@@ -121,7 +121,7 @@ export function CoursesHero({
         </div>
 
         {/* Key Metrics Banner */}
-        <div className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t border-[#e5e0d3] pt-6">
+        <div className="mt-9 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t border-[#e5e0d3] pt-6">
           <div className="flex items-center gap-3 rounded-xl border border-[#e5e0d3] bg-[#fcfbf7] p-3 sm:p-3.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e5e0d3] bg-[#f4f1ea] text-[#16161a]">
               <GraduationCap className="h-4 w-4" />

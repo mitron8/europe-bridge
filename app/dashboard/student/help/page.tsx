@@ -389,7 +389,7 @@ export default function StudentHelpPage() {
           <div className="flex-1 bg-germany-gold"></div>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h1 className="text-xl sm:text-2xl font-display font-bold text-germany-black dark:text-white">
               Help & Support Desk
@@ -399,26 +399,28 @@ export default function StudentHelpPage() {
             </p>
           </div>
 
-          <button
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
               type="button"
               onClick={() => setIsMeetingModalOpen(true)}
               className="neu-btn-primary py-2 px-3.5 text-xs font-black inline-flex items-center gap-1.5 shadow-sm"
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               <span>Book Strategy Meeting</span>
             </button>
             <button
               onClick={() => fetchTickets()}
               title="Refresh Queries"
-            className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors cursor-pointer"
-          >
-            <RotateCw className="w-4 h-4" />
-          </button>
+              className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors cursor-pointer"
+            >
+              <RotateCw className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1.5 p-1.5 bg-gray-100 dark:bg-[#0E121A] rounded-xl border border-gray-200 dark:border-gray-800 w-fit">
+      <div className="flex items-center gap-1.5 p-1.5 bg-gray-100 dark:bg-[#0E121A] rounded-xl border border-gray-200 dark:border-gray-800 w-fit max-w-full overflow-x-auto">
         <button
           onClick={() => {
             setActiveTab('my_queries');

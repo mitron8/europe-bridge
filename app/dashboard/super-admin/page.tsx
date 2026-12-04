@@ -41,10 +41,10 @@ export default function SuperAdminDashboard() {
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              href="/dashboard/super-admin/reports"
+              href="/dashboard/super-admin/finance"
               className="bg-germany-red hover:bg-[#D62839] text-white py-2.5 px-4 text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-2"
             >
-              <span>Platform Reports</span>
+              <span>Finance &amp; Reports</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

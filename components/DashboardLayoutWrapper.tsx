@@ -38,7 +38,7 @@ export default function DashboardLayoutWrapper({ children, Sidebar }: DashboardL
   }, [isDarkMode]);
 
   return (
-    <div className="dashboard-container flex h-screen w-full bg-dashboard-bg overflow-hidden relative">
+    <div className="dashboard-container flex h-[100dvh] w-full bg-dashboard-bg overflow-hidden relative">
       {/* Sidebar Component */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -50,7 +50,7 @@ export default function DashboardLayoutWrapper({ children, Sidebar }: DashboardL
         />
       )}
 
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden relative z-10">
+      <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-hidden relative z-10">
         {/* Real-time Floating Notification Toast */}
         {activeNotification && (
           <div className="fixed top-3 inset-x-3 sm:inset-x-auto sm:top-4 sm:right-4 z-50 sm:max-w-sm sm:w-full animate-in slide-in-from-top-3 fade-in duration-300">

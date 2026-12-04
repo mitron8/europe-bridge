@@ -55,7 +55,7 @@ export const PricingFAQ: React.FC = () => {
   };
 
   return (
-    <section className="lp-container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 max-w-4xl">
+    <section id="faq" className="lp-container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 max-w-4xl scroll-mt-24">
       <div className="text-center space-y-3 mb-12">
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9e2a2b] bg-[#9e2a2b]/10 px-3.5 py-1 rounded-full border border-[#9e2a2b]/20 inline-block">
           Got Questions?

@@ -139,7 +139,7 @@ export default function ImprintPage() {
                   href="https://ec.europa.eu/consumers/odr" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[var(--lp-red)] font-semibold hover:underline"
+                  className="text-[var(--lp-red)] font-semibold hover:underline break-all"
                 >
                   https://ec.europa.eu/consumers/odr
                 </a>.

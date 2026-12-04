@@ -105,16 +105,16 @@ export default function Hero() {
               TU9 admissions, APS, blocked account and visa — guided end-to-end by alumni of Germany&apos;s top
               universities.
             </p>
-            <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/tools/admission-chance" className="lp-btn lp-btn--dark">
-                Check admission chances <ArrowRight className="h-4 w-4" />
+            <div className="hero-fade mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Link href="/tools/admission-chance" className="lp-btn lp-btn--dark w-full sm:w-auto">
+                Check admission chances <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
               <button
                 type="button"
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent("open-offer-modal"));
                 }}
-                className="lp-btn lp-btn--ghost cursor-pointer"
+                className="lp-btn lp-btn--ghost cursor-pointer w-full sm:w-auto"
               >
                 Book a consultation
               </button>

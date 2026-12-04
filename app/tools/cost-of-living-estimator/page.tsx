@@ -166,7 +166,7 @@ export default function CostOfLivingEstimatorPage() {
                   <label className="block text-[12px] font-bold uppercase tracking-wider text-[#4a4740] mb-2.5">
                     1. Select Target University City
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2">
                     {CITIES.map((c) => {
                       const isSelected = selectedCityName === c.name;
                       return (
@@ -180,9 +180,9 @@ export default function CostOfLivingEstimatorPage() {
                               : 'bg-[#faf8f3] border-[#e5e0d3] text-[#4a4740] hover:border-[#16161a]'
                           }`}
                         >
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-1.5 min-w-0">
                             <span className="text-[12.5px] font-bold truncate">{c.name}</span>
-                            <span className={`text-[9.5px] px-1.5 py-0.5 rounded font-bold uppercase ${
+                            <span className={`text-[9.5px] px-1.5 py-0.5 rounded font-bold uppercase shrink-0 ${
                               c.tier === 'High' ? 'text-[#9e2a2b] bg-[#9e2a2b]/10' :
                               c.tier === 'Medium' ? 'text-[#787369] bg-[#e5e0d3]' :
                               'text-[#16161a] bg-[#e5e0d3]'
@@ -238,7 +238,7 @@ export default function CostOfLivingEstimatorPage() {
                   <label className="block text-[12px] font-bold uppercase tracking-wider text-[#4a4740] mb-2.5">
                     3. Dining &amp; Lifestyle Pattern
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {[
                       { id: 'home', label: 'Cook at Home', desc: 'Aldi, Lidl, Rewe' },
                       { id: 'balanced', label: 'Balanced', desc: 'Mensa + Cooking' },

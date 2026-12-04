@@ -180,7 +180,7 @@ export default function Comparison() {
                 data-reveal
                 className="overflow-hidden rounded-2xl border border-white/12 bg-[#1b1b22] p-6 shadow-md"
               >
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                   <h3 className="lp-serif text-[22px] font-semibold text-white">{r.feature}</h3>
                   <span className="text-[11px] font-semibold text-white/45">{r.tagline}</span>
                 </div>
@@ -198,7 +198,7 @@ export default function Comparison() {
 
                   {/* EuropeBridge */}
                   <div className="rounded-xl border border-[var(--lp-red)]/35 bg-white/[0.07] p-4 shadow-xs">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#ff808d] mb-1.5 flex items-center justify-between">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#ff808d] mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                       <span className="flex items-center gap-1.5">
                         <Check className="h-3.5 w-3.5 stroke-[3]" /> EuropeBridge
                       </span>
@@ -219,12 +219,12 @@ export default function Comparison() {
             className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-md px-6 py-4.5 sm:flex-row sm:px-8"
           >
             <div className="flex items-center gap-3 text-[13.5px] text-white/70">
-              <span className="h-2 w-2 rounded-full bg-[var(--lp-red)] shadow-[0_0_8px_var(--lp-red)]" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--lp-red)] shadow-[0_0_8px_var(--lp-red)]" />
               <span>Ready to apply to tuition-free German universities with verified alumni mentorship?</span>
             </div>
             <Link
               href="/tools/admission-chance"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold text-white hover:text-[var(--lp-gold-soft)] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 py-2 text-[13px] font-semibold text-white hover:text-[var(--lp-gold-soft)] transition-colors shrink-0"
             >
               Check admission chances <ArrowRight className="h-4 w-4" />
             </Link>

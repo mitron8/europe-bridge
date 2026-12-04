@@ -48,7 +48,7 @@ export const ScholarshipsHero = () => {
             </p>
 
             {/* Quick Metrics */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4 pt-2">
               <div className="bg-[var(--lp-card)] rounded-2xl p-4 sm:p-5 border border-[#e5e0d3] text-center shadow-xs">
                 <span className="block lp-serif text-2xl sm:text-3xl font-bold text-[var(--lp-text)]">0€</span>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--lp-muted)] mt-1 block">Public Tuition</span>

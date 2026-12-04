@@ -32,7 +32,7 @@ export function DeliverDraftModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="p-6 bg-white dark:bg-[#111622] rounded-3xl border border-[#e5e0d3] dark:border-gray-800 max-w-lg w-full space-y-5 shadow-2xl">
+      <div className="p-6 bg-white dark:bg-[#111622] rounded-3xl border border-[#e5e0d3] dark:border-gray-800 max-w-lg w-full max-h-[90dvh] overflow-y-auto space-y-5 shadow-2xl">
         <div className="space-y-1">
           <h3 className="text-xl font-bold text-[#16161a] dark:text-white font-display">
             Deliver Draft to Student

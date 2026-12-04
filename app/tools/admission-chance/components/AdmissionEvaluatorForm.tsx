@@ -427,23 +427,23 @@ export const AdmissionEvaluatorForm = () => {
           </AnimatePresence>
 
           {/* Form Action Controls */}
-          <div className="mt-8 pt-6 border-t border-[#e5e0d3] flex items-center justify-between">
+          <div className="mt-8 pt-6 border-t border-[#e5e0d3] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
             <button
               onClick={handleBack}
               disabled={currentStep === 1}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-2 border border-[#e5e0d3] ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 border border-[#e5e0d3] cursor-pointer ${
                 currentStep === 1 
                   ? 'opacity-40 cursor-not-allowed bg-transparent text-[var(--lp-text-muted)]' 
                   : 'bg-white text-[var(--lp-text)] hover:border-[#cfc8b8]'
               }`}
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back</span>
             </button>
 
             <button
               onClick={handleNext}
-              className="lp-btn lp-btn--red px-7 py-3 text-xs font-bold inline-flex items-center gap-2"
+              className="lp-btn lp-btn--red w-full sm:w-auto px-7 py-3 text-xs font-bold inline-flex items-center justify-center gap-2"
             >
               <span>{currentStep === totalSteps ? 'Calculate My Chances' : 'Next Step'}</span>
               <ArrowRight className="w-4 h-4" />

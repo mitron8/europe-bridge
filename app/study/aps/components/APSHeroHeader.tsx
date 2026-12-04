@@ -42,7 +42,7 @@ export const APSHeroHeader = () => {
 
             {/* At a Glance Box */}
             <div className="bg-[#ece7dd]/70 border border-[#ded8cb] rounded-2xl p-6 relative overflow-hidden shadow-[0_8px_24px_rgba(22,22,26,0.04)]">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--lp-red)] bg-white/80 border border-[#e5e0d3] shadow-xs">
                   At a Glance Summary
                 </span>
@@ -68,7 +68,7 @@ export const APSHeroHeader = () => {
               </h3>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <Banknote className="w-5 h-5 text-[var(--lp-red)]" />
                     <div>
@@ -79,7 +79,7 @@ export const APSHeroHeader = () => {
                   <span className="text-[10px] font-semibold text-[var(--lp-red)] bg-[var(--lp-red)]/10 px-2 py-0.5 rounded-full">CCAvenue / Transfer</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <Clock className="w-5 h-5 text-[var(--lp-gold)]" />
                     <div>
@@ -90,7 +90,7 @@ export const APSHeroHeader = () => {
                   <span className="text-[10px] font-semibold text-[var(--lp-gold)] bg-[var(--lp-gold-soft)]/50 px-2 py-0.5 rounded-full">Apply Early</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <FileCheck2 className="w-5 h-5 text-[var(--lp-red)]" />
                     <div>
@@ -101,7 +101,7 @@ export const APSHeroHeader = () => {
                   <span className="text-[10px] font-semibold text-[var(--lp-text)] bg-[#ece7dd] px-2.5 py-1 rounded-full border border-[#e2ddd3]">No Expiry</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#ece7dd]/50 border border-[#e2ddd3] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <ShieldCheck className="w-5 h-5 text-blue-600" />
                     <div>

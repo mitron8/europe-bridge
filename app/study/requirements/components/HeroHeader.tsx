@@ -59,7 +59,7 @@ export const HeroHeader = () => {
               transition={{ duration: 0.2 }}
               className="bg-[#ece7dd]/70 border border-[#ded8cb] rounded-3xl p-6 sm:p-7 relative overflow-hidden shadow-[0_8px_24px_rgba(22,22,26,0.04)]"
             >
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--lp-red)] bg-white/80 border border-[#e5e0d3] shadow-xs">
                   <Compass className="w-3.5 h-3.5 text-[var(--lp-red)]" /> At a Glance Summary
                 </span>
@@ -100,15 +100,15 @@ export const HeroHeader = () => {
               </p>
 
               <div className="space-y-2.5">
-                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex items-center justify-between text-xs">
+                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--lp-text)]">1.0 &ndash; 1.5 (Very Good)</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[var(--lp-ink)] text-white text-[10.5px] font-semibold">TU9 Competitive</span>
                 </div>
-                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex items-center justify-between text-xs">
+                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--lp-text)]">1.6 &ndash; 2.5 (Good)</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 text-[10.5px] font-semibold">Strong Eligibility</span>
                 </div>
-                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex items-center justify-between text-xs">
+                <div className="p-3.5 bg-[#ece7dd]/60 rounded-xl border border-[#ded8cb] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--lp-text)]">2.6 &ndash; 3.0 (Satisfactory)</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 text-[10.5px] font-semibold">Non-NC Recommended</span>
                 </div>

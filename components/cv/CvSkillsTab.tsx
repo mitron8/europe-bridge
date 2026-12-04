@@ -92,7 +92,7 @@ export function CvSkillsTab({
 
           {/* Languages */}
           <div className="neu-card p-6 bg-white dark:bg-[#111622] border border-gray-200/80 dark:border-gray-800 space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 dark:border-gray-800 pb-3">
               <div>
                 <h2 className="text-xs font-black uppercase tracking-wider text-gray-400">
                   Languages &amp; Proficiency
@@ -118,8 +118,8 @@ export function CvSkillsTab({
 
             <div className="space-y-3">
               {formData.languages.map((lang, lIdx) => (
-                <div key={lIdx} className="flex items-center gap-3 p-3 bg-[#FDFBF7] dark:bg-[#151B27] border border-[#EBE7E0] dark:border-gray-800 rounded-xl">
-                  <div className="flex-1">
+                <div key={lIdx} className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 p-3 bg-[#FDFBF7] dark:bg-[#151B27] border border-[#EBE7E0] dark:border-gray-800 rounded-xl">
+                  <div className="flex-1 min-w-0">
                     <input
                       type="text"
                       value={lang.name}
@@ -132,7 +132,8 @@ export function CvSkillsTab({
                       placeholder="Language (e.g. German, English, Hindi)"
                     />
                   </div>
-                  <div className="w-48">
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="flex-1 sm:w-48 min-w-0">
                     <input
                       type="text"
                       value={lang.level}
@@ -144,14 +145,15 @@ export function CvSkillsTab({
                       className="w-full px-3 py-1.5 bg-white dark:bg-[#151B27] border border-[#EBE7E0] dark:border-gray-800 rounded-lg text-xs font-bold text-gray-800 dark:text-gray-200"
                       placeholder="Level (e.g. B2, Native, IELTS 7.5)"
                     />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteLanguage(lIdx)}
+                      className="p-1.5 text-gray-400 hover:text-red-600 transition-colors cursor-pointer shrink-0"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteLanguage(lIdx)}
-                    className="p-1.5 text-gray-400 hover:text-red-600 transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
                 </div>
               ))}
             </div>

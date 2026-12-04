@@ -24,7 +24,7 @@ export function CounsellorCancelModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display font-extrabold text-base text-germany-black dark:text-white text-germany-red">
             Cancel Meeting
@@ -96,7 +96,7 @@ export function CounsellorDeclineRescheduleModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <AlertCircle className="w-5 h-5 text-amber-500" />
@@ -189,7 +189,7 @@ export function CounsellorBlockSlotModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display font-extrabold text-base text-germany-black dark:text-white">
             Block Counsellor Availability
@@ -318,7 +318,7 @@ export function CounsellorMeetingLinkModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-lg p-6 space-y-4">
+      <div className="bg-white dark:bg-[#111622] rounded-3xl border border-gray-200/80 dark:border-gray-800 shadow-2xl w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">

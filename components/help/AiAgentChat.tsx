@@ -113,7 +113,7 @@ export default function AiAgentChat({ onAskCounsellor }: AiAgentChatProps) {
   };
 
   return (
-    <div className="flex flex-col h-[560px] bg-white rounded-2xl border border-gray-200/80 shadow-[2px_2px_8px_rgba(71,85,105,0.04)] overflow-hidden relative">
+    <div className="flex flex-col h-[70dvh] min-h-[420px] sm:h-[560px] bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-[2px_2px_8px_rgba(71,85,105,0.04)] overflow-hidden relative">
       {/* Subtle German Tricolor Accent */}
       <div className="w-full h-[3px] flex shrink-0">
         <div className="flex-1 bg-germany-black"></div>
@@ -122,8 +122,7 @@ export default function AiAgentChat({ onAskCounsellor }: AiAgentChatProps) {
       </div>
 
       {/* Sub-header */}
-      {/* Sub-header */}
-      <div className="px-5 py-3.5 border-b border-gray-200/70 flex items-center justify-between bg-white">
+      <div className="px-4 sm:px-5 py-3.5 border-b border-gray-200/70 dark:border-gray-800 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#111622]">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-germany-gold/25 flex items-center justify-center text-germany-black">
             <Bot className="w-4 h-4 text-germany-red" />

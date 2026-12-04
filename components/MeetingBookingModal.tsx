@@ -383,7 +383,7 @@ export function MeetingBookingModal({
               )}
 
               {/* Top 3 Metadata Chips Row */}
-              <div className="grid grid-cols-3 gap-2 pb-3 border-b border-gray-100 dark:border-gray-800">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2 pb-3 border-b border-gray-100 dark:border-gray-800">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#E63946] flex items-center justify-center shrink-0">
                     <Clock className="w-3.5 h-3.5" />
@@ -531,7 +531,7 @@ export function MeetingBookingModal({
                         <span>Morning <span className="font-normal text-gray-600 dark:text-gray-300">(9:00 AM – 12:00 PM IST)</span></span>
                       </div>
 
-                      <div className="flex-1 grid grid-cols-3 gap-2">
+                      <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {currentDay?.morningSlots.map((slot) => {
                           const isSelected = selectedSlot?.slotId === slot.slotId;
                           const isAvail = slot.isAvailable;
@@ -574,7 +574,7 @@ export function MeetingBookingModal({
                         <span>Afternoon <span className="font-normal text-gray-600 dark:text-gray-300">(2:00 PM – 5:00 PM IST)</span></span>
                       </div>
 
-                      <div className="flex-1 grid grid-cols-3 gap-2">
+                      <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {currentDay?.afternoonSlots.map((slot) => {
                           const isSelected = selectedSlot?.slotId === slot.slotId;
                           const isAvail = slot.isAvailable;

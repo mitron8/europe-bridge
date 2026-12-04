@@ -101,14 +101,14 @@ export default function ToolsIndex() {
             </p>
           </div>
 
-          <div data-reveal className="flex gap-1 rounded-full border border-[var(--lp-rule)] p-1" role="tablist">
+          <div data-reveal className="flex flex-wrap sm:flex-nowrap gap-1 rounded-2xl sm:rounded-full border border-[var(--lp-rule)] p-1 w-full sm:w-auto" role="tablist">
             {categories.map((c) => (
               <button
                 key={c}
                 role="tab"
                 aria-selected={tab === c}
                 onClick={() => setTab(c)}
-                className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors sm:px-5 ${tab === c ? "text-white" : "text-[var(--lp-muted)] hover:text-[var(--lp-text)]"
+                className={`relative flex-1 sm:flex-none rounded-xl sm:rounded-full px-3.5 py-2.5 text-[13px] font-medium transition-colors sm:px-5 ${tab === c ? "text-white" : "text-[var(--lp-muted)] hover:text-[var(--lp-text)]"
                   }`}
               >
                 {tab === c && (
@@ -139,14 +139,14 @@ export default function ToolsIndex() {
                 >
                   <Link
                     href={t.href}
-                    className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 border-b border-[var(--lp-rule)] py-7 sm:gap-x-8 md:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1fr)_auto] md:py-8"
+                    className="group relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 sm:gap-x-8 gap-y-2 border-b border-[var(--lp-rule)] py-6 sm:py-7 md:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1fr)_auto] md:py-8"
                   >
                     <span className="pointer-events-none absolute inset-0 -mx-4 origin-bottom scale-y-0 rounded-2xl bg-[var(--lp-paper-2)] transition-transform duration-500 group-hover:scale-y-100 sm:-mx-6" style={{ transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }} />
                     <span className="relative text-[12px] font-medium tabular-nums text-[var(--lp-faint)]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                      <span className="lp-serif text-[26px] leading-[1.1] transition-transform duration-500 group-hover:translate-x-1 sm:text-[30px]">
+                    <span className="relative flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                      <span className="lp-serif text-[22px] sm:text-[26px] lg:text-[30px] leading-[1.15] transition-transform duration-500 group-hover:translate-x-1">
                         {t.title}
                       </span>
                     </span>

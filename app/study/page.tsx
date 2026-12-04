@@ -252,7 +252,7 @@ export default function StudyHubPage() {
           <div className="space-y-4 mb-10">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               {/* Category Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none rounded-full border border-[var(--lp-rule)] bg-white/70 p-1.5 backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-full border border-[var(--lp-rule)] bg-white/70 p-1.5 backdrop-blur-sm">
                 {categories.map((cat) => (
                   <button
                     key={cat.id}
@@ -274,7 +274,7 @@ export default function StudyHubPage() {
               </div>
 
               {/* Search Bar */}
-              <div className="relative min-w-[260px] sm:w-72">
+              <div className="relative w-full sm:w-72">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--lp-muted)]" />
                 <input
                   type="text"

@@ -476,7 +476,7 @@ export const PricingCatalogueRequest: React.FC<PricingCatalogueRequestProps> = (
                     <p className="text-xs sm:text-sm text-[#5e5b54] max-w-md mx-auto mt-1.5 sm:mt-2 leading-relaxed">
                       Thank you, <strong className="text-[#16161a]">{name}</strong>. Our senior European admissions counsellor has received your request. We are dispatching the 2026–2027 Admissions Catalogue and tailored fee structure to:
                     </p>
-                    <div className="mt-2.5 sm:mt-3 inline-block px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#f4f1ea] border border-[#ded8cb] text-xs font-bold text-[#851829]">
+                    <div className="mt-2.5 sm:mt-3 inline-block max-w-full break-all px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#f4f1ea] border border-[#ded8cb] text-xs font-bold text-[#851829]">
                       {email} · {countryCode.code} {phone}
                     </div>
                   </div>

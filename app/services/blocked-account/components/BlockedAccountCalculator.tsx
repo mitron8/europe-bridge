@@ -80,7 +80,7 @@ export const BlockedAccountCalculator = () => {
                   {months} Months
                 </span>
               </div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[6, 12, 18, 24].map((m) => (
                   <button
                     key={m}

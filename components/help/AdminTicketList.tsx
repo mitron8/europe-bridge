@@ -53,9 +53,9 @@ export function AdminTicketList({
   );
 
   return (
-    <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-xs flex flex-col h-[760px] overflow-hidden">
+    <div className="lg:col-span-5 bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs flex flex-col h-[520px] lg:h-[760px] overflow-hidden">
       {/* Search, Counsellor, Student & Priority Controls */}
-      <div className="p-4 border-b border-gray-100 space-y-2.5 bg-gray-50/50">
+      <div className="p-4 border-b border-gray-100 dark:border-gray-800 space-y-2.5 bg-gray-50/50 dark:bg-[#0E121A]">
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input

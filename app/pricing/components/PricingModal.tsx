@@ -471,7 +471,7 @@ export const PricingModal: React.FC<PricingModalProps> = ({
                   </button>
 
                   <p className="text-[10.5px] text-center text-[#787369] pt-0.5 leading-tight flex items-center justify-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#2e7d46]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#2e7d46] shrink-0" />
                     <span>Razorpay Standard Checkout · 256-Bit SSL Encrypted · Instant Admission Activation</span>
                   </p>
                 </form>
@@ -498,27 +498,27 @@ export const PricingModal: React.FC<PricingModalProps> = ({
                 </p>
 
                 <div className="p-3.5 rounded-xl bg-[#faf8f3] border border-[#e5e0d3] text-left text-xs text-[#4a4740] space-y-2 max-w-sm mx-auto">
-                  <div className="flex justify-between">
-                    <span className="text-[#787369]">Registered Email:</span>
-                    <strong className="text-[#16161a]">{email}</strong>
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[#787369] shrink-0">Registered Email:</span>
+                    <strong className="text-[#16161a] min-w-0 break-all text-right">{email}</strong>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#787369]">WhatsApp Number:</span>
-                    <strong className="text-[#16161a]">{phone}</strong>
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[#787369] shrink-0">WhatsApp Number:</span>
+                    <strong className="text-[#16161a] text-right">{phone}</strong>
                   </div>
                   {paymentDetails.paymentId && (
-                    <div className="flex justify-between">
-                      <span className="text-[#787369]">Payment ID:</span>
-                      <strong className="text-[#2e7d46] font-mono text-[11px]">{paymentDetails.paymentId}</strong>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[#787369] shrink-0">Payment ID:</span>
+                      <strong className="text-[#2e7d46] font-mono text-[11px] min-w-0 break-all text-right">{paymentDetails.paymentId}</strong>
                     </div>
                   )}
-                  <div className="flex justify-between">
-                    <span className="text-[#787369]">Target Intake:</span>
-                    <strong className="text-[#16161a]">{intake}</strong>
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[#787369] shrink-0">Target Intake:</span>
+                    <strong className="text-[#16161a] text-right">{intake}</strong>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#787369]">Access Status:</span>
-                    <strong className="text-[#2e7d46]">
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[#787369] shrink-0">Access Status:</span>
+                    <strong className="text-[#2e7d46] text-right">
                       {isFree ? "Consultation Scheduled" : "Full Access Unlocked (Plan Active)"}
                     </strong>
                   </div>
@@ -536,7 +536,7 @@ export const PricingModal: React.FC<PricingModalProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={onClose}

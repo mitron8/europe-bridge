@@ -266,7 +266,7 @@ export function CoursesExplorer() {
         <div className="flex flex-col gap-4 border-b border-[#e5e0d3] pb-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left: Results counter & Mobile Filter Button */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 onClick={() => setMobileFilterOpen(true)}
                 className="lg:hidden inline-flex items-center gap-2 rounded-xl border border-[#16161a] bg-[#16161a] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm cursor-pointer"
@@ -316,11 +316,11 @@ export function CoursesExplorer() {
               </button>
 
               {/* Sort Dropdown */}
-              <div className="relative inline-flex items-center">
+              <div className="relative inline-flex items-center max-w-full">
                 <select
                   value={filters.sortBy}
                   onChange={(e) => handleFilterChange("sortBy", e.target.value as any)}
-                  className="appearance-none rounded-xl border border-[#dcd7cb] bg-white py-2 pl-3 pr-8 text-[12.5px] font-semibold text-[#16161a] hover:border-[#16161a] focus:outline-none cursor-pointer"
+                  className="appearance-none rounded-xl border border-[#dcd7cb] bg-white py-2 pl-3 pr-8 text-[12.5px] font-semibold text-[#16161a] hover:border-[#16161a] focus:outline-none cursor-pointer max-w-[180px] sm:max-w-none truncate"
                 >
                   <option value="recommended">Recommended &amp; TU9</option>
                   <option value="title-asc">Degree Name (A–Z)</option>

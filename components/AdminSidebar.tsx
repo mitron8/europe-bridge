@@ -102,9 +102,8 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
 
       {/* Brand Header */}
       <div
-        className={`p-4 pb-3.5 border-b border-white/10 flex items-center relative z-20 ${
-          isCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'
-        }`}
+        className={`p-4 pb-3.5 border-b border-white/10 flex items-center relative z-20 ${isCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'
+          }`}
       >
         <Link
           href="/"
@@ -165,13 +164,11 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
               href={item.path}
               onClick={() => onClose?.()}
               title={isCollapsed ? item.name : undefined}
-              className={`flex items-center ${
-                isCollapsed ? 'justify-center px-2 py-2.5' : 'justify-between px-3.5 py-2.5'
-              } rounded-xl text-xs font-bold transition-all group ${
-                isActive
+              className={`flex items-center ${isCollapsed ? 'justify-center px-2 py-2.5' : 'justify-between px-3.5 py-2.5'
+                } rounded-xl text-xs font-bold transition-all group ${isActive
                   ? 'bg-[#EF2D48] text-white shadow-xs'
                   : 'text-gray-300 hover:text-white hover:bg-white/10'
-              }`}
+                }`}
             >
               <div className={`flex items-center ${isCollapsed ? 'justify-center relative' : 'gap-3 min-w-0'}`}>
                 <Icon className={`w-4 h-4 shrink-0 transition-transform ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-white group-hover:scale-105'}`} />
@@ -184,11 +181,11 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
                     <AlertTriangle className="w-3 h-3 text-[#EF2D48] shrink-0" />
                     <span>{escalatedCount}</span>
                   </span>
-                ) : (
+                ) : unreadCount > 0 ? (
                   <span className="w-5 h-5 rounded-full bg-[#EF2D48] text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">
-                    {unreadCount > 0 ? unreadCount : 1}
+                    {unreadCount}
                   </span>
-                )
+                ) : null
               )}
             </Link>
           );
@@ -212,6 +209,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
 
             <Link
               href="/dashboard/admin/account"
+              onClick={() => onClose?.()}
               className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
               title="Account Settings"
             >
@@ -238,14 +236,12 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
           </div>
           {!isCollapsed && (
             <div
-              className={`w-8 h-4 rounded-full p-0.5 transition-colors ${
-                isDarkMode ? 'bg-[#EF2D48]' : 'bg-gray-600'
-              }`}
+              className={`w-8 h-4 rounded-full p-0.5 transition-colors ${isDarkMode ? 'bg-[#EF2D48]' : 'bg-gray-600'
+                }`}
             >
               <div
-                className={`w-3 h-3 rounded-full bg-white transition-transform ${
-                  isDarkMode ? 'translate-x-4' : 'translate-x-0'
-                }`}
+                className={`w-3 h-3 rounded-full bg-white transition-transform ${isDarkMode ? 'translate-x-4' : 'translate-x-0'
+                  }`}
               />
             </div>
           )}

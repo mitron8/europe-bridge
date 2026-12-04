@@ -164,8 +164,13 @@ export default function ForgotPasswordPage() {
         </Link>
       </header>
 
-      <main className="max-w-md w-full mx-auto relative z-10">
-        <div className="bg-white rounded-3xl border border-[#16161a]/10 shadow-[0_24px_60px_-15px_rgba(22,22,26,0.12)] p-7 sm:p-9">
+      <main className="max-w-md w-full mx-auto my-auto relative z-10">
+        <div className="bg-white rounded-3xl border border-[#16161a]/10 shadow-[0_24px_60px_-15px_rgba(22,22,26,0.12)] p-6 sm:p-9 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 flex">
+            <div className="flex-1 bg-[#16161a]"></div>
+            <div className="flex-1 bg-[#9e2a2b]"></div>
+            <div className="flex-1 bg-[#d4a373]"></div>
+          </div>
           <div className="mb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf2f2] border border-[#9e2a2b]/20 px-3 py-1 mb-3">
               <KeyRound className="w-3.5 h-3.5 text-[#9e2a2b]" />
@@ -267,7 +272,7 @@ export default function ForgotPasswordPage() {
                 {!loading && <ArrowRight className="w-4 h-4" />}
               </button>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#16161a]/10 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#16161a]/10 text-xs">
                 <span className="text-[#5e5b54]">Didn&apos;t receive the code?</span>
                 <button
                   type="button"
@@ -286,7 +291,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleResetPassword} className="space-y-4">
               <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-emerald-800 text-xs font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Verified email: {email.trim()}</span>
+                <span className="min-w-0 break-all">Verified email: {email.trim()}</span>
               </div>
 
               <div>

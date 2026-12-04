@@ -130,7 +130,7 @@ export default function EctsCreditCalculatorPage() {
             {/* Left Column: Form */}
             <div className="lg:col-span-7 space-y-6">
               {/* Mode Tabs */}
-              <div className="flex rounded-xl bg-white p-1.5 border border-[#e5e0d3] shadow-2xs">
+              <div className="flex flex-col sm:flex-row rounded-xl bg-white p-1.5 border border-[#e5e0d3] shadow-2xs gap-1.5 sm:gap-0">
                 <button
                   type="button"
                   onClick={() => setCalculatorMode('ratio')}
@@ -194,7 +194,7 @@ export default function EctsCreditCalculatorPage() {
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#faf8f3] border border-[#ece7dd] flex items-center justify-between text-[12.5px]">
+                  <div className="p-3.5 rounded-xl bg-[#faf8f3] border border-[#ece7dd] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
                     <span className="font-semibold text-[#5e5b54]">
                       Calculated Exchange Ratio:
                     </span>
@@ -205,7 +205,7 @@ export default function EctsCreditCalculatorPage() {
 
                   {/* Subject / Module Prerequisite Check */}
                   <div className="pt-5 border-t border-[#ece7dd] space-y-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <h4 className="text-[13.5px] font-bold text-[#16161a]">
                           Subject Module Prerequisite Check
@@ -217,7 +217,7 @@ export default function EctsCreditCalculatorPage() {
                       <button
                         type="button"
                         onClick={addSubject}
-                        className="px-3 py-1.5 rounded-lg bg-[#f4f1ea] border border-[#dcd7cb] text-[#16161a] font-bold text-[12px] hover:bg-[#16161a] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#f4f1ea] border border-[#dcd7cb] text-[#16161a] font-bold text-[12px] hover:bg-[#16161a] hover:text-white transition-colors flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap self-start sm:self-auto"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         Add Subject
@@ -230,38 +230,40 @@ export default function EctsCreditCalculatorPage() {
                         return (
                           <div 
                             key={sub.id} 
-                            className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#faf8f3] border border-[#ece7dd]"
+                            className="flex flex-col sm:flex-row sm:items-center gap-2.5 p-2.5 rounded-xl bg-[#faf8f3] border border-[#ece7dd]"
                           >
                             <input
                               type="text"
                               value={sub.name}
                               onChange={(e) => updateSubject(sub.id, 'name', e.target.value)}
                               placeholder="Subject Area (e.g. Discrete Math)"
-                              className="flex-1 px-3 py-1.5 text-[12.5px] font-semibold rounded-lg bg-white border border-[#dcd7cb] text-[#16161a] focus:outline-none focus:border-[#16161a]"
+                              className="w-full sm:flex-1 min-w-0 px-3 py-1.5 text-[12.5px] font-semibold rounded-lg bg-white border border-[#dcd7cb] text-[#16161a] focus:outline-none focus:border-[#16161a]"
                             />
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <input
-                                type="number"
-                                value={sub.homeCredits}
-                                onChange={(e) => updateSubject(sub.id, 'homeCredits', parseFloat(e.target.value) || 0)}
-                                className="w-16 px-2 py-1.5 text-[12px] font-bold rounded-lg bg-white border border-[#dcd7cb] text-[#16161a] text-center focus:outline-none focus:border-[#16161a]"
-                                placeholder="Credits"
-                              />
-                              <span className="text-[11px] font-bold text-[#787369]">pts</span>
+                            <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <input
+                                  type="number"
+                                  value={sub.homeCredits}
+                                  onChange={(e) => updateSubject(sub.id, 'homeCredits', parseFloat(e.target.value) || 0)}
+                                  className="w-16 px-2 py-1.5 text-[12px] font-bold rounded-lg bg-white border border-[#dcd7cb] text-[#16161a] text-center focus:outline-none focus:border-[#16161a]"
+                                  placeholder="Credits"
+                                />
+                                <span className="text-[11px] font-bold text-[#787369]">pts</span>
+                              </div>
+                              <div className="w-20 text-right shrink-0">
+                                <span className="text-[12px] font-bold text-[#16161a]">
+                                  {converted.toFixed(1)} ECTS
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeSubject(sub.id)}
+                                className="p-1.5 text-[#9a958c] hover:text-[#9e2a2b] transition-colors cursor-pointer"
+                                title="Remove Subject"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
                             </div>
-                            <div className="w-20 text-right shrink-0">
-                              <span className="text-[12px] font-bold text-[#16161a]">
-                                {converted.toFixed(1)} ECTS
-                              </span>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => removeSubject(sub.id)}
-                              className="p-1.5 text-[#9a958c] hover:text-[#9e2a2b] transition-colors cursor-pointer"
-                              title="Remove Subject"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
                           </div>
                         );
                       })}

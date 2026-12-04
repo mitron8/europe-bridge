@@ -52,13 +52,13 @@ export default function FAQ() {
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group flex w-full items-start justify-between gap-6 py-7 text-left"
+                  className="group flex w-full items-start justify-between gap-4 sm:gap-6 py-6 sm:py-7 text-left"
                 >
-                  <span className="flex gap-5">
-                    <span className="pt-2 text-[12px] tabular-nums text-[var(--lp-faint)]">
+                  <span className="flex min-w-0 flex-1 gap-3.5 sm:gap-5">
+                    <span className="pt-1.5 sm:pt-2 text-[12px] tabular-nums text-[var(--lp-faint)] shrink-0">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="lp-serif text-[24px] leading-[1.2] transition-colors group-hover:text-[var(--lp-red)] sm:text-[28px]">
+                    <span className="lp-serif text-[20px] sm:text-[24px] leading-[1.2] transition-colors group-hover:text-[var(--lp-red)] md:text-[28px]">
                       {f.q}
                     </span>
                   </span>
@@ -75,7 +75,7 @@ export default function FAQ() {
                 </button>
                 <div className="lp-acc" data-open={isOpen}>
                   <div>
-                    <p className="max-w-[640px] pb-8 pl-[52px] text-[15.5px] leading-[1.75] text-[var(--lp-muted)]">{f.a}</p>
+                    <p className="max-w-[640px] pb-7 sm:pb-8 pl-0 sm:pl-[52px] text-[15px] sm:text-[15.5px] leading-[1.75] text-[var(--lp-muted)]">{f.a}</p>
                   </div>
                 </div>
               </div>

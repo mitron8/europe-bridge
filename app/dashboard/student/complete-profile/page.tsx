@@ -121,7 +121,7 @@ export default function CompleteProfilePage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto py-4 sm:py-6 px-3 sm:px-4 space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Top Breadcrumb & Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -205,11 +205,10 @@ export default function CompleteProfilePage() {
         <div className="mt-8 pt-5 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-3">
           <div className="flex items-center gap-2">
             {saveMessage && (
-              <span className={`text-xs font-bold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${
-                saveMessage.toLowerCase().includes('fail')
+              <span className={`text-xs font-bold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${saveMessage.toLowerCase().includes('fail')
                   ? 'bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/30 dark:text-red-300'
                   : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300'
-              }`}>
+                }`}>
                 {!saveMessage.toLowerCase().includes('fail') && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />}
                 {saveMessage}
               </span>

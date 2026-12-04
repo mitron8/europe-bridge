@@ -378,7 +378,7 @@ export function StudentDocumentHub() {
 
           {/* Popover */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-[#111622] border border-gray-200/80 dark:border-gray-800 rounded-2xl shadow-xl z-50 overflow-hidden">
+            <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-3rem))] bg-white dark:bg-[#111622] border border-gray-200/80 dark:border-gray-800 rounded-2xl shadow-xl z-50 overflow-hidden">
               <div className="p-3 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-[#0E121A] flex items-center justify-between">
                 <h3 className="text-xs font-extrabold text-germany-black">Counsellor Alerts &amp; Updates</h3>
                 <span className="text-[10px] font-bold text-gray-400">{notifications.length} Unread</span>

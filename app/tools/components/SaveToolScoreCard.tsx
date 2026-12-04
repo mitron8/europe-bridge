@@ -135,7 +135,7 @@ export function SaveToolScoreCard({ score, className = '' }: SaveToolScoreCardPr
               </>
             ) : (
               <>
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-3.5 h-3.5 shrink-0" />
                 <span>Save Score to Profile (Login / Register)</span>
               </>
             )}
@@ -184,7 +184,7 @@ export function SaveToolScoreCard({ score, className = '' }: SaveToolScoreCardPr
               <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#787369] block">
                 {score.toolName}
               </span>
-              <div className="flex items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-2xl font-serif font-bold text-[#9e2a2b]">
                   {score.headlineValue}
                 </span>

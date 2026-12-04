@@ -26,7 +26,7 @@ export function LorConfirmModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 print:hidden">
-      <div className="neu-card p-6 max-w-md w-full bg-white dark:bg-[#111622] border border-gray-200 dark:border-gray-800 rounded-3xl shadow-xl space-y-4">
+      <div className="neu-card p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#111622] border border-gray-200 dark:border-gray-800 rounded-3xl shadow-xl space-y-4">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-red-50 text-germany-red dark:bg-red-950/50 rounded-2xl">
             <BookOpen className="w-6 h-6" />

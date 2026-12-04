@@ -24,10 +24,10 @@ export const EligibilityAndRequirementsSection = () => {
       </div>
 
       {/* Tab Switcher */}
-      <div data-reveal className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar p-1.5 bg-[#ece7dd]/60 rounded-2xl w-fit border border-[#e2ddd3]">
+      <div data-reveal className="flex items-center gap-2 overflow-x-auto no-scrollbar p-1.5 bg-[#ece7dd]/60 rounded-2xl w-fit max-w-full border border-[#e2ddd3]">
         <button
           onClick={() => setActiveTab('academic')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
             activeTab === 'academic'
               ? 'bg-[var(--lp-ink)] text-white shadow-xs'
               : 'text-[var(--lp-muted)] hover:text-[var(--lp-text)]'
@@ -37,7 +37,7 @@ export const EligibilityAndRequirementsSection = () => {
         </button>
         <button
           onClick={() => setActiveTab('language')}
-          className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
             activeTab === 'language'
               ? 'bg-[var(--lp-ink)] text-white shadow-xs'
               : 'text-[var(--lp-muted)] hover:text-[var(--lp-text)]'

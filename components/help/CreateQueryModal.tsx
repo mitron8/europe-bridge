@@ -87,7 +87,7 @@ export default function CreateQueryModal({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
       <div 
-        className="w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden relative"
+        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#111622] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* German Tricolor Top Accent */}
@@ -98,7 +98,7 @@ export default function CreateQueryModal({
         </div>
 
         {/* Header */}
-        <div className="p-5 border-b border-gray-200/80 flex items-center justify-between bg-white">
+        <div className="p-5 border-b border-gray-200/80 dark:border-gray-800 flex items-center justify-between bg-white dark:bg-[#111622]">
           <div>
             <h2 className="text-base font-display font-bold text-germany-black">
               {userRole === 'student' ? 'Drop Query to Counsellor' : 'Ask Query to Admin'}
@@ -125,7 +125,7 @@ export default function CreateQueryModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-5 space-y-3.5 text-xs">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-gray-700 font-bold mb-1">Category</label>
                 <ClaySelect

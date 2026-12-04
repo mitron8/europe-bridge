@@ -324,7 +324,7 @@ export function TempPackageRequestsView({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FDFBF7] dark:bg-[#111622] rounded-3xl w-full max-w-xl p-6 sm:p-7 relative border border-gray-200/80 dark:border-gray-800 shadow-2xl space-y-5"
+            className="bg-[#FDFBF7] dark:bg-[#111622] rounded-3xl w-full max-w-xl max-h-[90dvh] overflow-y-auto p-5 sm:p-7 relative border border-gray-200/80 dark:border-gray-800 shadow-2xl space-y-5"
           >
             <button
               type="button"

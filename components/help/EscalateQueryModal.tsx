@@ -69,7 +69,7 @@ export default function EscalateQueryModal({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
       <div 
-        className="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden relative"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#111622] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* German Tricolor Top Accent */}

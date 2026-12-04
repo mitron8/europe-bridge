@@ -261,12 +261,12 @@ export default function MapRoadmap() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex items-center gap-4">
-                  <span className="lp-serif text-[44px] leading-none text-[var(--lp-red)] lg:text-[60px]">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 min-w-0">
+                  <span className="lp-serif text-[40px] sm:text-[44px] leading-none text-[var(--lp-red)] lg:text-[60px] shrink-0">
                     {String(active + 1).padStart(2, "0")}
                   </span>
-                  <span className="h-px w-8 bg-[var(--lp-rule-strong)]" />
-                  <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-[var(--lp-muted)]">
+                  <span className="h-px w-6 sm:w-8 bg-[var(--lp-rule-strong)] shrink-0" />
+                  <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-[var(--lp-muted)] min-w-0">
                     {step.phase}
                     <br />
                     {step.place}
@@ -295,7 +295,7 @@ export default function MapRoadmap() {
         </div>
 
         {/* ---------------- Map (right) ---------------- */}
-        <div className="order-1 h-[40%] shrink-0 lg:order-2 lg:h-[min(66vh,580px)]">
+        <div className="order-1 h-[34%] sm:h-[40%] shrink-0 lg:order-2 lg:h-[min(66vh,580px)]">
           <div
             ref={panel}
             className="relative h-full overflow-hidden rounded-[28px] border border-[var(--lp-rule)] bg-[#f1efea] shadow-[0_40px_90px_-50px_rgba(13,13,15,0.45)]"
@@ -497,9 +497,9 @@ export default function MapRoadmap() {
 
             {/* Map chrome */}
             <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3 rounded-full border border-[#e2ddd3] bg-white/95 py-2.5 pl-4 pr-5 text-[13px] shadow-[0_8px_24px_-12px_rgba(13,13,15,0.35)] backdrop-blur">
-                <Search className="h-4 w-4 text-[var(--lp-muted)]" />
-                <span className="font-medium text-[var(--lp-text)]">TU Berlin, Charlottenburg</span>
+              <div className="flex min-w-0 max-w-full items-center gap-2.5 sm:gap-3 rounded-full border border-[#e2ddd3] bg-white/95 py-2 sm:py-2.5 pl-3.5 pr-4 sm:pl-4 sm:pr-5 text-[12px] sm:text-[13px] shadow-[0_8px_24px_-12px_rgba(13,13,15,0.35)] backdrop-blur">
+                <Search className="h-4 w-4 shrink-0 text-[var(--lp-muted)]" />
+                <span className="font-medium text-[var(--lp-text)] truncate">TU Berlin, Charlottenburg</span>
                 <span className="hidden h-4 w-px bg-[#e2ddd3] sm:block" />
                 <span className="hidden items-center gap-1.5 text-[var(--lp-red)] sm:flex">
                   <Navigation className="h-3.5 w-3.5" /> Route
@@ -532,7 +532,7 @@ export default function MapRoadmap() {
 
         {/* mobile heading */}
         <div className="order-first -mb-2 flex items-end justify-between lg:hidden">
-          <h2 className="lp-serif text-[30px] leading-none">
+          <h2 className="lp-serif text-[28px] sm:text-[30px] leading-[1.15]">
             Five stages. <em className="lp-script text-[var(--lp-red)]">One route.</em>
           </h2>
         </div>

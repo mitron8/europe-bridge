@@ -3,12 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, LayoutDashboard, LogOut, Menu, Plus, X } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { logout } from "@/lib/auth";
 import { navItems, type NavItem } from "./navData";
 import { playfair } from "./fonts";
+import OfferConsultationPopup from "./OfferConsultationPopup";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -177,6 +179,7 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
 }
 
 export default function LandingNavbar() {
+  const pathname = usePathname();
   const user = useAppStore((s) => s.user);
   const checkAuth = useAppStore((s) => s.checkAuth);
 
@@ -258,8 +261,8 @@ export default function LandingNavbar() {
         style={{ transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}
         onMouseLeave={leave}
       >
-        <div className="lp-container flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" aria-label="EuropeBridge home" className="shrink-0">
+        <div className="lp-container flex h-[72px] items-center justify-between gap-3 sm:gap-6">
+          <Link href="/" aria-label="EuropeBridge home" className="min-w-0 shrink-0">
             <Wordmark light={light} />
           </Link>
 
@@ -272,7 +275,7 @@ export default function LandingNavbar() {
                   <Link
                     href={item.href}
                     onFocus={() => hasMenu && enter(i)}
-                    className={`relative inline-flex h-[72px] items-center gap-1 px-3.5 text-[14px] font-medium transition-colors xl:px-4 ${
+                    className={`relative inline-flex h-[72px] items-center gap-1 whitespace-nowrap px-3 text-[14px] font-medium transition-colors xl:px-4 ${
                       light ? "text-white/80 hover:text-white" : "text-[#16161a]/75 hover:text-[#16161a]"
                     } ${active ? (light ? "text-white" : "!text-[#16161a]") : ""}`}
                   >
@@ -391,8 +394,8 @@ export default function LandingNavbar() {
             className="fixed inset-0 z-[60] flex flex-col bg-[#0d0d0f] text-white lg:hidden"
             data-lenis-prevent
           >
-            <div className="lp-container flex h-[72px] shrink-0 items-center justify-between">
-              <Link href="/" onClick={() => setMobileOpen(false)}>
+            <div className="lp-container flex h-[72px] shrink-0 items-center justify-between gap-3">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="min-w-0">
                 <Wordmark light />
               </Link>
               <button
@@ -418,19 +421,19 @@ export default function LandingNavbar() {
                     {expandable ? (
                       <button
                         onClick={() => setMobileSection(isOpen ? null : i)}
-                        className="flex w-full items-center justify-between py-5 text-left"
+                        className="flex w-full items-center justify-between gap-3 py-5 text-left"
                       >
-                        <span className="lp-serif text-[34px] leading-none">{item.label}</span>
-                        <Plus className={`h-5 w-5 transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`} />
+                        <span className="lp-serif text-2xl sm:text-[34px] leading-none">{item.label}</span>
+                        <Plus className={`h-5 w-5 shrink-0 transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`} />
                       </button>
                     ) : (
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="flex items-center justify-between py-5"
+                        className="flex items-center justify-between gap-3 py-5"
                       >
-                        <span className="lp-serif text-[34px] leading-none">{item.label}</span>
-                        <ArrowRight className="h-5 w-5 opacity-60" />
+                        <span className="lp-serif text-2xl sm:text-[34px] leading-none">{item.label}</span>
+                        <ArrowRight className="h-5 w-5 shrink-0 opacity-60" />
                       </Link>
                     )}
                     <div className="lp-acc" data-open={isOpen}>
@@ -454,10 +457,10 @@ export default function LandingNavbar() {
                                 {g.items.map((gi, k) => {
                                   if (gi.disabled || !gi.href) {
                                     return (
-                                      <div key={gi.title + k} className="flex items-center justify-between text-[15px] text-white/50 py-0.5">
-                                        <span>{gi.title}</span>
+                                      <div key={gi.title + k} className="flex items-center justify-between gap-2 text-[15px] text-white/50 py-1.5">
+                                        <span className="min-w-0">{gi.title}</span>
                                         {gi.badge && (
-                                          <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/60">
+                                          <span className="shrink-0 whitespace-nowrap rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/60">
                                             {gi.badge}
                                           </span>
                                         )}
@@ -473,9 +476,9 @@ export default function LandingNavbar() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={() => setMobileOpen(false)}
-                                        className="flex items-center justify-between text-[15px] text-white/80 hover:text-white"
+                                        className="flex items-center justify-between gap-2 py-1.5 text-[15px] text-white/80 hover:text-white"
                                       >
-                                        <span>{gi.title}</span>
+                                        <span className="min-w-0">{gi.title}</span>
                                         {gi.badge && (
                                           <span className="shrink-0 whitespace-nowrap inline-flex items-center rounded-full bg-[#e63946] px-2 py-0.5 text-[10px] font-bold text-white">
                                             {gi.badge}
@@ -489,7 +492,7 @@ export default function LandingNavbar() {
                                       key={gi.title + k}
                                       href={gi.href || item.href}
                                       onClick={() => setMobileOpen(false)}
-                                      className="flex items-center justify-between text-[15px] text-white/80 hover:text-white"
+                                      className="flex items-center justify-between gap-2 py-1.5 text-[15px] text-white/80 hover:text-white"
                                     >
                                       <span>{gi.title}</span>
                                       {gi.badge && (
@@ -572,6 +575,7 @@ export default function LandingNavbar() {
           </motion.div>
         )}
       </AnimatePresence>
+      {pathname !== "/" && <OfferConsultationPopup disableAutoTrigger />}
     </div>
   );
 }

@@ -396,7 +396,7 @@ export default function GermanGradeCalculatorPage() {
                   Applied Formula: <code className="rounded bg-[#f4f1ea] px-1.5 py-0.5 font-bold text-[#16161a]">1 + 3 × ((Nmax - Nd) / (Nmax - Nmin))</code>
                 </p>
                 {calculation.valid && (
-                  <div className="rounded-xl border border-[#ece7dd] bg-[#faf8f3] p-3 text-[12px] text-[#4a4740] font-mono leading-relaxed">
+                  <div className="rounded-xl border border-[#ece7dd] bg-[#faf8f3] p-3 text-[12px] text-[#4a4740] font-mono leading-relaxed overflow-x-auto break-words">
                     Grade = 1 + 3 × (({maxGrade} - {yourGrade}) / ({maxGrade} - {minPassGrade}))<br />
                     Grade = 1 + 3 × ({(maxGrade - yourGrade).toFixed(2)} / {(maxGrade - minPassGrade).toFixed(2)})<br />
                     Grade = <span className="font-bold text-[#16161a]">{calculation.roundedOne} (or {calculation.roundedTwo} unrounded)</span>
@@ -406,9 +406,9 @@ export default function GermanGradeCalculatorPage() {
             </div>
 
             {/* Right Column: Calculated Results */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
               <div className="rounded-3xl border border-[#e5e0d3] bg-[#faf8f3] p-6 sm:p-8 shadow-sm">
-                <div className="flex items-center justify-between border-b border-[#e5e0d3] pb-3 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e0d3] pb-3 mb-6">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#787369]">
                     Your German Academic Grade
                   </span>

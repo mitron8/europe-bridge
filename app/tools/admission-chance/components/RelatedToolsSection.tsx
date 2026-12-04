@@ -8,7 +8,7 @@ export const RelatedToolsSection = () => {
     {
       title: "German Grade Calculator",
       desc: "Convert your CGPA or percentage into the official German Bavarian scale (1.0 to 4.0).",
-      href: "/study/requirements#section-bavarian",
+      href: "/tools/german-grade-calculator",
       icon: Calculator,
       tag: "Bavarian Formula"
     },

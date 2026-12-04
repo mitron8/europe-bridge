@@ -107,7 +107,7 @@ export default function Testimonials() {
           {[...testimonials, ...testimonials].map((t, i) => (
             <div
               key={`${t.name}-${i}`}
-              className="w-[320px] shrink-0 sm:w-[380px] md:w-[400px]"
+              className="w-[280px] xs:w-[320px] shrink-0 sm:w-[380px] md:w-[400px]"
               aria-hidden={i >= testimonials.length || undefined}
             >
               <StoryCard t={t} />

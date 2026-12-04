@@ -340,12 +340,12 @@ export default function StudentVisaAssistancePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white dark:bg-[#151B27] rounded-3xl p-6 sm:p-8 border border-gray-200/80 dark:border-gray-800 shadow-sm relative overflow-hidden">
+      <div className="bg-white dark:bg-[#151B27] rounded-3xl p-5 sm:p-8 border border-gray-200/80 dark:border-gray-800 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="flex items-center gap-2.5 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="px-3 py-1 bg-germany-red/10 text-germany-red text-xs font-black uppercase tracking-wider rounded-full border border-germany-red/20 flex items-center gap-1.5">
                 <Plane className="w-3.5 h-3.5" />
                 <span>Phase 4 · German Student Visa Assistance</span>

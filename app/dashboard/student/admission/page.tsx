@@ -327,12 +327,12 @@ export default function StudentAdmissionPage({ defaultTab }: { defaultTab?: 'doc
   }
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white dark:bg-[#151B27] rounded-3xl p-6 sm:p-8 border border-gray-200/80 dark:border-gray-800 shadow-sm relative overflow-hidden">
+      <div className="bg-white dark:bg-[#151B27] rounded-3xl p-5 sm:p-8 border border-gray-200/80 dark:border-gray-800 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="flex items-center gap-2.5 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="px-3 py-1 bg-germany-red/10 text-germany-red text-xs font-black uppercase tracking-wider rounded-full border border-germany-red/20">
                 Phase 3 · University Admission Hub
               </span>
@@ -369,33 +369,37 @@ export default function StudentAdmissionPage({ defaultTab }: { defaultTab?: 'doc
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="flex items-center gap-2 mt-8 pt-4 border-t border-gray-100 dark:border-gray-800/80">
+        <div className="flex flex-wrap items-center gap-2 mt-6 sm:mt-8 pt-4 border-t border-gray-100 dark:border-gray-800/80">
           <button
             onClick={() => handleTabChange('documents')}
-            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'documents'
                 ? 'bg-germany-red text-white shadow-md shadow-germany-red/20'
                 : 'bg-white dark:bg-[#1A2234] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-gray-800'
             }`}
           >
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4 shrink-0" />
             <span>Document Hub</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white">
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+              activeTab === 'documents' ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300'
+            }`}>
               {documents.length}
             </span>
           </button>
 
           <button
             onClick={() => handleTabChange('applications')}
-            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'applications'
                 ? 'bg-germany-red text-white shadow-md shadow-germany-red/20'
                 : 'bg-white dark:bg-[#1A2234] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-gray-800'
             }`}
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-4 h-4 shrink-0" />
             <span>My Applications</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white">
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+              activeTab === 'applications' ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300'
+            }`}>
               {applications.length}
             </span>
           </button>

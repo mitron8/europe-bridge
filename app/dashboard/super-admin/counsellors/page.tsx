@@ -149,7 +149,7 @@ export default function SuperAdminCounsellorPage() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+        <div className="flex flex-wrap items-center gap-2 mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
           <button
             onClick={() => setActiveTab('performance')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -328,7 +328,7 @@ export default function SuperAdminCounsellorPage() {
                           )}
                         </div>
 
-                        <div className="grid grid-cols-4 gap-2 bg-gray-50 dark:bg-white/5 p-2.5 rounded-xl border border-gray-200/60 dark:border-gray-800/60 text-center">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-gray-50 dark:bg-white/5 p-2.5 rounded-xl border border-gray-200/60 dark:border-gray-800/60 text-center">
                           <div>
                             <div className="text-xs font-bold text-germany-black dark:text-white">
                               {c.totalMeetingsCount}

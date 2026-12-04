@@ -164,7 +164,7 @@ export function StudentSidebar({ isOpen = false, onClose }: StudentSidebarProps)
           isCollapsed ? 'justify-center' : 'justify-between'
         }`}
       >
-        <Link href="/dashboard/student" className="inline-flex items-center group py-0.5" title="EuropeBridge">
+        <Link href="/dashboard/student" onClick={() => onClose?.()} className="inline-flex items-center group py-0.5" title="EuropeBridge">
           {!isCollapsed ? (
             <Image
               src="/logo-white.png"

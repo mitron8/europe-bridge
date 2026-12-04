@@ -247,6 +247,11 @@
   border-color: #1A2130 !important;
 }
 
+.dark .dashboard-container button.bg-white:not(.keep-white) {
+  background-color: #111622 !important;
+  border-color: #1A2130 !important;
+}
+
 .dark .dashboard-container [class*="bg-white/"]:not(button):not(a):not([class*="dark:bg-"]) {
   background-color: #0E121A !important;
 }
@@ -607,14 +612,16 @@
    FORM INPUTS, TEXTAREAS & DROPDOWNS IN DARK MODE (DASHBOARD ONLY)
    ============================================================================== */
 .dark .dashboard-container input:not([type="checkbox"]),
-.dark .dashboard-container textarea {
+.dark .dashboard-container textarea,
+.dark .dashboard-container select {
   background-color: #0A0D14 !important;
   color: #F8FAFC !important;
   border-color: #1A2130 !important;
 }
 
 .dark .dashboard-container input:focus,
-.dark .dashboard-container textarea:focus {
+.dark .dashboard-container textarea:focus,
+.dark .dashboard-container select:focus {
   background-color: #0E121A !important;
   border-color: var(--dashboard-primary-red) !important;
 }

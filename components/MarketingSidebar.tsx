@@ -77,10 +77,10 @@ export function MarketingSidebar({ isOpen = false, onClose }: MarketingSidebarPr
   return (
     <aside className={`
       fixed inset-y-0 left-0 z-50 lg:static lg:z-20
-      ${isCollapsed ? 'w-[72px]' : 'w-64'} h-screen flex flex-col bg-white shrink-0 overflow-hidden
+      ${isCollapsed ? 'w-[72px]' : 'w-64'} h-[100dvh] flex flex-col bg-white dark:bg-[#111622] shrink-0 overflow-hidden
       transition-all duration-300 ease-in-out
       ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-      border-r border-gray-200/80 shadow-sm lg:shadow-none
+      border-r border-gray-200/80 dark:border-gray-800 shadow-sm lg:shadow-none
     `}>
       {/* German Flag Tricolor Header Accent */}
       <div className="w-full h-[3px] flex shrink-0">
@@ -100,7 +100,7 @@ export function MarketingSidebar({ isOpen = false, onClose }: MarketingSidebarPr
           {!isCollapsed ? (
             <div className="flex flex-col min-w-0">
               <Image
-                src="/logo.png"
+                src={isDarkMode ? "/logo-white.png" : "/logo.png"}
                 alt="EuropeBridge"
                 width={155}
                 height={30}
@@ -153,11 +153,12 @@ export function MarketingSidebar({ isOpen = false, onClose }: MarketingSidebarPr
             <Link
               key={item.path}
               href={item.path}
+              onClick={() => onClose?.()}
               title={isCollapsed ? item.name : undefined}
               className={`flex items-center ${isCollapsed ? 'justify-center px-2 py-2.5' : 'justify-between px-3 py-2'} rounded-xl text-xs font-bold transition-colors group ${
                 isActive
                   ? 'bg-germany-red text-white shadow-xs'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-germany-black'
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-germany-black dark:hover:text-white'
               }`}
             >
               <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
@@ -188,6 +189,7 @@ export function MarketingSidebar({ isOpen = false, onClose }: MarketingSidebarPr
               <p className="text-[10px] font-medium text-gray-500 truncate">{displayRole}</p>
               <Link
                 href="/dashboard/marketing/account"
+                onClick={() => onClose?.()}
                 className="text-[10px] font-bold text-germany-red hover:underline block truncate mt-0.5"
               >
                 Account Settings

@@ -69,10 +69,10 @@ export function CourseDetailModal({
         className="relative z-10 flex h-full w-full max-w-2xl flex-col bg-[#fdfcf9] shadow-2xl border-l border-[#e5e0d3] overflow-y-auto"
       >
         {/* Sticky Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#e5e0d3] bg-[#fdfcf9]/95 px-6 py-4 backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-[#e5e0d3] bg-[#fdfcf9]/95 px-4 sm:px-6 py-4 backdrop-blur-md">
+          <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`inline-flex items-center rounded px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider ${
+              className={`inline-flex shrink-0 items-center rounded px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider ${
                 course.universityTier === "TU9"
                   ? "bg-[#16161a] text-white"
                   : "bg-[#f4f1ea] text-[#4a4740] border border-[#e5e0d3]"
@@ -80,12 +80,12 @@ export function CourseDetailModal({
             >
               {course.universityTier}
             </span>
-            <span className="text-[12px] font-medium text-[#787369]">
+            <span className="text-[12px] font-medium text-[#787369] truncate">
               {course.field}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => onToggleBookmark(course.id)}
               className={`rounded-xl border px-3 py-1.5 text-[12px] font-semibold transition-colors ${

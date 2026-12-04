@@ -39,7 +39,7 @@ export function DocumentRejectionModal({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-white dark:bg-[#111622] rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-gray-200/80 dark:border-gray-800/80 shadow-2xl"
+            className="bg-white dark:bg-[#111622] rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 space-y-4 relative border border-gray-200/80 dark:border-gray-800/80 shadow-2xl"
           >
             <div className="flex items-center gap-2 text-red-600 dark:text-red-400 font-display text-base">
               <AlertTriangle className="w-5 h-5" />

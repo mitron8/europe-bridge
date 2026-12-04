@@ -65,7 +65,7 @@ export function FinanceSidebar({ isOpen = false, onClose }: FinanceSidebarProps)
     <aside
       className={`
       fixed inset-y-0 left-0 z-50 lg:static lg:z-20
-      ${isCollapsed ? 'w-[72px]' : 'w-64'} h-screen flex flex-col bg-white dark:bg-[#111622] shrink-0 overflow-hidden
+      ${isCollapsed ? 'w-[72px]' : 'w-64'} h-[100dvh] flex flex-col bg-white dark:bg-[#111622] shrink-0 overflow-hidden
       transition-all duration-300 ease-in-out
       ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       border-r border-gray-200/80 dark:border-gray-800 shadow-sm lg:shadow-none
@@ -91,7 +91,7 @@ export function FinanceSidebar({ isOpen = false, onClose }: FinanceSidebarProps)
           {!isCollapsed ? (
             <div className="flex flex-col min-w-0">
               <Image
-                src="/logo.png"
+                src={isDarkMode ? "/logo-white.png" : "/logo.png"}
                 alt="EuropeBridge"
                 width={155}
                 height={30}
@@ -182,6 +182,7 @@ export function FinanceSidebar({ isOpen = false, onClose }: FinanceSidebarProps)
               <p className="text-[10px] font-medium text-gray-500 truncate">Sales / Finance</p>
               <Link
                 href="/dashboard/finance/account"
+                onClick={() => onClose?.()}
                 className="text-[10px] font-bold text-germany-red hover:underline block truncate mt-0.5"
               >
                 Account Settings

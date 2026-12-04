@@ -38,7 +38,7 @@ const INTAKE_OPTIONS = [
   "Exploring Options / Undecided",
 ];
 
-export default function OfferConsultationPopup() {
+export default function OfferConsultationPopup({ disableAutoTrigger = false }: { disableAutoTrigger?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -80,7 +80,7 @@ export default function OfferConsultationPopup() {
       }
     };
 
-    if (!isDismissed) {
+    if (!isDismissed && !disableAutoTrigger) {
       window.addEventListener("scroll", handleScroll, { passive: true });
       handleScroll();
     }
@@ -89,7 +89,7 @@ export default function OfferConsultationPopup() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("open-offer-modal", handleCustomOpen);
     };
-  }, []);
+  }, [disableAutoTrigger]);
 
   // Lock scroll while modal is active & listen to click-outside
   useEffect(() => {
@@ -199,25 +199,25 @@ export default function OfferConsultationPopup() {
       {/* Modal Card */}
       <div
         ref={modalRef}
-        className="relative my-auto w-full max-w-[500px] max-h-[94vh] flex flex-col overflow-y-auto overflow-x-hidden rounded-[26px] xs:rounded-[30px] sm:rounded-[36px] border border-[#ece6d9] bg-[#fbf8f3] text-[#16161a] shadow-[0_24px_70px_-12px_rgba(22,22,26,0.3)] transition-all animate-in zoom-in-95 duration-200 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="relative my-auto w-full max-w-[500px] max-h-[90dvh] flex flex-col overflow-y-auto overflow-x-hidden rounded-[26px] xs:rounded-[30px] sm:rounded-[36px] border border-[#ece6d9] bg-[#fbf8f3] text-[#16161a] shadow-[0_24px_70px_-12px_rgba(22,22,26,0.3)] transition-all animate-in zoom-in-95 duration-200 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="relative z-10 p-4 xs:p-5 sm:p-7 pb-2 sm:pb-3 flex flex-col min-h-full">
+        <div className="relative z-10 p-4 xs:p-5 sm:p-7 pb-4 sm:pb-5 flex flex-col">
           {!submitted ? (
             <>
               {/* Header Row: Eyebrow Pill + Close Button */}
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f0ded6] bg-[#fbf0ec] px-3 py-1 text-[10px] xs:text-[11px] font-extrabold uppercase tracking-wide text-[#851829] shrink-0">
-                  <GraduationCap className="h-3 w-3 xs:h-3.5 xs:w-3.5 text-[#851829]" />
-                  <span>Free 1-on-1 Consultation</span>
+                <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-[#f0ded6] bg-[#fbf0ec] px-3 py-1 text-[10px] xs:text-[11px] font-extrabold uppercase tracking-wide text-[#851829]">
+                  <GraduationCap className="h-3 w-3 xs:h-3.5 xs:w-3.5 shrink-0 text-[#851829]" />
+                  <span className="truncate">Free 1-on-1 Consultation</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleDismiss}
                   aria-label="Close popup"
-                  className="flex h-7 w-7 xs:h-8 xs:w-8 shrink-0 items-center justify-center rounded-full bg-[#eee9df] text-[#6b665d] transition hover:bg-[#e4ded2] hover:text-[#16161a] cursor-pointer"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eee9df] text-[#6b665d] transition hover:bg-[#e4ded2] hover:text-[#16161a] cursor-pointer"
                 >
-                  <X className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
@@ -255,7 +255,7 @@ export default function OfferConsultationPopup() {
                     placeholder="e.g. Aryan Sharma"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
+                    className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-[16px] sm:text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
                   />
                 </div>
 
@@ -313,7 +313,7 @@ export default function OfferConsultationPopup() {
                         placeholder="98765 43210"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="flex-1 min-w-0 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
+                        className="flex-1 min-w-0 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-[#ded8cb] bg-[#faf8f5] text-[16px] sm:text-xs font-medium text-[#16161a] placeholder:text-[#9a958c] outline-none focus:ring-2 focus:ring-[#851829]/20 focus:border-[#851829] transition-all"
                       />
                     </div>
                   </div>
@@ -399,7 +399,7 @@ export default function OfferConsultationPopup() {
               </a>
 
               {/* Reassurance & Dismiss */}
-              <div className="mt-2.5 sm:mt-3 flex items-center justify-between text-[10.5px] xs:text-[11px] text-[#787369]">
+              <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-between gap-2 text-[10.5px] xs:text-[11px] text-[#787369]">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#2e7d46] shrink-0" />
                   <span>100% confidential · No spam</span>
@@ -407,7 +407,7 @@ export default function OfferConsultationPopup() {
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="font-medium text-[#5e5b54] hover:text-[#16161a] transition underline underline-offset-2 cursor-pointer"
+                  className="py-1 font-medium text-[#5e5b54] hover:text-[#16161a] transition underline underline-offset-2 cursor-pointer"
                 >
                   Maybe later
                 </button>
