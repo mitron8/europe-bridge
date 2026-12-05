@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Calendar,
   Bell,
@@ -15,8 +16,8 @@ import {
 } from 'lucide-react';
 import { AdminHeroBanner } from './components/AdminHeroBanner';
 import { AdminStatCards } from './components/AdminStatCards';
-import { AdminPlatformActivityChart } from './components/AdminPlatformActivityChart';
-import { AdminConsultationStatusDonut } from './components/AdminConsultationStatusDonut';
+import { AdminPlatformActivityChart, type ActivityPoint } from './components/AdminPlatformActivityChart';
+import { AdminConsultationStatusDonut, type MeetingStatusBreakdown } from './components/AdminConsultationStatusDonut';
 
 const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
 
@@ -42,75 +43,6 @@ type RecentMeeting = {
   counsellorLastName: string;
   counsellorEmail: string;
 };
-
-// Fallback baseline meetings matching the design reference when database is fresh
-const BASELINE_MEETINGS: RecentMeeting[] = [
-  {
-    id: 'm-1',
-    scheduledStart: '2026-11-17T14:00:00Z',
-    status: 'CANCELLED',
-    topic: 'Consultation Session',
-    meetingLink: null,
-    studentFirstName: 'Ecom',
-    studentLastName: 'Khandar',
-    studentEmail: 'ecommers.web1@gmail.com',
-    counsellorFirstName: 'Counsellor',
-    counsellorLastName: 'User',
-    counsellorEmail: 'counsellor@test.com',
-  },
-  {
-    id: 'm-2',
-    scheduledStart: '2026-11-16T11:00:00Z',
-    status: 'AWAITING_COMPLETION',
-    topic: 'University Shortlisting & Profile Review',
-    meetingLink: 'https://meet.google.com/eb-demo',
-    studentFirstName: 'Anshul',
-    studentLastName: 'Khandar',
-    studentEmail: 'anshulkhandar@gmail.com',
-    counsellorFirstName: 'Counsellor',
-    counsellorLastName: 'User',
-    counsellorEmail: 'counsellor@test.com',
-  },
-  {
-    id: 'm-3',
-    scheduledStart: '2026-11-16T10:00:00Z',
-    status: 'AWAITING_COMPLETION',
-    topic: 'University Shortlisting & Profile Review',
-    meetingLink: 'https://meet.google.com/eb-demo',
-    studentFirstName: 'Ankur',
-    studentLastName: 'Sah',
-    studentEmail: 'ankurbca2023@gmail.com',
-    counsellorFirstName: 'Counsellor',
-    counsellorLastName: 'User',
-    counsellorEmail: 'counsellor@test.com',
-  },
-  {
-    id: 'm-4',
-    scheduledStart: '2026-11-10T16:00:00Z',
-    status: 'CANCELLED',
-    topic: 'Study in Germany Strategy Session',
-    meetingLink: null,
-    studentFirstName: 'Anshul',
-    studentLastName: 'Khandar',
-    studentEmail: 'anshulkhandar@gmail.com',
-    counsellorFirstName: 'Counsellor',
-    counsellorLastName: 'User',
-    counsellorEmail: 'counsellor@test.com',
-  },
-  {
-    id: 'm-5',
-    scheduledStart: '2026-11-02T15:00:00Z',
-    status: 'COMPLETED',
-    topic: 'Visa Consultation & Document Review',
-    meetingLink: null,
-    studentFirstName: 'Ankur',
-    studentLastName: 'Sah',
-    studentEmail: 'ankurbca2023@gmail.com',
-    counsellorFirstName: 'Counsellor',
-    counsellorLastName: 'User',
-    counsellorEmail: 'counsellor@test.com',
-  },
-];
 
 function formatMeetingDateTime(dateStr: string): string {
   if (!dateStr) return '—';
@@ -165,45 +97,42 @@ function getInitialsColor(initials: string) {
 export default function AdminDashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [recentMeetings, setRecentMeetings] = useState<RecentMeeting[]>([]);
+  const [activitySeries, setActivitySeries] = useState<ActivityPoint[]>([]);
+  const [statusBreakdown, setStatusBreakdown] = useState<MeetingStatusBreakdown | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedRange, setSelectedRange] = useState('Last 30 Days');
   const [isRangeOpen, setIsRangeOpen] = useState(false);
 
-  const fetchOverview = async () => {
+  const fetchOverview = async (range = selectedRange) => {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${NEXT_PUBLIC_API_URL}/admin/dashboard/overview`, {
-        credentials: 'include',
-      });
+      const res = await fetch(
+        `${NEXT_PUBLIC_API_URL}/admin/dashboard/overview?range=${encodeURIComponent(range)}`,
+        { credentials: 'include' },
+      );
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.message || 'Failed to load admin overview metrics');
       }
       const data = await res.json();
       setStats(data.stats);
-      if (data.recentMeetings && data.recentMeetings.length > 0) {
-        setRecentMeetings(data.recentMeetings);
-      } else {
-        setRecentMeetings(BASELINE_MEETINGS);
-      }
+      setRecentMeetings(Array.isArray(data.recentMeetings) ? data.recentMeetings : []);
+      setActivitySeries(Array.isArray(data.activitySeries) ? data.activitySeries : []);
+      setStatusBreakdown(data.statusBreakdown || null);
     } catch (err: any) {
       setError(err.message || 'Unable to connect to admin dashboard service');
-      // Keep baseline meetings accessible during temporary connection hold
-      setRecentMeetings(BASELINE_MEETINGS);
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchOverview();
-  }, []);
+    fetchOverview(selectedRange);
+  }, [selectedRange]);
 
-  const allMeetings = useMemo(() => {
-    return recentMeetings.length > 0 ? recentMeetings : BASELINE_MEETINGS;
-  }, [recentMeetings]);
+  const allMeetings = recentMeetings;
 
   // Reference anchor timestamp: uses the latest meeting timestamp or current time, whichever is greater
   // Ensures sample / seeded 2026 data filters accurately regardless of local machine calendar year
@@ -258,7 +187,7 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-3 self-start sm:self-auto">
           {/* Refresh Action */}
           <button
-            onClick={fetchOverview}
+            onClick={() => fetchOverview(selectedRange)}
             disabled={isLoading}
             className="p-2.5 bg-white dark:bg-[#111622] text-[#64748B] dark:text-gray-300 hover:text-[#0F172A] dark:hover:text-white rounded-xl border border-[#E2E8F0] dark:border-gray-800 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
             title="Refresh Overview Data"
@@ -321,7 +250,7 @@ export default function AdminDashboard() {
             <span>{error}</span>
           </div>
           <button
-            onClick={fetchOverview}
+            onClick={() => fetchOverview(selectedRange)}
             className="px-3 py-1 bg-red-100 dark:bg-red-900/60 hover:bg-red-200 text-red-700 dark:text-red-200 rounded-lg text-xs font-bold transition-colors cursor-pointer"
           >
             Retry
@@ -335,12 +264,18 @@ export default function AdminDashboard() {
       {/* 2-Column Charts Grid (Platform Activity 60% + Consultation Status 40%) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7">
-          <AdminPlatformActivityChart range={selectedRange} />
+          <AdminPlatformActivityChart
+            range={selectedRange}
+            data={activitySeries}
+            isLoading={isLoading}
+          />
         </div>
         <div className="lg:col-span-5">
           <AdminConsultationStatusDonut
             totalMeetings={filteredMeetings.length}
             recentMeetings={filteredMeetings}
+            statusBreakdown={statusBreakdown}
+            isLoading={isLoading}
           />
         </div>
       </div>
@@ -381,10 +316,7 @@ export default function AdminDashboard() {
 
         {/* Table Content */}
         {isLoading && filteredMeetings.length === 0 ? (
-          <div className="py-12 flex flex-col items-center justify-center gap-2 text-gray-400 text-xs font-bold">
-            <Loader2 className="w-6 h-6 animate-spin text-[#EF2D48]" />
-            <span>Loading consultation logs...</span>
-          </div>
+          <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
         ) : filteredMeetings.length === 0 ? (
           <div className="py-12 flex flex-col items-center justify-center gap-2 text-center text-[#64748B] dark:text-gray-400">
             <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-[#94A3B8] mb-1">

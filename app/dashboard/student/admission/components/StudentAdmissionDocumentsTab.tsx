@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { DashboardListSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   FileCheck,
   Building2,
@@ -77,9 +78,8 @@ export function StudentAdmissionDocumentsTab({
 
       {/* Documents Grid / List */}
       {docLoading ? (
-        <div className="p-12 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-gray-200 dark:border-gray-800">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red mx-auto mb-3" />
-          <p className="text-xs font-bold text-gray-500">Loading admission checklist &amp; dossier records...</p>
+        <div className="bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 overflow-hidden">
+          <DashboardListSkeleton rows={5} />
         </div>
       ) : docError ? (
         <div className="p-8 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-red-200 dark:border-red-900/40">

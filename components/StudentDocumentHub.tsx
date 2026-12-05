@@ -1,6 +1,7 @@
 "use client";
 
 import { StudentDocumentItemRow } from './StudentDocumentItemRow';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 
 import React, { useState, useCallback, useEffect } from 'react';
 import {
@@ -283,14 +284,7 @@ export function StudentDocumentHub() {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-400">Loading your document repository...</p>
-        </div>
-      </div>
-    );
+    return <DashboardPageSkeleton statCount={0} variant="table" />;
   }
 
   if (error) {

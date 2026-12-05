@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 import {
   MessageSquare,
   Check,
@@ -50,8 +51,19 @@ export function AdminTicketThread({
   return (
     <div className="lg:col-span-7 bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs flex flex-col h-[560px] lg:h-[760px] overflow-hidden">
       {isLoadingDetails ? (
-        <div className="flex-1 flex items-center justify-center text-xs text-gray-400">
-          Loading inquiry thread...
+        <div className="flex-1 p-5 space-y-4">
+          <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-48 rounded-md" />
+              <Skeleton className="h-3 w-32 rounded-md" />
+            </div>
+            <Skeleton className="h-8 w-24 rounded-xl" />
+          </div>
+          <div className="space-y-3 pt-2">
+            <Skeleton className="h-16 w-3/4 rounded-2xl" />
+            <Skeleton className="h-14 w-2/3 rounded-2xl ml-auto" />
+            <Skeleton className="h-20 w-3/4 rounded-2xl" />
+          </div>
         </div>
       ) : !ticketDetails ? (
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-gray-400">

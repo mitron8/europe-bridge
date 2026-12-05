@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import { Users, GraduationCap, CreditCard, Calendar, Loader2 } from 'lucide-react';
+import { Users, GraduationCap, CreditCard, Calendar } from 'lucide-react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 
 interface DashboardStats {
   totalStudents: number;
@@ -99,7 +100,7 @@ export function AdminStatCards({ stats, isLoading = false }: AdminStatCardsProps
             <div className="mt-1">
               <div className="text-2xl sm:text-[26px] font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight">
                 {isLoading ? (
-                  <Loader2 className="w-5 h-5 animate-spin text-gray-400" />
+                  <Skeleton className="h-7 w-14 rounded-md my-0.5" />
                 ) : (
                   c.value
                 )}

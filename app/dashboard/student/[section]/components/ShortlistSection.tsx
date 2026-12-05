@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Bookmark,
   ExternalLink,
@@ -132,12 +133,7 @@ export function ShortlistSection() {
         </Link>
       </div>
 
-      {loading && (
-        <div className="neu-card p-10 bg-white text-center space-y-3 animate-pulse">
-          <Loader2 className="w-8 h-8 text-germany-red mx-auto animate-spin" />
-          <p className="text-xs font-bold text-gray-400">Loading shortlist…</p>
-        </div>
-      )}
+      {loading && <DashboardCardGridSkeleton count={4} cols={2} />}
 
       {error && (
         <div className="neu-card p-4 bg-red-50 border border-red-200 flex items-center justify-between gap-3">

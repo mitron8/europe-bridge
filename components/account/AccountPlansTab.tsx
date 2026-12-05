@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   AlertCircle,
   ArrowRight,
@@ -125,10 +126,7 @@ export function AccountPlansTab({
         </h3>
 
         {loadingSubscription ? (
-          <div className="p-8 text-center bg-white dark:bg-[#111622] rounded-2xl border border-gray-200 dark:border-gray-800 text-xs font-bold text-gray-400">
-            <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-germany-red" />
-            <span>Loading available admission plans...</span>
-          </div>
+          <DashboardCardGridSkeleton count={3} cols={3} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {plans.map((p) => {

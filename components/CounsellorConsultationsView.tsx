@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   AlertTriangle,
   Calendar,
@@ -301,10 +302,7 @@ export function CounsellorConsultationsView() {
         </div>
 
         {loading ? (
-          <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-gray-400">
-            <Loader2 className="w-6 h-6 animate-spin text-germany-red" />
-            <span>Loading assigned consultations...</span>
-          </div>
+          <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
         ) : filtered.length === 0 ? (
           <div className="py-12 text-center rounded-2xl border border-dashed border-gray-200 dark:border-gray-800 space-y-1.5">
             <UserCheck className="w-7 h-7 mx-auto text-gray-300 dark:text-gray-600" />

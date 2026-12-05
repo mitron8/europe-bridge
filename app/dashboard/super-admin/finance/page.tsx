@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ShieldAlert, Search, Plus, X, UserCheck, AlertCircle, Loader2 } from 'lucide-react';
 import { usePaginatedList } from '../../../../hooks/usePaginatedList';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 
 const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/backend';
 
@@ -97,9 +98,7 @@ export default function SuperAdminFinancePage() {
         )}
 
         {isLoading ? (
-          <div className="p-8 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-2xl text-center text-gray-400 text-xs font-bold">
-            Loading finance team members...
-          </div>
+          <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
         ) : users.length === 0 ? (
           <div className="p-8 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-2xl text-center text-gray-400 text-xs font-bold flex flex-col items-center gap-2">
             <UserCheck className="w-8 h-8 text-gray-300 dark:text-gray-600" />

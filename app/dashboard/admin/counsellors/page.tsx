@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { Skeleton, DashboardCardGridSkeleton, DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   ShieldCheck,
   Search,
@@ -196,7 +197,7 @@ export default function AdminCounsellorPage() {
             <div className="bg-white dark:bg-[#111622] rounded-xl border border-gray-200/80 dark:border-gray-800 shadow-xs p-5 space-y-1.5">
               <span className="text-[11px] font-bold text-gray-400">Total Advising Team</span>
               <div className="text-2xl font-display font-bold text-germany-black dark:text-white">
-                {isPerfLoading ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : performanceData.length}
+                {isPerfLoading ? <Skeleton className="h-7 w-12 rounded-md my-0.5" /> : performanceData.length}
               </div>
               <p className="text-[11px] font-medium text-gray-500">Active platform counsellors</p>
             </div>
@@ -204,7 +205,7 @@ export default function AdminCounsellorPage() {
             <div className="bg-white dark:bg-[#111622] rounded-xl border border-gray-200/80 dark:border-gray-800 shadow-xs p-5 space-y-1.5">
               <span className="text-[11px] font-bold text-gray-400">Managed Student Caseload</span>
               <div className="text-2xl font-display font-bold text-germany-black dark:text-white">
-                {isPerfLoading ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : totalCaseload}
+                {isPerfLoading ? <Skeleton className="h-7 w-12 rounded-md my-0.5" /> : totalCaseload}
               </div>
               <p className="text-[11px] font-medium text-emerald-600">Assigned active students</p>
             </div>
@@ -212,7 +213,7 @@ export default function AdminCounsellorPage() {
             <div className="bg-white dark:bg-[#111622] rounded-xl border border-gray-200/80 dark:border-gray-800 shadow-xs p-5 space-y-1.5">
               <span className="text-[11px] font-bold text-gray-400">Consultations Held</span>
               <div className="text-2xl font-display font-bold text-germany-black dark:text-white">
-                {isPerfLoading ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : totalPlatformMeetings}
+                {isPerfLoading ? <Skeleton className="h-7 w-12 rounded-md my-0.5" /> : totalPlatformMeetings}
               </div>
               <p className="text-[11px] font-medium text-blue-600">
                 {totalCompletedMeetings} completed sessions
@@ -222,7 +223,7 @@ export default function AdminCounsellorPage() {
             <div className="bg-white dark:bg-[#111622] rounded-xl border border-gray-200/80 dark:border-gray-800 shadow-xs p-5 space-y-1.5">
               <span className="text-[11px] font-bold text-gray-400">Student Help Queries</span>
               <div className="text-2xl font-display font-bold text-germany-black dark:text-white">
-                {isPerfLoading ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : totalFleetQueries}
+                {isPerfLoading ? <Skeleton className="h-7 w-12 rounded-md my-0.5" /> : totalFleetQueries}
               </div>
               <p className="text-[11px] font-medium text-amber-600">Assigned support queries</p>
             </div>
@@ -254,10 +255,7 @@ export default function AdminCounsellorPage() {
 
           {/* Counsellor Scorecard Grid */}
           {isPerfLoading ? (
-            <div className="py-16 bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 flex flex-col items-center justify-center gap-2 text-gray-400 text-xs font-bold">
-              <Loader2 className="w-6 h-6 animate-spin" />
-              <span>Loading counsellor performance scorecards...</span>
-            </div>
+            <DashboardCardGridSkeleton count={6} cols={3} />
           ) : filteredPerformance.length === 0 ? (
             <div className="py-16 bg-white dark:bg-[#111622] rounded-2xl border border-dashed border-gray-200/80 dark:border-gray-800 text-center space-y-2">
               <UserCheck className="w-8 h-8 text-gray-300 dark:text-gray-600 mx-auto" />
@@ -454,9 +452,7 @@ export default function AdminCounsellorPage() {
           </div>
 
           {isDirectoryLoading ? (
-            <div className="p-8 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-2xl text-center text-gray-400 text-xs font-bold">
-              Loading counsellors...
-            </div>
+            <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
           ) : counsellors.length === 0 ? (
             <div className="p-8 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-2xl text-center text-gray-400 text-xs font-bold flex flex-col items-center gap-2">
               <UserCheck className="w-8 h-8 text-gray-300" />

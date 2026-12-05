@@ -3,6 +3,7 @@
 import React from 'react';
 import { Search, Filter, Loader2 } from 'lucide-react';
 import { ClaySelect } from '@/components/ClaySelect';
+import { DashboardListSkeleton } from '@/components/ui/DashboardSkeleton';
 import { AdminTicketSummary } from './types';
 import { useLazySlice } from '@/hooks/useLazySlice';
 
@@ -113,7 +114,7 @@ export function AdminTicketList({
       {/* Inquiry List Items */}
       <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
         {isLoadingList ? (
-          <div className="p-8 text-center text-xs text-gray-400">Loading inquiries...</div>
+          <DashboardListSkeleton rows={6} />
         ) : filteredList.length === 0 ? (
           <div className="p-8 text-center text-xs text-gray-400 space-y-2">
             <p className="font-bold text-gray-600">No inquiries found</p>

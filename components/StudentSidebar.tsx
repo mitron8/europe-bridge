@@ -176,12 +176,12 @@ export function StudentSidebar({ isOpen = false, onClose }: StudentSidebarProps)
             />
           ) : (
             <Image
-              src="/logo-white.png"
+              src="/bird-icon-white.png"
               alt="EuropeBridge"
-              width={48}
-              height={24}
+              width={36}
+              height={36}
               priority
-              className="h-5 w-auto object-contain"
+              className="w-9 h-9 object-contain transition-transform group-hover:scale-105"
             />
           )}
         </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   FileText,
   CheckCircle2,
@@ -449,14 +450,7 @@ export function StudentCvGenerator({ onBack }: CvGeneratorProps) {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-500">Loading CV Generator &amp; Profile...</p>
-        </div>
-      </div>
-    );
+    return <DashboardPageSkeleton statCount={0} variant="form" />;
   }
 
   if (!formData) return null;

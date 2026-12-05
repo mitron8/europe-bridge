@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 import { DocumentPreviewModal } from './student-detail/DocumentPreviewModal';
 import { DocumentRejectionModal } from './student-detail/DocumentRejectionModal';
 import { StudentOverviewTab } from './student-detail/StudentOverviewTab';
@@ -2291,12 +2292,7 @@ export function StudentDetailModal({
 
   if (!student) {
     if (summaryLoading) {
-      return (
-        <div className="relative w-full neu-card bg-[#FDFBF7] dark:bg-[#111622] p-12 overflow-hidden shadow-[4px_4px_16px_rgba(210,205,195,0.4)] dark:shadow-none border border-gray-200/80 dark:border-gray-800/80 rounded-3xl flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Loading student details...</p>
-        </div>
-      );
+      return <DashboardPageSkeleton statCount={3} variant="table" />;
     }
     if (summaryError) {
       return (

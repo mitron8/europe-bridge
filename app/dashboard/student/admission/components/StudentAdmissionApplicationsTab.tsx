@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Clock,
   Loader2,
@@ -65,10 +66,7 @@ export function StudentAdmissionApplicationsTab({
 
       {/* Applications Cards Grid */}
       {appsLoading ? (
-        <div className="p-12 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-gray-200 dark:border-gray-800">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red mx-auto mb-3" />
-          <p className="text-xs font-bold text-gray-500">Loading university application portals...</p>
-        </div>
+        <DashboardCardGridSkeleton count={4} cols={2} />
       ) : appsError ? (
         <div className="p-8 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-red-200 dark:border-red-900/40">
           <AlertCircle className="w-8 h-8 text-red-500 mx-auto mb-2" />

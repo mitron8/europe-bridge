@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -424,9 +425,7 @@ export function AdminConsultationsLoadBalancer() {
         </div>
 
         {loading ? (
-          <div className="py-12 flex justify-center">
-            <Loader2 className="w-6 h-6 animate-spin text-germany-red" />
-          </div>
+          <DashboardTableSkeleton rows={5} cols={5} withHeader={false} />
         ) : filteredConsultations.length === 0 ? (
           <div className="py-12 text-center text-xs font-bold text-gray-400 border border-dashed border-gray-200 dark:border-gray-800 rounded-2xl">
             No consultation requests found for this view.

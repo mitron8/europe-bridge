@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { StudentDocumentItemRow, UnifiedDocumentItem } from '@/components/StudentDocumentItemRow';
 import StudentStageGate from '@/components/StudentStageGate';
+import { DashboardPageSkeleton, DashboardListSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   FileText,
   Plane,
@@ -315,14 +316,7 @@ export default function StudentVisaAssistancePage() {
   }, []);
 
   if (gatesLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-400">Loading visa assistance...</p>
-        </div>
-      </div>
-    );
+    return <DashboardPageSkeleton statCount={0} variant="table" />;
   }
 
   if (gates && !gates.visaUnlocked) {
@@ -460,9 +454,8 @@ export default function StudentVisaAssistancePage() {
 
       {/* Checklist Items */}
       {loading ? (
-        <div className="p-12 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-gray-200 dark:border-gray-800">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red mx-auto mb-3" />
-          <p className="text-xs font-bold text-gray-500">Loading visa checklist &amp; central records...</p>
+        <div className="bg-white dark:bg-[#111622] rounded-2xl border border-gray-200/80 dark:border-gray-800 overflow-hidden">
+          <DashboardListSkeleton rows={6} />
         </div>
       ) : error ? (
         <div className="p-8 text-center bg-white dark:bg-[#151B27] rounded-3xl border border-red-200 dark:border-red-900/40">

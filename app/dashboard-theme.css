@@ -835,3 +835,26 @@
   background-color: #1A2130 !important;
   color: #FFFFFF !important;
 }
+
+/* ==============================================================================
+   PREMIUM SKELETON SHIMMER (SUBTLE, ZERO-NOISE)
+   ============================================================================== */
+@keyframes eb-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.eb-skeleton {
+  background: linear-gradient(90deg, #EAE6DD 25%, #F4F1EA 50%, #EAE6DD 75%);
+  background-size: 200% 100%;
+  animation: eb-shimmer 1.75s ease-in-out infinite;
+}
+
+.dark .eb-skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.045) 75%);
+  background-size: 200% 100%;
+}

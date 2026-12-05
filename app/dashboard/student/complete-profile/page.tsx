@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 
 import { ArrowLeft, CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
 import { ProfileSection, ProfileData, emptyProfile } from './types';
@@ -111,11 +112,8 @@ export default function CompleteProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl mx-auto py-16 px-4 flex items-center justify-center min-h-[400px]">
-        <div className="text-gray-500 font-bold flex items-center gap-3">
-          <Loader2 className="w-5 h-5 animate-spin text-germany-red" />
-          <span className="text-sm font-medium">Loading your academic profile...</span>
-        </div>
+      <div className="max-w-5xl mx-auto">
+        <DashboardPageSkeleton statCount={0} variant="form" />
       </div>
     );
   }

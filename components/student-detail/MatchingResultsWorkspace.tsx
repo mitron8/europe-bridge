@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Compass,
   Building2,
@@ -87,14 +88,7 @@ export function MatchingResultsWorkspace({
     <div className="space-y-4">
       {/* Loading State */}
       {(loadingMatching || runningMatching || matchingRun?.status === 'running' || matchingRun?.status === 'pending') && (
-        <div className="p-8 bg-white dark:bg-[#0E121A] rounded-2xl border border-gray-200/80 dark:border-gray-800/80 text-center space-y-3 animate-pulse">
-          <Loader2 className="w-7 h-7 text-germany-red mx-auto animate-spin" />
-          <p className="text-xs font-bold text-gray-400">
-            {runningMatching || matchingRun?.status === 'running' || matchingRun?.status === 'pending'
-              ? 'Running matching engine across all German university programmes for this student…'
-              : 'Loading matching results…'}
-          </p>
-        </div>
+        <DashboardCardGridSkeleton count={4} cols={2} />
       )}
 
       {/* No Run Yet */}

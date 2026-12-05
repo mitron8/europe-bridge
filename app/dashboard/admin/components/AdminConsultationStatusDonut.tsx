@@ -2,24 +2,55 @@
 
 import React, { useState } from 'react';
 import { PieChart } from 'lucide-react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
+
+export interface MeetingStatusBreakdown {
+  total: number;
+  awaiting: number;
+  cancelled: number;
+  completed: number;
+}
 
 interface ConsultationStatusDonutProps {
   totalMeetings?: number;
   recentMeetings?: Array<{ status: string }>;
+  statusBreakdown?: MeetingStatusBreakdown | null;
+  isLoading?: boolean;
 }
 
 export function AdminConsultationStatusDonut({
   totalMeetings,
   recentMeetings,
+  statusBreakdown,
+  isLoading = false,
 }: ConsultationStatusDonutProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  // Compute status counts dynamically from real meeting logs if available
+  if (isLoading && !statusBreakdown && (!recentMeetings || recentMeetings.length === 0)) {
+    return (
+      <div className="bg-white dark:bg-[#111622] rounded-2xl border border-[#E2E8F0] dark:border-gray-800/80 p-5 sm:p-6 shadow-2xs space-y-5">
+        <Skeleton className="h-4 w-40 rounded-md" />
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <Skeleton className="w-40 h-40 rounded-full shrink-0" />
+          <div className="flex-1 w-full space-y-3">
+            <Skeleton className="h-9 w-full rounded-xl" />
+            <Skeleton className="h-9 w-full rounded-xl" />
+            <Skeleton className="h-9 w-full rounded-xl" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   let awaiting = 0;
   let cancelled = 0;
   let completed = 0;
 
-  if (recentMeetings !== undefined) {
+  if (statusBreakdown) {
+    awaiting = statusBreakdown.awaiting || 0;
+    cancelled = statusBreakdown.cancelled || 0;
+    completed = statusBreakdown.completed || 0;
+  } else if (recentMeetings) {
     recentMeetings.forEach((m) => {
       const s = (m.status || '').toUpperCase();
       if (s === 'CANCELLED') {
@@ -30,15 +61,14 @@ export function AdminConsultationStatusDonut({
         awaiting++;
       }
     });
-  } else {
-    // Fallback baseline only if recentMeetings prop is completely omitted
-    awaiting = 2;
-    cancelled = 2;
-    completed = 1;
   }
 
   const computedTotal = awaiting + cancelled + completed;
-  const displayTotal = totalMeetings !== undefined ? totalMeetings : computedTotal;
+  const displayTotal = statusBreakdown
+    ? statusBreakdown.total
+    : totalMeetings !== undefined
+      ? totalMeetings
+      : computedTotal;
 
   const segments = [
     {
@@ -108,6 +138,7 @@ export function AdminConsultationStatusDonut({
 
             {/* Colored Segment Arcs */}
             {segments.map((seg, idx) => {
+              if (seg.percentage <= 0) return null;
               const strokeLength = (seg.percentage / 100) * circumference;
               // A small 2px gap between arcs
               const strokeDasharray = `${Math.max(0, strokeLength - 3)} ${circumference}`;

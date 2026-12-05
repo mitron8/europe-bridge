@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Calendar,
   Clock,
@@ -487,10 +488,7 @@ export function CounsellorMeetingsView() {
 
       {/* Main Tab Content */}
       {loading ? (
-        <div className="py-20 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Loading meeting hub...</p>
-        </div>
+        <DashboardCardGridSkeleton count={4} cols={2} />
       ) : activeTab === 'upcoming' ? (
         /* Upcoming Tab */
         <div className="space-y-4">

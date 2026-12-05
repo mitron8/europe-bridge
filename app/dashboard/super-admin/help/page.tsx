@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 import { 
   Search, 
   RotateCw, 
@@ -224,11 +225,19 @@ export default function SuperAdminHelpPage() {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
-                <tr>
-                  <td colSpan={7} className="py-10 text-center text-gray-400 font-medium">
-                    Loading inquiries from database...
-                  </td>
-                </tr>
+                <>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={i}>
+                      <td className="py-3.5 px-4"><Skeleton className="h-3.5 w-20 rounded-md" /></td>
+                      <td className="py-3.5 px-4"><Skeleton className="h-3.5 w-32 rounded-md" /></td>
+                      <td className="py-3.5 px-4"><Skeleton className="h-3.5 w-24 rounded-md" /></td>
+                      <td className="py-3.5 px-4"><Skeleton className="h-3.5 w-24 rounded-md" /></td>
+                      <td className="py-3.5 px-4"><Skeleton className="h-5 w-16 rounded-full" /></td>
+                      <td className="py-3.5 px-4"><Skeleton className="h-3.5 w-16 rounded-md" /></td>
+                      <td className="py-3.5 px-4 text-right"><Skeleton className="h-7 w-16 rounded-lg ml-auto" /></td>
+                    </tr>
+                  ))}
+                </>
               ) : filteredQueries.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-10 text-center text-gray-400 font-medium">

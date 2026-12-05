@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Download, Loader2, AlertCircle } from 'lucide-react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 
 interface StudentFullProfileViewProps {
   studentId: string;
@@ -88,9 +89,20 @@ export function StudentFullProfileView({ studentId, onClose }: StudentFullProfil
   if (loading) {
     const loadingNode = (
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div className="bg-white dark:bg-[#111622] border border-gray-200/80 dark:border-gray-800/80 rounded-2xl p-8 max-w-sm w-full shadow-2xl flex flex-col items-center justify-center space-y-4">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Loading student profile record...</p>
+        <div className="bg-white dark:bg-[#111622] border border-gray-200/80 dark:border-gray-800/80 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-12 w-12 rounded-full shrink-0" />
+            <div className="space-y-2 flex-1">
+              <Skeleton className="h-4 w-44 rounded-md" />
+              <Skeleton className="h-3 w-32 rounded-md" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <Skeleton className="h-14 rounded-xl" />
+            <Skeleton className="h-14 rounded-xl" />
+            <Skeleton className="h-14 rounded-xl" />
+            <Skeleton className="h-14 rounded-xl" />
+          </div>
         </div>
       </div>
     );

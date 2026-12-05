@@ -106,9 +106,14 @@ export function FinanceSidebar({ isOpen = false, onClose }: FinanceSidebarProps)
               </div>
             </div>
           ) : (
-            <div className="w-9 h-9 rounded-xl bg-germany-red text-white flex items-center justify-center shadow-xs font-extrabold text-xs tracking-wider">
-              EB
-            </div>
+            <Image
+              src={isDarkMode ? "/bird-icon-white.png" : "/bird-icon.png"}
+              alt="EuropeBridge"
+              width={36}
+              height={36}
+              priority
+              className="w-9 h-9 object-contain transition-transform group-hover:scale-105"
+            />
           )}
         </Link>
 

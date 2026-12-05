@@ -35,7 +35,7 @@ export function AdminHeroBanner({ adminName = 'Admin' }: AdminHeroBannerProps) {
           width={650}
           height={150}
           priority
-          className="h-20 sm:h-26 md:h-30 lg:h-36 w-auto object-contain object-right-bottom opacity-35 sm:opacity-45 md:opacity-55 dark:opacity-40 transition-opacity"
+          className="h-20 sm:h-26 md:h-30 lg:h-36 w-auto object-contain object-right-bottom opacity-35 sm:opacity-45 md:opacity-55 dark:opacity-45 dark:[mask-image:linear-gradient(to_left,black_45%,transparent_98%),linear-gradient(to_top,black_55%,transparent_100%)] dark:[-webkit-mask-composite:source-in] dark:[mask-composite:intersect] transition-opacity"
         />
       </div>
     </div>

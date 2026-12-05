@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 import { LorIntakeWizard } from './lor/LorIntakeWizard';
 import { LorResultView } from './lor/LorResultView';
 import { LorConfirmModal } from './lor/LorConfirmModal';
@@ -428,9 +429,8 @@ export function StudentLorGenerator({ onBack }: LorGeneratorProps) {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-        <p className="text-xs font-bold text-gray-500">Loading German LOR Dossier Engine...</p>
+      <div className="max-w-5xl mx-auto">
+        <DashboardPageSkeleton statCount={0} variant="form" />
       </div>
     );
   }

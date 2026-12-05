@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Layers,
   Clock,
@@ -615,10 +616,7 @@ export function CounsellorServicesQueue() {
 
       {/* Main Order Cards Content */}
       {isLoading ? (
-        <div className="p-12 text-center bg-[#faf8f3] dark:bg-[#111622] rounded-2xl border border-[#e5e0d3] dark:border-gray-800 space-y-2">
-          <RefreshCw className="w-6 h-6 animate-spin mx-auto text-[#16161a] dark:text-white" />
-          <p className="text-xs font-bold text-[#5e5b54] dark:text-gray-400">Loading assigned queue...</p>
-        </div>
+        <DashboardCardGridSkeleton count={4} cols={2} />
       ) : error ? (
         <div className="p-6 text-center bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 rounded-2xl border border-red-200 dark:border-red-800/50 text-xs font-bold">
           {error}

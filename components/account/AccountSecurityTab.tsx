@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 import {
   AlertCircle,
   ArrowLeft,
@@ -184,9 +185,11 @@ export function AccountSecurityTab({
       </div>
 
       {loadingSecurity ? (
-        <div className="p-8 text-center bg-gray-50/60 dark:bg-[#151B27] rounded-xl border border-gray-200 dark:border-gray-800 text-xs font-bold text-gray-400">
-          <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-germany-red" />
-          <span>Checking password security status...</span>
+        <div className="max-w-xl space-y-4">
+          <Skeleton className="h-4 w-48 rounded-md" />
+          <Skeleton className="h-10 w-full rounded-xl" />
+          <Skeleton className="h-10 w-full rounded-xl" />
+          <Skeleton className="h-10 w-36 rounded-xl" />
         </div>
       ) : forgotMode ? (
         <div className="max-w-xl space-y-4">

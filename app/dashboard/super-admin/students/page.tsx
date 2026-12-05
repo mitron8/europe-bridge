@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   ShieldAlert,
   Search,
@@ -304,10 +305,7 @@ export default function SuperAdminStudentsPage() {
         )}
 
         {isLoading ? (
-          <div className="p-12 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-3xl text-center text-gray-400 text-xs font-bold space-y-2">
-            <Loader2 className="w-6 h-6 animate-spin mx-auto text-germany-red" />
-            <p>Loading students directory...</p>
-          </div>
+          <DashboardTableSkeleton rows={6} cols={5} withHeader={false} />
         ) : students.length === 0 ? (
           <div className="p-12 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800 rounded-3xl text-center text-gray-400 text-xs font-bold flex flex-col items-center gap-2">
             <Users className="w-8 h-8 text-gray-300" />

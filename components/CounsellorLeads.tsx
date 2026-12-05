@@ -3,6 +3,7 @@
 import React from 'react';
 import { Search, Loader2 } from 'lucide-react';
 import { usePaginatedList } from '../hooks/usePaginatedList';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 
 export interface StudentLead {
   userId: string;
@@ -56,9 +57,7 @@ export function CounsellorLeads() {
       </div>
 
       {isLoading ? (
-        <div className="p-8 border-2 border-dashed border-[#EBE7E0] rounded-2xl text-center text-gray-400 text-xs font-bold">
-          Loading student leads...
-        </div>
+        <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
       ) : error ? (
         <div className="p-8 border-2 border-dashed border-[#EBE7E0] rounded-2xl text-center text-red-500 text-xs font-bold bg-red-50">
           {error}

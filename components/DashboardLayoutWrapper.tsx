@@ -2,7 +2,8 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, Sun, Moon, AlertTriangle, MessageSquare, X } from 'lucide-react';
+import Image from 'next/image';
+import { Menu, AlertTriangle, MessageSquare, X } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useChatNotificationStore } from '@/store/useChatNotificationStore';
 
@@ -106,22 +107,70 @@ export default function DashboardLayoutWrapper({ children, Sidebar }: DashboardL
         )}
 
         {/* Mobile Topbar */}
-        <header className="flex lg:hidden items-center justify-between px-5 py-3.5 bg-white dark:bg-[#111622] border-b border-gray-200/80 dark:border-gray-800/80 shrink-0 shadow-xs">
-          <div className="font-display text-lg leading-none text-germany-black dark:text-white">
-            Europe<span className="text-germany-red">Bridge</span>
-          </div>
-          <div className="flex items-center gap-2">
+        <header className="flex lg:hidden items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white dark:bg-[#111622] border-b border-gray-200/80 dark:border-gray-800/80 shrink-0 shadow-xs">
+          <Link href="/" className="inline-flex items-center min-w-0 shrink-0" aria-label="EuropeBridge">
+            <Image
+              src={isDarkMode ? "/logo-white.png" : "/logo.png"}
+              alt="EuropeBridge"
+              width={150}
+              height={28}
+              priority
+              className="h-6 w-auto object-contain"
+            />
+          </Link>
+          <div className="flex items-center gap-2.5">
             <button
+              type="button"
               onClick={toggleDarkMode}
+              role="switch"
+              aria-checked={isDarkMode}
               title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-              aria-label="Toggle Dark Mode"
-              className="p-2 rounded-xl bg-gray-50 dark:bg-[#0E121A] border border-gray-200/80 dark:border-gray-800/80 hover:bg-gray-100 dark:hover:bg-gray-800/60 transition-colors cursor-pointer text-germany-black dark:text-white"
+              aria-label={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full overflow-hidden cursor-pointer select-none transition-all duration-300 active:translate-y-[2px] ${
+                isDarkMode
+                  ? 'bg-gradient-to-b from-[#171E2E] to-[#0B0E14] border border-[#28334A] ring-1 ring-inset ring-white/10 shadow-[0_3px_0_0_#05070A,0_6px_14px_rgba(0,0,0,0.45)] active:shadow-[0_1px_0_0_#05070A]'
+                  : 'bg-gradient-to-b from-[#FFFFFF] to-[#F7F1E1] border border-[#E5DEC9] ring-1 ring-inset ring-white/80 shadow-[0_3px_0_0_#DFD6BE,0_6px_14px_rgba(22,22,26,0.08)] active:shadow-[0_1px_0_0_#DFD6BE]'
+              }`}
             >
-              {isDarkMode ? (
-                <Sun className="w-4 h-4 text-germany-gold" />
-              ) : (
-                <Moon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-              )}
+              {/* Subtle 3D inner gloss */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent dark:from-white/10"
+              />
+
+              {/* Sun: rises in light mode, sets below horizon in dark mode */}
+              <span
+                className={`absolute inset-0 flex items-center justify-center p-1.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isDarkMode
+                    ? 'translate-y-8 scale-75 rotate-45 opacity-0'
+                    : 'translate-y-0 scale-100 rotate-0 opacity-100'
+                }`}
+              >
+                <Image
+                  src="/images/theme-sun.png"
+                  alt="Light theme"
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-full object-cover"
+                />
+              </span>
+
+              {/* Moon: sets below horizon in light mode, rises in dark mode */}
+              <span
+                className={`absolute inset-0 flex items-center justify-center p-1.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isDarkMode
+                    ? 'translate-y-0 scale-100 rotate-0 opacity-100'
+                    : 'translate-y-8 scale-75 -rotate-45 opacity-0'
+                }`}
+              >
+                <Image
+                  src="/images/theme-moon.png"
+                  alt="Dark theme"
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-full object-cover"
+                />
+              </span>
             </button>
             <button
               onClick={() => setSidebarOpen(true)}

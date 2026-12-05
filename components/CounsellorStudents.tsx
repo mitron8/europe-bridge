@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Search, Loader2, Eye } from 'lucide-react';
 import { usePaginatedList } from '../hooks/usePaginatedList';
+import { DashboardTableSkeleton } from '@/components/ui/DashboardSkeleton';
 
 export interface AssignedStudent {
   userId: string;
@@ -55,9 +56,7 @@ export function CounsellorStudents() {
       </div>
 
       {isLoading ? (
-        <div className="p-8 border-2 border-dashed border-[#EBE7E0] dark:border-gray-800/80 rounded-2xl text-center text-gray-400 text-xs font-bold">
-          Loading assigned students...
-        </div>
+        <DashboardTableSkeleton rows={5} cols={4} withHeader={false} />
       ) : error ? (
         <div className="p-8 border-2 border-dashed border-red-200 dark:border-red-900/40 rounded-2xl text-center text-red-500 dark:text-red-400 text-xs font-bold bg-red-50 dark:bg-red-950/20">
           {error}

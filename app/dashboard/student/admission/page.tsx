@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { StudentDocumentItemRow } from '@/components/StudentDocumentItemRow';
 import StudentStageGate from '@/components/StudentStageGate';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   FileText,
   Send,
@@ -302,14 +303,7 @@ export default function StudentAdmissionPage({ defaultTab }: { defaultTab?: 'doc
   }, []);
 
   if (gatesLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-germany-red" />
-          <p className="text-xs font-bold text-gray-400">Loading admission & applications...</p>
-        </div>
-      </div>
-    );
+    return <DashboardPageSkeleton statCount={0} variant="cards" />;
   }
 
   if (gates && !gates.applicationsUnlocked) {

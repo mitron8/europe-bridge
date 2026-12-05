@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Layers,
   Clock,
@@ -189,10 +190,7 @@ export function StudentServicesHub() {
 
       {/* Main Content */}
       {isLoading ? (
-        <div className="p-12 text-center bg-white dark:bg-[#111622] rounded-2xl border border-[#e5e0d3] dark:border-gray-800 space-y-3">
-          <RefreshCw className="w-6 h-6 animate-spin mx-auto text-[#16161a] dark:text-white" />
-          <p className="text-sm font-medium text-[#5e5b54] dark:text-gray-400">Loading your service orders...</p>
-        </div>
+        <DashboardCardGridSkeleton count={4} cols={2} />
       ) : error ? (
         <div className="p-8 text-center bg-white dark:bg-[#111622] rounded-2xl border border-red-200 dark:border-red-800/50 text-red-600 dark:text-red-400 space-y-2">
           <AlertCircle className="w-6 h-6 mx-auto" />

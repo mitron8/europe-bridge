@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { DashboardCardGridSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   Compass,
   Bookmark,
@@ -364,12 +365,7 @@ export function MatchingSection() {
 
       {/* Loading state */}
       {(loadingResults || isRunning) && !error && (
-        <div className="neu-card p-10 bg-white text-center space-y-3 animate-pulse">
-          <Loader2 className="w-8 h-8 text-germany-red mx-auto animate-spin" />
-          <p className="text-xs font-bold text-gray-400">
-            {isRunning ? 'Running the matching engine across all German programmes…' : 'Loading matching recommendations…'}
-          </p>
-        </div>
+        <DashboardCardGridSkeleton count={6} cols={2} />
       )}
 
       {/* ========================================================

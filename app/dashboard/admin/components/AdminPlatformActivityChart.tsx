@@ -2,63 +2,53 @@
 
 import React, { useState } from 'react';
 import { BarChart2 } from 'lucide-react';
+import { Skeleton } from '@/components/ui/DashboardSkeleton';
 
-interface ActivityPoint {
+export interface ActivityPoint {
   date: string;
   registrations: number;
   consultations: number;
 }
 
-const DATA_BY_RANGE: Record<string, ActivityPoint[]> = {
-  'Last 7 Days': [
-    { date: 'Nov 11', registrations: 4, consultations: 2 },
-    { date: 'Nov 12', registrations: 5, consultations: 3 },
-    { date: 'Nov 13', registrations: 6, consultations: 4 },
-    { date: 'Nov 14', registrations: 5, consultations: 3 },
-    { date: 'Nov 15', registrations: 7, consultations: 4 },
-    { date: 'Nov 16', registrations: 8, consultations: 5 },
-    { date: 'Nov 17', registrations: 9, consultations: 6 },
-  ],
-  'Last 30 Days': [
-    { date: 'Nov 10', registrations: 3, consultations: 1 },
-    { date: 'Nov 11', registrations: 4, consultations: 2 },
-    { date: 'Nov 12', registrations: 5, consultations: 3 },
-    { date: 'Nov 13', registrations: 6, consultations: 4 },
-    { date: 'Nov 14', registrations: 5, consultations: 3 },
-    { date: 'Nov 15', registrations: 7, consultations: 4 },
-    { date: 'Nov 16', registrations: 8, consultations: 5 },
-    { date: 'Nov 17', registrations: 9, consultations: 6 },
-  ],
-  'Last 90 Days': [
-    { date: 'Aug 25', registrations: 1, consultations: 0 },
-    { date: 'Sep 10', registrations: 2, consultations: 1 },
-    { date: 'Sep 25', registrations: 3, consultations: 1 },
-    { date: 'Oct 10', registrations: 4, consultations: 2 },
-    { date: 'Oct 25', registrations: 5, consultations: 3 },
-    { date: 'Nov 05', registrations: 7, consultations: 4 },
-    { date: 'Nov 12', registrations: 8, consultations: 5 },
-    { date: 'Nov 17', registrations: 9, consultations: 6 },
-  ],
-  'All Time': [
-    { date: 'Q1', registrations: 1, consultations: 0 },
-    { date: 'Q2', registrations: 3, consultations: 1 },
-    { date: 'Jul', registrations: 4, consultations: 2 },
-    { date: 'Aug', registrations: 5, consultations: 2 },
-    { date: 'Sep', registrations: 6, consultations: 3 },
-    { date: 'Oct', registrations: 8, consultations: 4 },
-    { date: 'Nov', registrations: 10, consultations: 5 },
-  ],
-};
-
 interface AdminPlatformActivityChartProps {
   range?: string;
+  data?: ActivityPoint[];
+  isLoading?: boolean;
 }
 
-export function AdminPlatformActivityChart({ range = 'Last 30 Days' }: AdminPlatformActivityChartProps) {
+export function AdminPlatformActivityChart({
+  range = 'Last 30 Days',
+  data = [],
+  isLoading = false,
+}: AdminPlatformActivityChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const data = DATA_BY_RANGE[range] || DATA_BY_RANGE['Last 30 Days'];
-  const maxVal = 10;
+  if (isLoading && data.length === 0) {
+    return (
+      <div className="bg-white dark:bg-[#111622] rounded-2xl border border-[#E2E8F0] dark:border-gray-800/80 p-5 sm:p-6 shadow-2xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-4 w-36 rounded-md" />
+            <Skeleton className="h-3 w-52 rounded-md" />
+          </div>
+          <div className="flex items-center gap-4">
+            <Skeleton className="h-3 w-24 rounded-md" />
+            <Skeleton className="h-3 w-24 rounded-md" />
+          </div>
+        </div>
+        <Skeleton className="h-[180px] w-full rounded-xl" />
+      </div>
+    );
+  }
+
+  const rawMax = data.reduce(
+    (acc, d) => Math.max(acc, d.registrations, d.consultations),
+    0,
+  );
+  const step = rawMax <= 5 ? 1 : Math.ceil(rawMax / 5);
+  const maxVal = step * 5;
+  const yTicks = [0, step, step * 2, step * 3, step * 4, step * 5];
+
   const width = 560;
   const height = 180;
   const padLeft = 32;
@@ -69,7 +59,8 @@ export function AdminPlatformActivityChart({ range = 'Last 30 Days' }: AdminPlat
   const chartWidth = width - padLeft - padRight;
   const chartHeight = height - padTop - padBottom;
 
-  const getX = (idx: number) => padLeft + (idx / (data.length - 1)) * chartWidth;
+  const getX = (idx: number) =>
+    data.length <= 1 ? padLeft + chartWidth / 2 : padLeft + (idx / (data.length - 1)) * chartWidth;
   const getY = (val: number) => padTop + chartHeight - (val / maxVal) * chartHeight;
 
   // Generate smooth cubic bezier SVG path
@@ -94,10 +85,14 @@ export function AdminPlatformActivityChart({ range = 'Last 30 Days' }: AdminPlat
   const regLinePath = makeSmoothPath(regPoints);
   const conLinePath = makeSmoothPath(conPoints);
 
-  const regAreaPath = `${regLinePath} L ${regPoints[regPoints.length - 1].x} ${padTop + chartHeight} L ${regPoints[0].x} ${padTop + chartHeight} Z`;
-  const conAreaPath = `${conLinePath} L ${conPoints[conPoints.length - 1].x} ${padTop + chartHeight} L ${conPoints[0].x} ${padTop + chartHeight} Z`;
-
-  const yTicks = [0, 2, 4, 6, 8, 10];
+  const regAreaPath =
+    regPoints.length >= 2
+      ? `${regLinePath} L ${regPoints[regPoints.length - 1].x} ${padTop + chartHeight} L ${regPoints[0].x} ${padTop + chartHeight} Z`
+      : '';
+  const conAreaPath =
+    conPoints.length >= 2
+      ? `${conLinePath} L ${conPoints[conPoints.length - 1].x} ${padTop + chartHeight} L ${conPoints[0].x} ${padTop + chartHeight} Z`
+      : '';
 
   return (
     <div className="bg-white dark:bg-[#111622] rounded-2xl border border-[#E2E8F0] dark:border-gray-800/80 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">

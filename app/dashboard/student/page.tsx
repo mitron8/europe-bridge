@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MeetingBookingModal } from '@/components/MeetingBookingModal';
+import { DashboardPageSkeleton } from '@/components/ui/DashboardSkeleton';
 import {
   ConfirmDeleteScheduleModal,
   CancelMeetingModal,
@@ -585,12 +586,7 @@ export default function StudentDashboard() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-[500px] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#E63946]" />
-        <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Loading your Germany admission dashboard...</p>
-      </div>
-    );
+    return <DashboardPageSkeleton statCount={4} variant="cards" />;
   }
 
   return (
