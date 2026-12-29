@@ -1,4 +1,5 @@
 "use client";
+import { advisorWhatsAppUrl } from "@/lib/advisorWhatsApp";
 import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, PhoneCall, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -96,7 +97,7 @@ export const BlockedAccountForm = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <a
-                href={`https://wa.me/4915212345678?text=Hi%20EuropeBridge%20team,%20I%20just%20submitted%20my%20blocked%20account%20request%20for%20${encodeURIComponent(firstName)}`}
+                href={`${advisorWhatsAppUrl}?text=Hi%20EuropeBridge%20team,%20I%20just%20submitted%20my%20blocked%20account%20request%20for%20${encodeURIComponent(firstName)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto lp-btn lp-btn--red px-6 py-3 text-xs flex items-center justify-center gap-2"
@@ -280,4 +281,3 @@ export const BlockedAccountForm = () => {
     </section>
   );
 };
-

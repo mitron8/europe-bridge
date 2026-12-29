@@ -1,5 +1,6 @@
 "use client";
 
+import { advisorWhatsAppUrl } from "@/lib/advisorWhatsApp";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
@@ -196,7 +197,7 @@ export const DHLBookingForm = () => {
               </Link>
 
               <a
-                href={`https://wa.me/4915212345678?text=Hi%20EuropeBridge,%20I%20just%20booked%20DHL%20Express%20for%20${packetCount}%20packets%20for%20${encodeURIComponent(firstName)}`}
+                href={`${advisorWhatsAppUrl}?text=Hi%20EuropeBridge,%20I%20just%20booked%20DHL%20Express%20for%20${packetCount}%20packets%20for%20${encodeURIComponent(firstName)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#16161a] text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#2e2e34] shadow-sm transition-colors"

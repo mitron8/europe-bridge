@@ -1,5 +1,6 @@
 "use client";
 
+import { advisorWhatsAppUrl } from "@/lib/advisorWhatsApp";
 import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import {
@@ -389,7 +390,7 @@ export default function OfferConsultationPopup({ disableAutoTrigger = false }: {
 
               {/* WhatsApp Button */}
               <a
-                href="https://api.whatsapp.com/send?text=Hi%20EuropeBridge%2C%20I%20would%20like%20to%20book%20a%20free%201-on-1%20consultation%20for%20studying%20in%20Germany."
+                href={`${advisorWhatsAppUrl}?text=Hi%20EuropeBridge%2C%20I%20would%20like%20to%20book%20a%20free%201-on-1%20consultation%20for%20studying%20in%20Germany.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#25D366]/40 bg-white hover:bg-[#f0f9f2] text-[#1e7e34] py-2.5 sm:py-3 px-4 text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer"
@@ -445,7 +446,7 @@ export default function OfferConsultationPopup({ disableAutoTrigger = false }: {
 
               <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                 <a
-                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                  href={`${advisorWhatsAppUrl}?text=${encodeURIComponent(
                     `Hi EuropeBridge, I just requested a free consultation for ${name} (${intake}).`
                   )}`}
                   target="_blank"
